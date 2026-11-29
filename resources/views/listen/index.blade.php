@@ -108,9 +108,8 @@
             </div>
             <p class="mt-2 text-xs text-navy-100" aria-live="polite"
                x-text="!segs.length ? 'Add text to start.' : (status === 'done' ? 'Finished.' : (status === 'playing' ? 'Reading' : (status === 'paused' ? 'Paused at' : 'Ready:')) + ' sentence ' + (i + 1) + ' of ' + segs.length)"></p>
-            <p x-show="loadingUrdu" x-cloak class="mt-2 text-xs text-navy-100">Loading the Urdu voice (first time only)…</p>
             <p x-show="missing.length" x-cloak class="mt-2 rounded-lg bg-amber-100 px-3 py-2 text-sm text-amber-900">
-                No <span x-text="missing.map((l) => ({ en: 'English', ur: 'Urdu', ar: 'Arabic' }[l])).join(' / ')"></span> voice on this device, so those lines are skipped.
+                No <span x-text="missing.map((l) => ({ en: 'English', ur: 'Urdu', ar: 'Arabic' }[l])).join(' / ')"></span> voice on this device, so those lines are skipped<span x-show="missing.includes('ur')">: we do not read Urdu with an English or robotic voice</span>.
             </p>
         </section>
 
@@ -150,8 +149,8 @@
             <p>Press Play: the page picks the language of each sentence and the best voice on your device automatically. Nothing to set up, and BuntyFun does not send your text anywhere.</p>
             <ul>
                 <li><strong>English</strong> and <strong>Arabic</strong> voices are built into almost every phone and computer.</li>
-                <li><strong>Urdu</strong> voices are built into most Android phones and Microsoft Edge on Windows. Where a device has none (many iPhones and computers), BuntyFun’s built-in Urdu voice reads it automatically. It is a basic computer voice (eSpeak NG, open source) and sounds robotic, but it reads real Urdu, not another language.</li>
-                <li>Voices are labelled with the region the device reports (for example Pakistan or India); we never call a voice Pakistani unless the device says so.</li>
+                <li><strong>Urdu</strong> voices are built into most Android phones and Microsoft Edge. A voice tagged Urdu (Pakistan) is always chosen first. Many iPhones and computers have no Urdu voice; there, Urdu lines are skipped rather than read in an English or robotic accent.</li>
+                <li>Voices are labelled with the region the device reports (for example Pakistan or India); we never call a voice Pakistani unless the device says so, and never use an English or Hindi voice for Urdu.</li>
             </ul>
             <h2>Good to know</h2>
             <ul>

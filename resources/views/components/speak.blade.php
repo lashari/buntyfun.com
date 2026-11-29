@@ -1,7 +1,7 @@
 @props(['text' => '', 'lang' => 'en', 'full' => false, 'label' => null, 'parts' => null, 'player' => null])
 {{--
-    Listen button. Urdu text with a pre-generated recording (App\Support\UrduVoice, female + male) plays that;
-    otherwise the visitor's device voice of the right language (never another language's voice).
+    Listen button. Urdu text with a native-approved recording (App\Support\UrduVoice, female + male) plays that;
+    otherwise a device voice of the right language (Urdu: ur-PK first); never an English, Hindi or robotic voice.
     full=true also shows the voice menu. Choices are saved site-wide.
     parts: [['text' => …, 'lang' => 'ar'|'en'|'ur'], …] read one after another; a page may filter them by meaning language.
 --}}
@@ -47,7 +47,7 @@
         <label class="inline-flex items-center gap-1 text-xs text-slate-500">
             <span class="{{ $full ? '' : 'sr-only' }}">Urdu voice:</span>
             <select x-model="g" @change="BF.urduVoice(g); go()" class="rounded border-slate-300 py-0.5 pl-1 pr-6 text-xs" aria-label="Urdu voice: female or male">
-                @foreach (\App\Support\UrduVoice::VOICES as $k => $l)<option value="{{ $k }}">{{ $l }}</option>@endforeach
+                @foreach (\App\Support\UrduVoice::VOICES as $k => $l)@if (in_array($k, \App\Support\UrduVoice::approved(), true))<option value="{{ $k }}">{{ $l }}</option>@endif @endforeach
             </select>
         </label>
     @elseif ($full)
@@ -60,7 +60,7 @@
         </template>
         <span class="text-xs text-slate-500" x-show="can">Device voice (automatic)</span>
     @endif
-    @if ($full && $recorded)<span class="text-xs text-slate-400">Computer voice (AI4Bharat Indic Parler-TTS)</span>@endif
+    @if ($full && $recorded)<span class="text-xs text-slate-400">{{ config('urdu_voice.credit') }}</span>@endif
     @if ($player)<a href="{{ route('listen', ['from' => $player]) }}" rel="nofollow" class="text-xs font-semibold text-navy-600 underline hover:text-brand-700">Open in Listen player (speed, highlighting)</a>@endif
     {{-- Shown only after a real failure; the text is set by script, so it is not in the page HTML (crawlers, reader mode, copy). --}}
     <span x-show="failed" x-cloak class="text-xs text-amber-700" role="status" x-text="failed ? 'The {{ $names[$lang] }} voice did not load. Tap Listen to try again.' : ''"></span>
