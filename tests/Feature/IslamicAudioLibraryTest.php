@@ -265,10 +265,23 @@ class IslamicAudioLibraryTest extends TestCase
         $k = \App\Support\UrduVoice::key('زندگی ایک سفر ہے۔'); // whitespace-normalised, same as the generator
         Storage::disk('public')->put("tts/female/{$k}.m4a", 'x');
         Storage::disk('public')->put("tts/male/{$k}.m4a", 'x');
+        // recordings exist but no native-listener approval yet → not offered
+        config(['urdu_voice.approved' => []]);
+        $this->get(route('urdu-content.show', $u))->assertOk()->assertDontSee('Urdu voice: female or male', false)->assertDontSee("tts/female/{$k}.m4a", false);
+        config(['urdu_voice.approved' => ['female', 'male']]);
         $this->get(route('urdu-content.show', $u))->assertOk()->assertSee('Urdu voice: female or male', false)->assertSee('AI4Bharat Indic Parler-TTS');
         $html = $this->js(route('urdu-content.show', $u));
         $this->assertStringContainsString("tts/female/{$k}.m4a", $html);
         $this->assertStringContainsString("tts/male/{$k}.m4a", $html);
         $this->assertSame($k, sha1('زندگی ایک سفر ہے۔'));
+    }
+
+    public function test_urdu_voice_key_keeps_letters_containing_byte_0x85(): void
+    {
+        // م is UTF-8 D9 85; a byte-mode \v regex once ate the 0x85 and no live clip was ever found.
+        // Expected value = the generator's key (Python sha1 of the whitespace-normalised text).
+        $this->assertSame('b1cbde85c609cb35509862990bc9fe128d7ff191', \App\Support\UrduVoice::key(
+            "امی ابو، نیا سال مبارک!  اللہ آپ کو ہمیشہ سلامت رکھے اور آپ کا سایہ ہمارے سروں پر قائم رکھے۔\n"
+        ));
     }
 }

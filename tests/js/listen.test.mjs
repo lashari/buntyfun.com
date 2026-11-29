@@ -248,26 +248,32 @@ test('built-in Urdu voice: shipped files synthesize Urdu audio', async () => {
     assert.ok(fast.samples.length < a.samples.length * 0.75, '2x is shorter');
 });
 
-test('player: no device Urdu voice + audio available → Urdu read by built-in voice, not skipped', async () => {
-    const { said } = fakeSpeech([V.en]);
-    const played = [];
-    globalThis.window.AudioContext = class {
-        constructor() { this.state = 'running'; this.destination = {}; }
-        createBuffer(c, n, sr) { const d = new Float32Array(n); return { getChannelData: () => d, length: n, sampleRate: sr }; }
-        createBufferSource() { const s = { connect() {}, start() { played.push(s.buffer.length); setTimeout(() => s.onended?.(), 5); }, stop() {} }; return s; }
-    };
+test('player: no device Urdu voice → Urdu skipped even with Web Audio (no robotic eSpeak stand-in)', async () => {
+    const { said } = fakeSpeech([V.en, { name: 'Lekha', lang: 'hi-IN', voiceURI: 'lekha' }]);
+    globalThis.window.AudioContext = class {};
     globalThis.WebAssembly ||= {};
-    const eng = await import('../../resources/js/urdu-espeak.js');
-    await eng.loadUrduEngine(new URL('../../public/vendor/espeak-ur/', import.meta.url).pathname); // preload from disk
     const p = listenPlayer({ text: 'Hello. یہ اردو ہے۔ Bye.' });
     await p.init();
-    assert.deepEqual(p.missing, []);
-    assert.equal(p.chosen.ur, eng.URDU_ENGINE_ID);
+    assert.deepEqual(p.missing, ['ur']);
+    assert.deepEqual(p.voices.ur, [], 'a Hindi voice is never offered for Urdu');
     p.play(0);
-    await wait(400);
+    await wait(120);
     assert.equal(p.status, 'done');
     assert.deepEqual(said.map((u) => u.text.trim()), ['Hello.', 'Bye.']);
-    assert.equal(played.length, 1, 'Urdu sentence played through the built-in voice');
-    assert.ok(played[0] > 10000);
+    assert.ok(said.every((u) => u.voice.lang === 'en-US'));
     delete globalThis.window.AudioContext;
+});
+
+test('player: ur-PK voice chosen before ur-IN, labels from the tag only', async () => {
+    const urIN = { name: 'Microsoft Gul Online (Natural) - Urdu (India)', lang: 'ur-IN', voiceURI: 'gul' };
+    const urPK = { name: 'Microsoft Uzma Online (Natural) - Urdu (Pakistan)', lang: 'ur-PK', voiceURI: 'uzma-n' };
+    const { said } = fakeSpeech([V.en, urIN, urPK]);
+    const p = listenPlayer({ text: 'یہ اردو ہے۔' });
+    await p.init();
+    assert.equal(p.chosen.ur, 'uzma-n');
+    assert.match(p.voices.ur[0].label, /Pakistan/);
+    assert.match(p.voices.ur[1].label, /India/);
+    p.play(0);
+    await wait(60);
+    assert.equal(said[0].voice.lang, 'ur-PK');
 });

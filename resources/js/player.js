@@ -134,12 +134,28 @@ document.addEventListener('alpine:init', () => {
 
 /**
  * Device-voice fallback when no reviewed recording exists (Web Speech API).
- * Only ever uses a voice of the right language: never reads Arabic with an English voice.
+ * Only ever uses a voice of the right language: never reads Arabic or Urdu with an English or Hindi voice.
+ * Urdu: a voice tagged ur-PK (Pakistan) first, then other real Urdu voices (ur-IN …), labelled by their tag.
+ * There is no robotic fallback any more: the old built-in eSpeak "Urdu" voice mispronounced Urdu (English-like
+ * vowels, names garbled; see docs/URDU-VOICE.md), so without a real Urdu voice the text is simply not read.
  * Natural / neural voices are preferred; the visitor can pick another one (saved on this device).
  */
-import { audioSupported, unlockAudio, speakUrdu, stopUrdu } from './urdu-espeak.js';
 
 const QUALITY = /natural|neural|online|premium|enhanced|wavenet|google|siri|hamed|zariyah|majed|maged|laila|tarik|mariam|shakir|hoda|naayf/i;
+
+const isPakistan = (tag) => /-PK$/i.test(String(tag || '').replace('_', '-'));
+
+/** "Urdu (Pakistan)", "Urdu (India)", "Urdu" — from the voice's language tag only, never guessed from its name. */
+export function regionLabel(tag) {
+    const t = String(tag || '').replace('_', '-');
+    const [l, r] = t.split('-');
+    const names = { ur: 'Urdu', ar: 'Arabic', en: 'English' };
+    const regions = { PK: 'Pakistan', IN: 'India', SA: 'Saudi Arabia', EG: 'Egypt', AE: 'UAE', GB: 'UK', US: 'US' };
+    const name = names[(l || '').toLowerCase()];
+    if (!name) return t;
+    const region = r ? (regions[r.toUpperCase()] || r.toUpperCase()) : '';
+    return region ? `${name} (${region})` : name;
+}
 
 function loadVoices() {
     return new Promise((resolve) => {
@@ -155,9 +171,9 @@ function loadVoices() {
 /** Voices for a language, best first: [{ id, label }]. */
 export async function voicesFor(lang = 'ar') {
     const list = (await loadVoices()).filter((v) => (v.lang || '').toLowerCase().replace('_', '-').startsWith(lang));
-    const score = (v) => (QUALITY.test(v.name) ? 0 : 1) + (v.localService ? 0.5 : 0);
+    const score = (v) => (lang === 'ur' && !isPakistan(v.lang) ? 2 : 0) + (QUALITY.test(v.name) ? 0 : 1) + (v.localService ? 0.5 : 0);
     return list.sort((a, b) => score(a) - score(b) || a.name.localeCompare(b.name))
-        .map((v) => ({ id: v.voiceURI || v.name, label: v.name.replace(/^Microsoft |^Google /, '').replace(/ Online \(Natural\)/, ' (natural)') + ' · ' + v.lang }));
+        .map((v) => ({ id: v.voiceURI || v.name, label: v.name.replace(/^Microsoft |^Google /, '').replace(/ Online \(Natural\)/, ' (natural)') + ' · ' + regionLabel(v.lang) }));
 }
 
 async function pickVoice(lang) {
@@ -177,11 +193,6 @@ async function pickVoice(lang) {
  */
 export async function say(text, lang = 'ar') {
     const parts = Array.isArray(text) ? text : [{ text, lang }];
-    // Urdu with no device voice → the built-in Urdu voice (via speakSeq, which reads part by part)
-    if (parts.some((p) => p && p.lang === 'ur') && audioSupported()) {
-        unlockAudio();
-        if (!(await pickVoice('ur'))) return speakSeq(parts);
-    }
     if (!('speechSynthesis' in window)) return 'none';
     const ready = [];
     for (const p of parts) {
@@ -208,7 +219,6 @@ export function stopVoice() {
     seqId++;
     if ('speechSynthesis' in window) window.speechSynthesis.cancel();
     if (seqAudio) { seqAudio.pause(); seqAudio = null; }
-    stopUrdu();
 }
 
 /** Female or male for pre-recorded Urdu voices (saved site-wide). */
@@ -228,8 +238,8 @@ const speakOne = (text, voice) => new Promise((resolve) => {
 const playOne = (src) => new Promise((resolve) => {
     if (typeof Audio === 'undefined') { resolve(); return; }
     seqAudio = new Audio(src);
-    seqAudio.onended = resolve; seqAudio.onerror = resolve;
-    seqAudio.play().catch(resolve);
+    seqAudio.onended = () => resolve(true); seqAudio.onerror = () => resolve(false);
+    seqAudio.play().catch((e) => resolve(e && e.name === 'AbortError')); // AbortError = stopped by the visitor
 });
 
 /**
@@ -241,36 +251,32 @@ const playOne = (src) => new Promise((resolve) => {
 export const currentSpeech = () => seqId;
 
 /**
- * Can this browser read `lang` aloud at all? Urdu: a device voice or the built-in one (needs Web Audio
- * + WebAssembly). Others: a device voice of that language. Used to hide Listen buttons that cannot work.
+ * Can this browser read `lang` aloud with a real voice of that language? (Recordings are checked by the
+ * caller.) Used to hide Listen buttons that cannot work, instead of reading the text in the wrong accent.
  */
 export async function canSpeak(lang) {
-    if (lang === 'ur' && audioSupported()) return true;
     if (!('speechSynthesis' in window)) return false;
     return (await voicesFor(lang)).length > 0;
 }
 
 export async function speakSeq(parts) {
     stopVoice();
-    if (parts.some((p) => p && p.lang === 'ur') && audioSupported()) unlockAudio(); // still inside the click
     const id = seqId;
     const plan = [];
     for (const p of parts) {
         if (!p || !String(p.text || '').trim()) continue;
         if (p.src && (p.src.female || p.src.male)) { const g = urduVoice(); plan.push(['audio', p.src[g] || p.src.female || p.src.male]); continue; }
         const v = 'speechSynthesis' in window ? await pickVoice(p.lang || 'en') : null;
-        if (v) plan.push(['voice', p.text, v]);
-        else if ((p.lang || 'en') === 'ur' && audioSupported()) plan.push(['urdu', p.text]); // built-in Urdu voice
+        if (v) plan.push(['voice', p.text, v]); // no voice of this language: the part is skipped, never mis-read
     }
     if (!plan.length) return 'none';
     const kind = plan.some((x) => x[0] === 'audio') ? 'audio' : 'voice';
     (async () => {
         for (const step of plan) {
             if (id !== seqId) return;
-            if (step[0] === 'audio') await playOne(step[1]);
-            else if (step[0] === 'urdu') {
-                const ok = await speakUrdu(step[1], 0.9, () => id === seqId).then(() => true, () => false);
-                // engine could not load (offline, blocked): tell the button that started this, then stop
+            if (step[0] === 'audio') {
+                const ok = await playOne(step[1]);
+                // recording could not load (offline, blocked): tell the button that started this, then stop
                 if (!ok) { if (id === seqId) window.dispatchEvent(new CustomEvent('bf-voice-failed', { detail: { id } })); return; }
             }
             else await speakOne(step[1], step[2]);

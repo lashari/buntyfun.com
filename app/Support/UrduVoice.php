@@ -15,10 +15,18 @@ class UrduVoice
 
     public static function key(string $text): string
     {
-        return sha1(trim(preg_replace('/[ \t\n\r\f\v]+/', ' ', $text)));
+        // \x0B, not \v: in PCRE \v is "any vertical space" and, without /u, matches byte 0x85 inside Urdu letters
+        // (م = D9 85), which corrupted the key. Same set as Python's [ \t\n\r\f\v] in dev-tools/urdu-tts.
+        return sha1(trim(preg_replace('/[ \t\n\r\f\x0B]+/u', ' ', $text)));
     }
 
-    /** ['female' => url, 'male' => url] for the voices that exist, or null. */
+    /** Voices native Urdu listeners approved (config/urdu_voice.php); unreviewed recordings never play. */
+    public static function approved(): array
+    {
+        return array_values(array_intersect(array_keys(self::VOICES), (array) config('urdu_voice.approved', [])));
+    }
+
+    /** ['female' => url, 'male' => url] for the approved voices that exist, or null. */
     public static function src(string $text): ?array
     {
         if (trim($text) === '') {
@@ -27,7 +35,7 @@ class UrduVoice
         $disk = Storage::disk('public');
         $k = self::key($text);
         $out = [];
-        foreach (array_keys(self::VOICES) as $v) {
+        foreach (self::approved() as $v) {
             if ($disk->exists("tts/{$v}/{$k}.m4a")) {
                 $out[$v] = $disk->url("tts/{$v}/{$k}.m4a");
             }

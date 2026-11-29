@@ -7,7 +7,6 @@
  * and "Resume" re-reads the current sentence, which works the same everywhere.
  */
 
-import { URDU_ENGINE_ID, URDU_ENGINE_LABEL, audioSupported, unlockAudio, speakUrdu, stopUrdu } from './urdu-espeak.js';
 
 export const MAX_CHARS = 300000; // longer texts are cut (a 300 KB text is ~8 hours of listening)
 const PIECE = 220; // max characters per utterance
@@ -178,8 +177,6 @@ export function listenPlayer(initial = {}) {
         missing: [],
         notice: initial.notice || '',
         error: '',
-        loadingUrdu: false,
-        engineFailed: false,
         busy: false,
         fileName: '',
         token: 0,
@@ -198,9 +195,8 @@ export function listenPlayer(initial = {}) {
         async refreshVoices() {
             this._all = await loadVoices();
             for (const l of ['en', 'ur', 'ar']) {
+                // real voices of that language only; no robotic stand-in (it mispronounced Urdu, see docs/URDU-VOICE.md)
                 this.voices[l] = voiceList(this._all, l);
-                // no Urdu voice on many devices: the built-in one is added (device voices stay first)
-                if (l === 'ur' && audioSupported() && !this.engineFailed) this.voices.ur.push({ id: URDU_ENGINE_ID, label: URDU_ENGINE_LABEL, lang: 'ur', local: true });
                 const want = saved('voice_' + l);
                 this.chosen[l] = this.voices[l].some((v) => v.id === want) ? want : (this.voices[l][0]?.id || '');
             }
@@ -227,7 +223,6 @@ export function listenPlayer(initial = {}) {
 
         voiceFor(lang) {
             const id = this.chosen[lang];
-            if (id === URDU_ENGINE_ID && lang === 'ur' && !this.engineFailed) return { engine: true, lang: 'ur' };
             return this._all.find((v) => (v.voiceURI || v.name) === id) || null;
         },
 
@@ -250,8 +245,6 @@ export function listenPlayer(initial = {}) {
             this.error = '';
             this.token++;
             window.speechSynthesis.cancel();
-            stopUrdu();
-            if (this.segs.some((s) => this.voiceFor(s.lang)?.engine)) unlockAudio(); // inside the click, for iPhone
             this.i = Math.max(0, Math.min(from, this.segs.length - 1));
             this.status = 'playing';
             this.speakCurrent(this.token);
@@ -264,7 +257,6 @@ export function listenPlayer(initial = {}) {
             if (this.i >= this.segs.length) { this.finish(); return; }
             const seg = this.segs[this.i];
             const voice = this.voiceFor(seg.lang);
-            if (voice.engine) { this.speakEngine(seg, tok); return; }
             const u = new SpeechSynthesisUtterance(seg.text);
             u.voice = voice;
             u.lang = voice.lang;
@@ -295,35 +287,12 @@ export function listenPlayer(initial = {}) {
             }, 1000);
         },
 
-        /** Urdu with the built-in voice (first use downloads it once, ~1.6 MB). */
-        speakEngine(seg, tok) {
-            clearInterval(this._watch);
-            this.scrollTo(this.i);
-            this.loadingUrdu = !this._urduReady; // only the first time (download)
-            this._urduReady = true;
-            speakUrdu(seg.text, this.rate * 0.9, () => tok === this.token, () => { this.loadingUrdu = false; }).then(() => {
-                this.loadingUrdu = false;
-                if (tok !== this.token) return;
-                this.i++;
-                this.speakCurrent(tok);
-            }).catch(() => {
-                this.loadingUrdu = false;
-                if (tok !== this.token) return;
-                this.engineFailed = true;
-                this.voices.ur = this.voices.ur.filter((v) => v.id !== URDU_ENGINE_ID);
-                this.chosen.ur = this.voices.ur[0]?.id || '';
-                this.missing = this.langsInText.filter((l) => !this.voices[l]?.length);
-                this.error = 'The Urdu voice could not be loaded. Check your connection and press Play again.';
-                this.speakCurrent(tok); // carry on with the other languages
-            });
-        },
 
         pause() {
             if (this.status !== 'playing') return;
             this.token++;
             clearInterval(this._watch);
             window.speechSynthesis.cancel();
-            stopUrdu();
             this.status = 'paused';
         },
 
@@ -331,7 +300,6 @@ export function listenPlayer(initial = {}) {
             this.token++;
             clearInterval(this._watch);
             if (this.supported) window.speechSynthesis.cancel();
-            stopUrdu();
             if (this.status !== 'idle') this.i = 0;
             this.status = 'idle';
         },
