@@ -110,4 +110,26 @@ class ListenToTextTest extends TestCase
             'translation_en' => 'In Your name.', 'reference' => 'Sahih al-Bukhari 6324', 'status' => 'published']);
         $this->assertStringContainsString(route('listen', ['from' => 'dua:before-sleep']), $this->get(route('duas.show', 'before-sleep'))->getContent());
     }
+
+    public function test_shared_link_plays_the_approved_recording_of_the_source_page(): void
+    {
+        \Illuminate\Support\Facades\Storage::fake('public');
+        $poet = Poet::create(['slug' => 'dard', 'name_en' => 'Khwaja Mir Dard', 'name_ur' => 'درد']);
+        $poem = Poem::create(['poet_id' => $poet->id, 'slug' => 'dard-ghazal-1', 'title' => 'Ghazal 1', 'form' => 'ghazal', 'body' => "مقدور ہمیں کب ترے وصفوں کی رقم کا\nحقا کہ خداوند ہے تو لوح و قلم کا", 'line_count' => 2, 'hash' => 'h9', 'status' => 'published']);
+        $k = \App\Support\UrduVoice::key(collect($poem->stanzas())->flatten()->implode('۔ ')); // what the poem page reads
+        \Illuminate\Support\Facades\Storage::disk('public')->put("tts/female/{$k}.m4a", 'x');
+
+        config(['urdu_voice.approved' => []]); // not approved → never offered
+        $this->assertStringNotContainsString("tts/female/{$k}.m4a", $this->html('/listen?from=poem:dard-ghazal-1'));
+
+        config(['urdu_voice.approved' => ['female']]);
+        $h = $this->html('/listen?from=poem:dard-ghazal-1');
+        $this->assertStringContainsString("tts/female/{$k}.m4a", $h);
+        $this->assertStringContainsString('Recorded Urdu voice', $h);
+        // the poem page itself offers the same recording
+        $this->assertStringContainsString("tts/female/{$k}.m4a", $this->html(route('poetry.show', ['dard', 'dard-ghazal-1'])));
+        // content with no recording: plain device-voice page
+        UrduContent::create(['category' => 'quotes', 'body' => 'کوئی ریکارڈنگ نہیں۔', 'slug' => 'ur-none', 'status' => 'published']);
+        $this->assertStringNotContainsString('tts/female/', $this->html('/listen?from=urdu:ur-none'));
+    }
 }

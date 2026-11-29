@@ -9,6 +9,7 @@ use App\Models\Naat;
 use App\Models\Poem;
 use App\Models\Quote;
 use App\Models\UrduContent;
+use App\Support\UrduVoice;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Schema;
@@ -28,6 +29,12 @@ class ListenController extends Controller
         $from = null;
         if (is_string($request->query('from')) && preg_match('/^([a-z]+):([a-z0-9-]{1,190})$/', $request->query('from'), $m)) {
             $from = $this->content($m[1], $m[2]);
+        }
+        if ($from) {
+            // An approved recording of exactly what the source page reads (<x-speak> normalises the same way), so a
+            // shared link plays the same voice as the page. Edited text falls back to the device voice (reader.js).
+            $speak = trim(preg_replace('/\s+/u', ' ', strip_tags((string) ($from['speak'] ?? $from['text']))));
+            $from['src'] = $speak !== '' ? UrduVoice::src($speak) : null;
         }
 
         return view('listen.index', [
@@ -53,6 +60,8 @@ class ListenController extends Controller
                 ? ['title' => 'Urdu corner', 'text' => $u->body, 'url' => route('urdu-content.show', $u->slug), 'notice' => ''] : null,
             'poem' => ($p = $pub(Poem::query())->with('poet')->where('slug', $key)->first()) && $p->poet
                 ? ['title' => $p->title.' — '.$p->poet->name_en, 'text' => collect($p->stanzas())->map(fn ($s) => implode("\n", $s))->implode("\n\n"),
+                    // the poem page reads it as one piece joined with '۔ ' (poetry/show.blade.php): same text = same recording
+                    'speak' => collect($p->stanzas())->flatten()->implode('۔ '),
                     'url' => route('poetry.show', [$p->poet->slug, $p->slug]), 'notice' => ''] : null,
             'quote' => ctype_digit($key) && ($q = $pub(Quote::query())->find((int) $key))
                 ? ['title' => 'Quote', 'text' => $q->body.($q->author ? "\n— ".$q->author : ''), 'url' => route('quotes.show', $q->id), 'notice' => ''] : null,

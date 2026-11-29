@@ -182,9 +182,19 @@ export function listenPlayer(initial = {}) {
         token: 0,
         _all: [],
         _watch: null,
+        // An approved recording of the opened page's text ({ female, male } urls, from ?from=). Used only while the
+        // text is unchanged; edited or typed text is read by the device voice.
+        rec: initial.src && (initial.src.female || initial.src.male) ? initial.src : null,
+        recText: initial.text || '',
+        g: saved('urdu_voice', 'female'),
+        _audio: null,
+
+        get hasRec() { return !!this.rec && this.text === this.recText; },
+        recSrc() { return this.rec[this.g] || this.rec.female || this.rec.male; },
+        setUrduVoice() { save('urdu_voice', this.g); if (this.status === 'playing') this.play(this.i); },
 
         async init() {
-            if (!this.supported) return;
+            if (!this.supported) { if (this.text) this.prepare(); return; }
             await this.refreshVoices();
             // Chrome/Edge fill the list later; refresh when it changes (e.g. after installing a voice).
             window.speechSynthesis.addEventListener('voiceschanged', () => this.refreshVoices());
@@ -218,7 +228,7 @@ export function listenPlayer(initial = {}) {
             if (this.text.length > MAX_CHARS) this.notice = 'This text is very long, so only the first ' + MAX_CHARS.toLocaleString() + ' characters will be read.';
             this.segs = segment(this.text, this.lang);
             this.i = 0;
-            this.missing = this.langsInText.filter((l) => !this.voices[l]?.length);
+            this.missing = this.hasRec ? [] : this.langsInText.filter((l) => !this.voices[l]?.length);
         },
 
         voiceFor(lang) {
@@ -227,7 +237,7 @@ export function listenPlayer(initial = {}) {
         },
 
         setVoice(lang) { save('voice_' + lang, this.chosen[lang]); if (this.status === 'playing') this.play(this.i); },
-        setRate() { save('listen_rate', this.rate); if (this.status === 'playing') this.play(this.i); },
+        setRate() { save('listen_rate', this.rate); if (this._audio) this._audio.playbackRate = this.rate; else if (this.status === 'playing') this.play(this.i); },
 
         toggle() {
             if (this.status === 'playing') this.pause();
@@ -235,8 +245,9 @@ export function listenPlayer(initial = {}) {
         },
 
         play(from = this.i) {
-            if (!this.supported) return;
             if (!this.segs.length) this.prepare();
+            if (this.hasRec && this.segs.length) { this.playRec(from); return; }
+            if (!this.supported) return;
             if (!this.segs.length) { this.error = 'Type, paste or upload some text first.'; return; }
             if (!this.segs.some((s) => this.voiceFor(s.lang))) {
                 this.error = 'This device has no ' + this.langsInText.map((l) => LANG_NAMES[l]).join(' or ') + ' voice, so this text cannot be read aloud here.';
@@ -248,6 +259,59 @@ export function listenPlayer(initial = {}) {
             this.i = Math.max(0, Math.min(from, this.segs.length - 1));
             this.status = 'playing';
             this.speakCurrent(this.token);
+        },
+
+        /** Character offset where each piece starts, as a share of the whole text (for the recording's highlight). */
+        recMarks() {
+            const len = this.segs.map((s) => s.text.length);
+            const total = len.reduce((a, b) => a + b, 0) || 1;
+            let acc = 0;
+            return len.map((l) => { const m = acc / total; acc += l; return m; });
+        },
+
+        playRec(from = 0) {
+            this.error = '';
+            this.token++;
+            const tok = this.token;
+            if (this.supported) window.speechSynthesis.cancel();
+            this.stopAudio();
+            this.i = Math.max(0, Math.min(from, this.segs.length - 1));
+            const marks = this.recMarks();
+            const a = new Audio(this.recSrc());
+            this._audio = a;
+            a.playbackRate = this.rate;
+            a.onloadedmetadata = () => { if (a.duration && marks[this.i]) a.currentTime = marks[this.i] * a.duration; };
+            // highlight follows the audio by text length (the clip has no word timings)
+            a.ontimeupdate = () => {
+                if (tok !== this.token || !a.duration) return;
+                const f = a.currentTime / a.duration;
+                let n = 0;
+                while (n + 1 < marks.length && marks[n + 1] <= f) n++;
+                if (n !== this.i) { this.i = n; this.scrollTo(n); }
+            };
+            a.onended = () => { if (tok === this.token) { this._audio = null; this.finish(); } };
+            a.onerror = () => {
+                if (tok !== this.token) return;
+                // recording could not load: say so and use the device voice instead (if it has one)
+                this._audio = null;
+                this.rec = null;
+                this.status = 'idle';
+                this.missing = this.langsInText.filter((l) => !this.voices[l]?.length);
+                const device = this.supported && this.segs.some((s) => this.voiceFor(s.lang));
+                if (device) this.play(this.i);
+                this.error = 'The recording could not be loaded.' + (device ? ' Your device voice is reading it instead.' : ' Check your connection and try again.');
+            };
+            this.status = 'playing';
+            this.scrollTo(this.i);
+            a.play().catch((e) => {
+                if (tok !== this.token || (e && e.name === 'AbortError')) return;
+                this.status = 'paused';
+                this.error = 'The browser blocked playback. Press Play again.';
+            });
+        },
+
+        stopAudio() {
+            if (this._audio) { this._audio.onended = this._audio.onerror = this._audio.ontimeupdate = null; this._audio.pause(); this._audio = null; }
         },
 
         speakCurrent(tok) {
@@ -292,13 +356,15 @@ export function listenPlayer(initial = {}) {
             if (this.status !== 'playing') return;
             this.token++;
             clearInterval(this._watch);
-            window.speechSynthesis.cancel();
+            this.stopAudio();
+            if (this.supported) window.speechSynthesis.cancel();
             this.status = 'paused';
         },
 
         stop() {
             this.token++;
             clearInterval(this._watch);
+            this.stopAudio();
             if (this.supported) window.speechSynthesis.cancel();
             if (this.status !== 'idle') this.i = 0;
             this.status = 'idle';

@@ -11,7 +11,7 @@
 @endphp
 <x-layout :title="$title" :description="$description" :breadcrumbs="['Listen to Text' => null]" :schema="$schema" :noindex="$noindex" :ads="false" :urduFont="true">
     <div class="mx-auto max-w-4xl px-4 py-8"
-         x-data="listenPlayer({{ Js::from(['text' => $from['text'] ?? '', 'notice' => $from['notice'] ?? '']) }})">
+         x-data="listenPlayer({{ Js::from(['text' => $from['text'] ?? '', 'notice' => $from['notice'] ?? '', 'src' => $from['src'] ?? null]) }})">
         <h1 class="text-2xl font-bold text-navy-700 sm:text-3xl">Listen to Text</h1>
         <p class="mt-2 max-w-2xl text-slate-600">Type or paste text, or open a TXT, PDF or Word (DOCX) file, and your phone or computer reads it aloud. It works in English, Urdu and Arabic, with the voices <strong>your device already has</strong>. Free, no sign-up, and your files never leave your device.</p>
 
@@ -19,7 +19,7 @@
             <p class="mt-4 rounded-lg bg-navy-50 px-4 py-2 text-sm text-navy-700">Reading: <strong>{{ $from['title'] }}</strong> · <a href="{{ $from['url'] }}" class="underline">back to the page</a></p>
         @endif
 
-        <template x-if="!supported">
+        <template x-if="!supported && !hasRec">
             <div class="mt-6 rounded-xl bg-amber-50 p-4 text-amber-800" role="alert">This browser cannot speak text (no Web Speech API). Try Chrome, Edge or Safari, or update your browser.</div>
         </template>
 
@@ -52,7 +52,7 @@
         </section>
 
         {{-- 2. Player --}}
-        <section class="sticky top-16 z-20 mt-5 rounded-2xl border border-navy-100 bg-navy-700 p-4 text-white shadow-lg sm:p-5" aria-labelledby="t-player" x-show="supported">
+        <section class="sticky top-16 z-20 mt-5 rounded-2xl border border-navy-100 bg-navy-700 p-4 text-white shadow-lg sm:p-5" aria-labelledby="t-player" x-show="supported || hasRec">
             <h2 id="t-player" class="sr-only">2. Player</h2>
             <div class="flex flex-wrap items-center gap-2">
                 <button type="button" @click="prev()" :disabled="!segs.length" class="rounded-full bg-white/10 p-2.5 hover:bg-white/20 disabled:opacity-40" aria-label="Previous sentence">
@@ -70,6 +70,18 @@
                 <button type="button" @click="stop()" :disabled="status === 'idle'" class="rounded-full bg-white/10 px-4 py-2.5 text-sm font-semibold hover:bg-white/20 disabled:opacity-40" aria-label="Stop">■ Stop</button>
 
             </div>
+
+            <p x-show="hasRec" x-cloak class="mt-3 text-sm text-navy-100">
+                <span class="font-semibold text-white">Recorded Urdu voice</span>
+                @if (count(\App\Support\UrduVoice::approved()) > 1)
+                    <select x-model="g" @change="setUrduVoice()" class="ml-1 rounded-lg border-0 bg-white/10 py-1 pl-2 pr-7 text-sm text-white [&>option]:text-slate-900" aria-label="Urdu voice: female or male">
+                        @foreach (\App\Support\UrduVoice::approved() as $k)<option value="{{ $k }}">{{ \App\Support\UrduVoice::VOICES[$k] }}</option>@endforeach
+                    </select>
+                @else
+                    ({{ strtolower(\App\Support\UrduVoice::VOICES[\App\Support\UrduVoice::approved()[0] ?? 'female']) }})
+                @endif
+                · {{ config('urdu_voice.credit') }}. Edit the text and your device's voice reads it instead.
+            </p>
 
             {{-- Everything is automatic (language per sentence, best voice, 1x). These are optional extras, closed by default. --}}
             <details class="mt-3 text-sm">

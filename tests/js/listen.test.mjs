@@ -277,3 +277,43 @@ test('player: ur-PK voice chosen before ur-IN, labels from the tag only', async 
     await wait(60);
     assert.equal(said[0].voice.lang, 'ur-PK');
 });
+
+test('player: shared link with a recording plays it (no device voice needed); edited text uses the device voice', async () => {
+    const { said } = fakeSpeech([V.en]); // no Urdu voice on this device
+    const played = [];
+    globalThis.Audio = class { constructor(src) { this.src = src; this.duration = 10; this.currentTime = 0; played.push(this); } play() { this.playing = true; return Promise.resolve(); } pause() { this.playing = false; } };
+    const text = 'پہلی بات۔ دوسری بات۔';
+    const p = listenPlayer({ text, src: { female: '/storage/tts/female/abc.m4a' } });
+    await p.init();
+    assert.equal(p.hasRec, true);
+    assert.deepEqual(p.missing, []); // nothing reported missing: the recording reads it
+    p.play(0);
+    assert.equal(played.length, 1);
+    assert.equal(played[0].src, '/storage/tts/female/abc.m4a');
+    assert.equal(p.status, 'playing');
+    assert.equal(said.length, 0);
+    played[0].currentTime = 8; played[0].ontimeupdate(); // highlight follows the audio
+    assert.equal(p.i, 1);
+    p.rate = 1.5; p.setRate();
+    assert.equal(played[0].playbackRate, 1.5);
+    p.pause();
+    assert.equal(played[0].playing, false);
+    p.play(1); // resume = from the current sentence
+    played[1].onloadedmetadata();
+    assert.ok(played[1].currentTime > 0);
+    played[1].onended();
+    assert.equal(p.status, 'done');
+    // the visitor edits the text → no recording for it
+    p.text = text + ' تیسری۔';
+    p.prepare();
+    assert.equal(p.hasRec, false);
+    assert.deepEqual(p.missing, ['ur']);
+    // recording fails to load → clear message, falls back
+    const q = listenPlayer({ text, src: { female: '/x.m4a' } });
+    await q.init();
+    q.play(0);
+    played.at(-1).onerror();
+    assert.match(q.error, /could not be loaded/);
+    assert.equal(q.hasRec, false);
+    delete globalThis.Audio;
+});
