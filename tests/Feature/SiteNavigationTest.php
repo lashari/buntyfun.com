@@ -38,7 +38,7 @@ class SiteNavigationTest extends TestCase
             $this->assertStringContainsString('>'.$label.'</a>', $html, $label);
         }
         foreach ([route('islamic.allah-names'), route('duas.index'), route('poetry.index'), route('urdu-content.page', 'urdu-quotes'),
-            route('birthday-messages.index'), route('wallpapers.category', 'cars'), route('daily')] as $url) {
+            route('birthday-messages.index'), route('wallpapers.category', 'cars'), route('daily'), url('quran-tutor').'/'] as $url) {
             $this->assertStringContainsString('href="'.$url.'"', $html, $url);
         }
         // dropdown buttons are real buttons with aria-expanded, and the mobile menu uses native <details>
