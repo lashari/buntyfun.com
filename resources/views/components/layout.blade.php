@@ -33,6 +33,7 @@
         // One Organization + one WebSite with stable @ids (entity identity, 6 Dec 2026).
         $ld[] = ['@context' => 'https://schema.org', '@type' => 'Organization', '@id' => 'https://buntyfun.com/#organization',
             'name' => 'BuntyFun', 'url' => 'https://buntyfun.com/', 'logo' => 'https://buntyfun.com/images/brand/icon-512.png',
+            'email' => 'support@buntyfun.com',
             'description' => 'Free browser games, quizzes, birthday wishes, Islamic baby names, Urdu messages and AI fun tools.',
             'sameAs' => array_values(config('site.social', []))];
         $ld[] = ['@context' => 'https://schema.org', '@type' => 'WebSite', '@id' => 'https://buntyfun.com/#website', 'name' => 'BuntyFun', 'url' => route('home'),
