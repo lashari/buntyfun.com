@@ -30,7 +30,13 @@
     $faq = collect($meta?->faq ?? [])->filter(fn ($f) => ! empty($f['q']) && ! empty($f['a']))->values();
     $ld = $schema;
     if (request()->routeIs('home')) {
-        $ld[] = ['@context' => 'https://schema.org', '@type' => 'WebSite', 'name' => 'BuntyFun', 'url' => route('home'),
+        // One Organization + one WebSite with stable @ids (entity identity, 6 Dec 2026).
+        $ld[] = ['@context' => 'https://schema.org', '@type' => 'Organization', '@id' => 'https://buntyfun.com/#organization',
+            'name' => 'BuntyFun', 'url' => 'https://buntyfun.com/', 'logo' => 'https://buntyfun.com/images/brand/icon-512.png',
+            'description' => 'Free browser games, quizzes, birthday wishes, Islamic baby names, Urdu messages and AI fun tools.',
+            'sameAs' => array_values(config('site.social', []))];
+        $ld[] = ['@context' => 'https://schema.org', '@type' => 'WebSite', '@id' => 'https://buntyfun.com/#website', 'name' => 'BuntyFun', 'url' => route('home'),
+            'publisher' => ['@id' => 'https://buntyfun.com/#organization'],
             'potentialAction' => ['@type' => 'SearchAction', 'target' => route('search').'?q={search_term_string}', 'query-input' => 'required name=search_term_string']];
     }
     if ($breadcrumbs) {
@@ -264,6 +270,14 @@
                             onclick="window.googlefc = window.googlefc || {}; googlefc.callbackQueue = googlefc.callbackQueue || []; googlefc.callbackQueue.push(function () { googlefc.showRevocationMessage(); });">Privacy settings</button>
                 @endif
             </div>
+            @if (config('site.social'))
+                <p class="mt-4 flex flex-wrap gap-x-4 gap-y-2">
+                    <span class="text-navy-200">Follow BuntyFun:</span>
+                    @foreach (config('site.social') as $name => $url)
+                        <a href="{{ $url }}" target="_blank" rel="noopener me" class="hover:text-white">{{ $name }}</a>
+                    @endforeach
+                </p>
+            @endif
             <p class="mt-6 text-navy-200">&copy; {{ now()->year }} BuntyFun.com</p>
         </div>
     </footer>
