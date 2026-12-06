@@ -8,6 +8,13 @@ return [
     'contact_email' => env('SITE_CONTACT_EMAIL'),
     'operator' => env('SITE_OPERATOR'),          // person or business that runs BuntyFun
     'country' => env('SITE_COUNTRY'),            // where the operator is based (governing law in Terms)
+    // BuntyFun's own social accounts (checked live 6 Dec 2026). Used for the Organization
+    // sameAs on the home page and the footer links. No other brand's accounts belong here.
+    'social' => [
+        'Facebook' => 'https://www.facebook.com/buntyfun',
+        'Instagram' => 'https://www.instagram.com/buntyfun.official/',
+        'Pinterest' => 'https://www.pinterest.com/buntyfun_com/',
+    ],
     'policies_updated' => '2026-11-20',          // bump when Privacy/Terms text changes
 
     // Single wish/Urdu/message pages are one short text each. They stay reachable and
