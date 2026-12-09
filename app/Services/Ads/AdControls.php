@@ -2,6 +2,9 @@
 
 namespace App\Services\Ads;
 
+use App\Content\OssGames;
+use App\Models\Game;
+use App\Models\Naat;
 use App\Models\Setting;
 
 /**
@@ -89,8 +92,33 @@ class AdControls
         if (! ($s['sections'][self::sectionFor(request()->route()?->getName())] ?? false)) {
             return false;
         }
+        if (self::childDirectedHere()) {
+            return false;
+        }
 
         return ! self::pathExcluded(request()->path(), $s['excluded']);
+    }
+
+    /**
+     * Pages made mainly for children never load ads (Google child-directed rules, families trust):
+     * games whose audience is kids (+ whole family) but not teens or adults, and the naats-for-children pages.
+     */
+    public static function childDirectedHere(): bool
+    {
+        $route = request()->route();
+        if (! $route) {
+            return false;
+        }
+        $game = $route->parameter('game');
+        if ($game instanceof Game && OssGames::isForKids($game)) {
+            return true;
+        }
+        $naat = $route->parameter('naat');
+        if ($naat instanceof Naat && $naat->category === 'kids') {
+            return true;
+        }
+
+        return $route->getName() === 'naats.category' && $route->parameter('category') === 'kids';
     }
 
     /** Counts manual ad units on this page; false once the per-page limit is reached. */
