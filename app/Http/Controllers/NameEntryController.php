@@ -60,6 +60,6 @@ class NameEntryController extends Controller
             ->take(4)
             ->get();
 
-        return view('name-entries.show', ['name' => $nameEntry->load('audio'), 'related' => $related]);
+        return view('name-entries.show', ['name' => $nameEntry->load('audio'), 'related' => $related, 'verse' => $nameEntry->verse()]);
     }
 }
