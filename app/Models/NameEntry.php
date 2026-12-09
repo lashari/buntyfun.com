@@ -31,5 +31,56 @@ class NameEntry extends Model
         return $this->hasOne(AudioTrack::class, 'ref_id')->where('kind', 'name')->where('status', 'published')->latest('id');
     }
 
+    /** A name page without a Quran verse needs at least this many words of meaning to be shown to search engines. */
+    public const MIN_INDEX_WORDS = 12;
+
+    /** Surah and ayah from quranic_ref ("Quran 18:46"), or null. */
+    public function verseRef(): ?array
+    {
+        return preg_match('/(\d{1,3}):(\d{1,3})/', (string) $this->quranic_ref, $m) ? [(int) $m[1], (int) $m[2]] : null;
+    }
+
+    /**
+     * Index rule (11-26-2026): uncertain / unreviewed names and short-meaning names with no verse stay on the
+     * site for visitors but are noindex and out of the sitemap (thin pages; ads are off on noindex pages).
+     */
+    public function isIndexable(): bool
+    {
+        if ($this->status !== 'published' || in_array($this->verification, ['uncertain', 'needs_review'], true) || ($this->meta?->noindex ?? false)) {
+            return false;
+        }
+
+        return $this->verseRef() !== null || preg_match_all('/[\p{L}\p{N}]+/u', (string) $this->meaning) >= self::MIN_INDEX_WORDS;
+    }
+
+    /**
+     * The cited verse from the site's own Quran library: Arabic + published translations + link to it in context.
+     * Null when there is no reference or the Quran library is not loaded.
+     */
+    public function verse(): ?array
+    {
+        if (! ($ref = $this->verseRef())) {
+            return null;
+        }
+        try {
+            $ayah = QuranAyah::where('surah', $ref[0])->where('ayah', $ref[1])->first(['id', 'surah', 'ayah', 'text_uthmani']);
+            $surah = $ayah ? QuranSurah::find($ref[0]) : null;
+        } catch (\Illuminate\Database\QueryException) {
+            return null;
+        }
+        if (! $ayah || ! $surah) {
+            return null;
+        }
+        $live = QuranTranslation::live();
+        $texts = $live->isEmpty() ? collect() : \Illuminate\Support\Facades\DB::table('quran_translation_texts')
+            ->where('ayah_id', $ayah->id)->whereIn('translation_id', $live->pluck('id'))->pluck('text', 'translation_id');
+
+        return [
+            'surah' => $surah, 'ayah' => $ayah->ayah, 'arabic' => $ayah->text_uthmani,
+            'translations' => $live->filter(fn ($t) => isset($texts[$t->id]))->map(fn ($t) => ['t' => $t, 'text' => $texts[$t->id]])->values(),
+            'url' => $surah->url().'#ayah-'.$ayah->ayah,
+        ];
+    }
+
     public const CATEGORIES = ['general' => 'General', 'quranic' => 'Quranic word', 'prophet' => 'Prophet', 'sahaba' => 'Companion (Sahabi)', 'sahabiyah' => 'Companion (Sahabiyah)'];
 }

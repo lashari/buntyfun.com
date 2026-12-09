@@ -108,7 +108,7 @@ class SeoController extends Controller
             }
         }
 
-        foreach (NameEntry::indexable()->get() as $name) {
+        foreach (NameEntry::indexable()->with('meta')->get()->filter->isIndexable() as $name) {
             $urls->push(['loc' => route('name-entries.show', $name), 'changefreq' => 'yearly']);
         }
 
