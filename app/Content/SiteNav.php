@@ -74,6 +74,7 @@ class SiteNav
                 'intro' => 'The Quran with audio, Muslim names with sourced meanings and pronunciation, masnoon duas, naats and the 99 Names of Allah.',
                 'links' => array_values(array_filter([
                     $live['quran'] ? [route('quran.index'), 'Quran with audio'] : null,
+                    [url('quran-tutor').'/', 'Quran recitation tutor'],
                     [route('name-entries.index'), 'Islamic names'],
                     [route('name-entries.list', 'boys'), 'Boys names'],
                     [route('name-entries.list', 'girls'), 'Girls names'],
