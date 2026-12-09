@@ -82,6 +82,29 @@
                     @endforeach
                 </ul>
                 @isset($guide['note'])<p>{{ $guide['note'] }}</p>@endisset
+                @if (! empty($guide['tips']))
+                    <h3>Tips for a better result</h3>
+                    <ul>
+                        @foreach ($guide['tips'] as $tip)
+                            <li>{{ $tip }}</li>
+                        @endforeach
+                    </ul>
+                @endif
+                @if (! empty($guide['faq']))
+                    <h2>Questions</h2>
+                    @foreach ($guide['faq'] as [$q, $a])
+                        <h3>{{ $q }}</h3>
+                        <p>{{ $a }}</p>
+                    @endforeach
+                @endif
+                @if (! empty($guide['related']))
+                    <h3>Ready-made on BuntyFun</h3>
+                    <ul>
+                        @foreach ($guide['related'] as [$label, $path])
+                            <li><a href="{{ url($path) }}">{{ $label }}</a></li>
+                        @endforeach
+                    </ul>
+                @endif
             </section>
         @endif
 
