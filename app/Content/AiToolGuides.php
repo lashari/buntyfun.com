@@ -73,8 +73,145 @@ class AiToolGuides
         ],
     ];
 
+    /**
+     * Tips for a better result, common questions and the site's own hand-written pages on the same theme
+     * (12-10-2026: AI Fun pages had ~70 unique words; this is what a visitor actually needs before typing).
+     */
+    public const MORE = [
+        'joke-generator' => [
+            'tips' => [
+                'Name one clear subject, such as "traffic in Lahore", rather than a whole sentence. The joke stays sharper.',
+                'Say who will read it ("for my office group", "for kids") so the humour suits that crowd.',
+                'Press Generate two or three times and keep the best one. Every press writes a new joke.',
+            ],
+            'faq' => [
+                ['Are the jokes safe to share with family?', 'The tool is told to write clean jokes with no swearing and nothing about religion, race or other groups. It is still an AI, so read the joke before you forward it.'],
+                ['Can it write jokes in Urdu?', 'Type your topic in Urdu, or add "in Urdu", and it usually answers in Urdu. Wordplay works best in the language you type in.'],
+                ['Why did I get a similar joke twice?', 'A one-word topic gives the model little to work with. Add a detail such as a place, a person or a situation to get something fresh.'],
+            ],
+            'related' => [['Daily riddle and brain teaser', '/daily'], ['Free quizzes with answers', '/quizzes'], ['Friendship messages', '/friendship-messages']],
+        ],
+        'roast-generator' => [
+            'tips' => [
+                'Give one or two harmless, well-known habits ("always late", "steals fries"). Habits make funnier roasts than looks.',
+                'Use a first name or a nickname only. Never type a full name, workplace or anything private.',
+                'If the result feels too sharp for your friend, press Generate again; each version is different.',
+            ],
+            'faq' => [
+                ['What will the tool refuse to write?', 'It is told to stay affectionate and to avoid appearance, religion, ethnicity, disability and other sensitive traits. Requests aimed at hurting someone are blocked.'],
+                ['Is it okay to post a roast publicly?', 'Only if the person would laugh at it too. A roast that works in a private chat between friends can feel unkind on a public post.'],
+                ['Can I roast myself?', 'Yes. Type your own habits ("me, 40 open browser tabs") for a self-roast to use as a caption or a bio line.'],
+            ],
+            'related' => [['Funny birthday wishes', '/birthday-wishes'], ['Friendship messages', '/friendship-messages'], ['Caption generator', '/ai-fun/caption-generator']],
+        ],
+        'nickname-generator' => [
+            'tips' => [
+                'Mix a name with a trait or hobby ("Ayesha, chess") for nicknames that feel personal.',
+                'Add the use ("for a gaming tag", "for a cricket team") to get the right length and style.',
+                'Check a gaming or social username is free on that platform before you settle on it.',
+            ],
+            'faq' => [
+                ['How many ideas do I get?', 'Five short nicknames, one per line. Generate again for five more.'],
+                ['Can I use these as usernames?', 'Yes, they are yours to use. Some may already be taken on a given site, and very short ones usually are.'],
+                ['Are the nicknames kind?', 'The tool is asked for friendly, clean nicknames. If one could be read as teasing, skip it, especially for children.'],
+            ],
+            'related' => [['Islamic baby names with meanings', '/islamic-names'], ['Bio generator', '/ai-fun/bio-generator'], ['Free browser games', '/games']],
+        ],
+        'caption-generator' => [
+            'tips' => [
+                'Describe what is in the photo and the mood: "rainy rooftop, chai, quiet evening" beats "nice pic".',
+                'Say where it will go (Instagram, WhatsApp status, LinkedIn) so the tone and length fit.',
+                'Add a short hashtag or emoji yourself afterwards; the caption stays cleaner without a pile of tags.',
+            ],
+            'faq' => [
+                ['Does the tool see my photo?', 'No. It only reads the words you type. Describe the picture in a few words.'],
+                ['Can I get a caption in Urdu or Roman Urdu?', 'Yes. Write your description in that language or add "in Roman Urdu".'],
+                ['Is a quote a better caption?', 'Sometimes. For a thoughtful photo, a short line from a real author can work better; browse our quotes by topic.'],
+            ],
+            'related' => [['Quotes by topic', '/quotes'], ['Motivational quotes', '/motivational-quotes'], ['HD wallpapers', '/wallpapers']],
+        ],
+        'birthday-message-generator' => [
+            'tips' => [
+                'Include one true detail: a shared memory, a hobby or the age they are turning. That is what makes a message feel written for them.',
+                'Say the relationship (mother, colleague, best friend) so the tone is right: warm for family, lighter for friends.',
+                'Treat the result as a first draft. Change a word or two so it sounds like you.',
+            ],
+            'faq' => [
+                ['Can it write a birthday message in Urdu?', 'Yes. Type the details in Urdu or add "in Urdu". We also have hand-written Urdu birthday wishes ready to copy.'],
+                ['How long is the message?', 'Usually two to four sentences, short enough for a card, WhatsApp or a social post.'],
+                ['Should I add a dua?', 'Many families like one. Add "with a dua" to your details, or end the message with your own.'],
+            ],
+            'related' => [['Birthday wishes by relationship', '/birthday-wishes'], ['Urdu birthday wishes', '/birthday-wishes/urdu'], ['Anniversary wishes', '/anniversary-wishes']],
+        ],
+        'pickup-line-generator' => [
+            'tips' => [
+                'Pick a theme the other person loves (books, cricket, coding) so the line becomes an inside joke.',
+                'The cheesier the better: these work as a laugh, not as a serious approach.',
+                'Use them on cards, themed parties or between friends who know it is a joke.',
+            ],
+            'faq' => [
+                ['Are the lines clean?', 'Yes, the tool is told to keep them light and respectful with nothing explicit.'],
+                ['Will these work on a date?', 'They are meant to make people laugh. Real conversation and respect matter far more than any line.'],
+                ['Can I make one for a science class?', 'Yes. Themes like chemistry, physics or maths give classic nerdy puns that students enjoy.'],
+            ],
+            'related' => [['Joke generator', '/ai-fun/joke-generator'], ['Anniversary wishes', '/anniversary-wishes'], ['Free quizzes', '/quizzes']],
+        ],
+        'story-generator' => [
+            'tips' => [
+                'Give a character and a problem ("a shy lion who cannot roar"). A problem gives the story a shape.',
+                'Add the reader\'s age ("for a 6-year-old") for simpler words and a gentle ending.',
+                'Ask for a lesson ("about sharing") if you want a moral at the end.',
+            ],
+            'faq' => [
+                ['How long are the stories?', 'Micro-stories of under 100 words, about one minute to read aloud.'],
+                ['Are they suitable for children?', 'The tool is told to keep stories family-friendly. Read it first if it is for a young child, as with any AI text.'],
+                ['Can I use a story in class or on my blog?', 'Yes, but say it was written with AI help, and edit it so it is in your own voice.'],
+            ],
+            'related' => [['Games for kids', '/games?for=kids'], ['Naats for children', '/naats/c/kids'], ['Daily brain challenge', '/daily']],
+        ],
+        'challenge-generator' => [
+            'tips' => [
+                'Say where you are and with whom ("at home with cousins", "office, 10 minutes").',
+                'Add "no equipment" or "quiet" if you cannot make noise or mess.',
+                'Turn it into a contest: take turns, keep score, the loser makes chai.',
+            ],
+            'faq' => [
+                ['Are the challenges safe?', 'They are meant to be: no food dares, heights, fire or anything risky. Skip any challenge that does not feel right.'],
+                ['Can kids do them?', 'Most are fine for families. Add "for kids" to your input and an adult should still read it first.'],
+                ['What if we finish quickly?', 'Press Generate again, or move on to one of our free games or quizzes.'],
+            ],
+            'related' => [['Free browser games', '/games'], ['Quizzes with explained answers', '/quizzes'], ['Daily riddle', '/daily']],
+        ],
+        'bio-generator' => [
+            'tips' => [
+                'List three things: what you do, what you love and one fun fact. Bios with a detail people remember get more follows.',
+                'Say the platform. LinkedIn wants clear and professional; Instagram can be playful.',
+                'Keep the city general and leave out phone numbers, school names and anything private.',
+            ],
+            'faq' => [
+                ['How long is the bio?', 'One or two short lines, sized for Instagram, TikTok or X. Trim further for tight limits.'],
+                ['Can I get a professional bio?', 'Yes. Add "for LinkedIn" or "professional" and it writes in a more formal tone.'],
+                ['Can I add emoji?', 'Add "with emoji" to your input, or put your own in afterwards.'],
+            ],
+            'related' => [['Nickname generator', '/ai-fun/nickname-generator'], ['Caption generator', '/ai-fun/caption-generator'], ['Quotes by topic', '/quotes']],
+        ],
+        'greeting-generator' => [
+            'tips' => [
+                'Name the occasion and the person ("Eid, my teacher") so the greeting fits both.',
+                'Say the style you want (formal for a boss, warm for family, short for a group chat).',
+                'For religious occasions, add the dua or phrase your family uses, such as "Eid Mubarak, Taqabbal Allahu minna wa minkum".',
+            ],
+            'faq' => [
+                ['Which occasions does it handle?', 'Any: Eid, Ramadan, Jummah, weddings, a new baby, a new job, exams, get well soon, new year and more.'],
+                ['Can it write in Urdu?', 'Yes. Write your request in Urdu or add "in Urdu".'],
+                ['Is there a ready-made list instead?', 'Yes. Our message pages have hand-picked greetings for Eid, good morning, thank you, get well and more.'],
+            ],
+            'related' => [['Eid Mubarak messages', '/eid-mubarak-messages'], ['New Year wishes 2027', '/new-year-wishes'], ['Get well soon messages', '/get-well-soon-messages']],
+        ],
+    ];
+
     public static function for(string $slug): ?array
     {
-        return self::ALL[$slug] ?? null;
+        return isset(self::ALL[$slug]) ? self::ALL[$slug] + (self::MORE[$slug] ?? []) : null;
     }
 }
