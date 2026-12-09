@@ -778,4 +778,12 @@ class OssGames
 
         return self::for($game->slug)['audience'] ?? ['family'];
     }
+
+    /** Made mainly for children: audience includes kids and neither teens nor adults. */
+    public static function isForKids(\App\Models\Game $game): bool
+    {
+        $a = self::audienceOf($game);
+
+        return in_array('kids', $a, true) && ! array_intersect(['teens', 'adults'], $a);
+    }
 }
