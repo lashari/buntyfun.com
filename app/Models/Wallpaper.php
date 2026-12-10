@@ -63,6 +63,33 @@ class Wallpaper extends Model
             || isset(\App\Content\ThinPages::WALLPAPER_REDIRECTS[$this->slug]);
     }
 
+    /** BuntyFun's own note + measured colours (App\Content\WallpaperNotes), or null. */
+    public function note(): ?array
+    {
+        $n = \App\Content\WallpaperNotes::NOTES[$this->slug] ?? null;
+
+        return $n ? ['text' => $n[0], 'colors' => $n[1], 'tone' => $n[2]] : null;
+    }
+
+    /** Which screens this picture fits, from its width and height. */
+    public function screenFit(): ?string
+    {
+        if (! $this->width || ! $this->height) {
+            return null;
+        }
+        $r = $this->width / $this->height;
+        $fit = match (true) {
+            $r >= 2.1 => 'ultra-wide monitors and dual-screen desktops',
+            $r >= 1.6 => 'widescreen laptops and monitors (16:9 and 16:10)',
+            $r >= 1.2 => 'desktop monitors and tablets held sideways',
+            $r >= 0.8 => 'both phones and monitors: it is nearly square, so you can crop either way',
+            default => 'phones and tablets held upright',
+        };
+        $sharp = max($this->width, $this->height) >= 3840 ? ' Sharp enough for 4K screens.' : (max($this->width, $this->height) >= 2560 ? ' Sharp on 1440p and Full HD screens.' : '');
+
+        return 'Best on '.$fit.'.'.$sharp;
+    }
+
     /** Where the caption came from, for the credit line under it. */
     public function descriptionSource(): ?string
     {

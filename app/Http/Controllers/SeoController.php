@@ -30,6 +30,8 @@ class SeoController extends Controller
             ['loc' => route('pages.privacy'), 'changefreq' => 'yearly'],
             ['loc' => route('pages.terms'), 'changefreq' => 'yearly'],
             ['loc' => route('pages.editorial'), 'changefreq' => 'yearly'],
+            // Quran Tutor: separate static app under /quran-tutor/ (canonical set in its own page head).
+            ['loc' => url('/').'/quran-tutor/', 'changefreq' => 'monthly'],
         ]);
 
         // Empty sections are noindex until something is published — keep them out of the sitemap too.
