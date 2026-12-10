@@ -53,12 +53,12 @@ class NameEntryController extends Controller
         abort_unless($nameEntry->status === 'published', 404);
         \App\Models\ContentView::track($nameEntry);
 
-        $related = NameEntry::where('status', 'published')
-            ->where('gender', $nameEntry->gender)
-            ->where('id', '!=', $nameEntry->id)
-            ->inRandomOrder()
-            ->take(4)
-            ->get();
+        // Stable neighbours (12-10-2026, was inRandomOrder): the 3 names before and after in A-Z order, same gender,
+        // so every crawl sees the same internal links.
+        $base = fn () => NameEntry::where('status', 'published')->where('gender', $nameEntry->gender)->where('id', '!=', $nameEntry->id);
+        $related = $base()->where('name_en', '<', $nameEntry->name_en)->orderByDesc('name_en')->take(3)->get()->reverse()
+            ->concat($base()->where('name_en', '>=', $nameEntry->name_en)->orderBy('name_en')->take(3)->get())
+            ->values();
 
         return view('name-entries.show', ['name' => $nameEntry->load('audio'), 'related' => $related, 'verse' => $nameEntry->verse()]);
     }

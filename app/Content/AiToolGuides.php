@@ -210,8 +210,63 @@ class AiToolGuides
         ],
     ];
 
+    /**
+     * Hand-written ready-made results (12-10-2026): the tools Google shows most had no finished text on the page,
+     * so a visitor who cannot or will not generate still gets something to copy.
+     */
+    public const SAMPLES = [
+        'pickup-line-generator' => [
+            'Are you a cup of chai? Because you make every rainy day better.',
+            'Are you made of copper and tellurium? Because you are Cu-Te.',
+            'If you were a vegetable, you would be a cute-cumber.',
+            'Are you a library book? Because I keep checking you out.',
+            'Is your name Wi-Fi? Because I am feeling a strong connection.',
+            'You must be a plate of biryani, because nobody can say no to you.',
+            'Are you a cricket ball? Because you just bowled me over.',
+            'If you were a triangle, you would be acute one.',
+            'Are you a parking ticket? Because you have "fine" written all over you.',
+            'You must be the square root of -1, because you cannot be real.',
+        ],
+        'joke-generator' => [
+            'Why did the student eat his homework? Because the teacher said it was a piece of cake.',
+            'I told my phone I needed a break. Now it only opens the calculator.',
+            'Why did the cricket ball go to school? It wanted to be a little more bowl-d.',
+            'My alarm clock and I have a deal: it rings, I ignore it, we both pretend it worked.',
+            'Why are fish so smart? They live in schools.',
+            'Load-shedding taught me one thing: the fridge light was my best friend.',
+            'Why did the computer go to the doctor? It had a virus and too many tabs open.',
+            'I tried to start a diet, but the samosas started a protest.',
+            'What do you call a sleeping bull? A bulldozer.',
+            'Why did the math book look sad? It had too many problems.',
+        ],
+        'greeting-generator' => [
+            'Eid Mubarak! May Allah accept your fasts and prayers and fill your home with peace and happiness.',
+            'Jummah Mubarak to everyone in the family. May this blessed day bring you ease and many answered duas.',
+            'Congratulations on your new job! You worked hard for this, and it shows. Wishing you a great first week.',
+            'Get well soon. We miss your smile and your stories. Rest, recover and come back stronger.',
+            'Congratulations on your baby! May your little one grow up healthy, happy and surrounded by love.',
+            'Happy New Year! Thank you for being part of my last year. Here is to more laughter in the next one.',
+            'Ramadan Mubarak! May this month bring you closeness to Allah, patience and a heart full of gratitude.',
+            'Best of luck in your exams. You have prepared well; stay calm, read every question twice and trust yourself.',
+            'Congratulations on your wedding! May your life together be full of kindness, barakah and good laughs.',
+            'Thank you for everything you did for us. Your help meant more than words can say.',
+        ],
+        'birthday-message-generator' => [
+            'Happy birthday, Abbu! Thank you for every early morning, every school run and every "I am proud of you".',
+            'Happy birthday to my best friend: the one who knows all my secrets and still picks up my calls.',
+            'Happy birthday, Ammi! Your duas are the reason good things keep finding me.',
+            'Wishing you a birthday as sweet as the cake you always bring to the office. Happy birthday!',
+            'Happy birthday, little dinosaur expert! May your year be roar-some and full of adventures.',
+            'Another year older, still not wiser about bedtime. Happy birthday, troublemaker!',
+            'Happy birthday to my brother, my first teammate and still my favourite opponent.',
+            'Happy birthday! May this year bring you good health, open doors and a reason to smile every day.',
+            'Happy 60th! Sixty years of wisdom, kindness and the best stories. Here is to many more.',
+            'Happy birthday to the friend who turns every ordinary day into a memory. Stay just as you are.',
+        ],
+    ];
+
     public static function for(string $slug): ?array
     {
-        return isset(self::ALL[$slug]) ? self::ALL[$slug] + (self::MORE[$slug] ?? []) : null;
+        return isset(self::ALL[$slug]) ? self::ALL[$slug] + (self::MORE[$slug] ?? []) + ['samples' => self::SAMPLES[$slug] ?? []] : null;
     }
 }
