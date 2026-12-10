@@ -56,6 +56,13 @@ class Wallpaper extends Model
         return str_word_count((string) $this->description) >= self::MIN_DESCRIPTION_WORDS;
     }
 
+    /** Approved audit list: page stays for visitors, noindex and out of the sitemap. */
+    public function isThinNoindex(): bool
+    {
+        return in_array($this->slug, \App\Content\ThinPages::WALLPAPER_SLUGS, true)
+            || isset(\App\Content\ThinPages::WALLPAPER_REDIRECTS[$this->slug]);
+    }
+
     /** Where the caption came from, for the credit line under it. */
     public function descriptionSource(): ?string
     {
