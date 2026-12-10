@@ -82,6 +82,18 @@
                     @endforeach
                 </ul>
                 @isset($guide['note'])<p>{{ $guide['note'] }}</p>@endisset
+                @if (! empty($guide['samples']))
+                    <h2>Ready-made {{ Str::lower(Str::before($tool->title, ' Generator')) }}s you can copy</h2>
+                    <p>Written by our team, not by the AI. Tap Copy and paste it anywhere.</p>
+                    <ul class="not-prose mt-3 space-y-2">
+                        @foreach ($guide['samples'] as $sample)
+                            <li x-data="{ ok: false }" class="flex items-start justify-between gap-3 rounded-lg border border-slate-200 bg-white p-3 text-sm">
+                                <span>{{ $sample }}</span>
+                                <button type="button" class="shrink-0 text-xs font-semibold text-navy-600" @click="navigator.clipboard.writeText(@js($sample)); ok = true; setTimeout(() => ok = false, 1500)"><span x-show="!ok">Copy</span><span x-show="ok" x-cloak>Copied!</span></button>
+                            </li>
+                        @endforeach
+                    </ul>
+                @endif
                 @if (! empty($guide['tips']))
                     <h3>Tips for a better result</h3>
                     <ul>

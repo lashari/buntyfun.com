@@ -55,6 +55,28 @@
             </section>
         @endif
 
+        @php
+            // Quick answers (12-10-2026): the questions people search ("yusuf meaning", "... in urdu"), answered only from
+            // this name's own checked fields; a question is left out when the field is empty.
+            $qa = array_filter([
+                ['What does the name '.$name->name_en.' mean?', $name->meaning],
+                ['Is '.$name->name_en.' a boy or girl name?', $name->name_en.' is a '.Str::lower($genderLabel).' name'.(($name->category ?? 'general') !== 'general' ? ' ('.(\App\Models\NameEntry::CATEGORIES[$name->category] ?? $name->category).').' : '.')],
+                $name->name_ur ? ['How do you write '.$name->name_en.' in Urdu?', 'In Urdu it is written '.$name->name_ur.'.'] : null,
+                $name->name_ar ? ['How do you write '.$name->name_en.' in Arabic?', 'In Arabic it is written '.$name->name_ar.'.'] : null,
+                $name->pronunciation ? ['How do you pronounce '.$name->name_en.'?', 'Say it '.$name->pronunciation.' (capitals mark the stressed part).'] : null,
+                $name->origin ? ['What is the origin of '.$name->name_en.'?', 'The name is of '.$name->origin.' origin.'] : null,
+                $name->quranic_ref ? ['Is '.$name->name_en.' in the Quran?', 'Yes. This page cites '.$name->quranic_ref.'.'] : null,
+            ]);
+        @endphp
+        <section class="mt-8" aria-labelledby="h-qa">
+            <h2 id="h-qa" class="text-lg font-bold">{{ $name->name_en }}: quick answers</h2>
+            <dl class="mt-3 divide-y divide-slate-200 rounded-xl border border-slate-200 bg-white text-sm">
+                @foreach ($qa as [$q, $a])
+                    <div class="p-4"><dt class="font-semibold">{{ $q }}</dt><dd class="mt-1 text-slate-700" @if (preg_match('/\p{Arabic}/u', $a)) dir="auto" @endif>{{ $a }}</dd></div>
+                @endforeach
+            </dl>
+        </section>
+
         @if (in_array($name->verification, ['uncertain', 'needs_review'], true))
             <p class="mt-6 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">{{ $name->verification === 'uncertain' ? 'The meaning of this name is uncertain; scholars and dictionaries differ.' : 'This meaning has not yet been checked by an editor.' }}</p>
         @endif
@@ -68,7 +90,7 @@
 
         @if ($related->isNotEmpty())
             <div class="mt-10">
-                <h2 class="text-lg font-semibold">More {{ Str::lower($genderLabel) }} names</h2>
+                <h2 class="text-lg font-semibold">{{ $genderLabel }} names near {{ $name->name_en }} (A–Z)</h2>
                 <div class="mt-3 grid grid-cols-2 gap-3">
                     @foreach ($related as $r)
                         <a href="{{ route('name-entries.show', $r) }}" class="rounded-lg border border-slate-200 bg-white p-3 text-sm hover:shadow-sm">
@@ -80,7 +102,7 @@
             </div>
         @endif
 
-        <a href="{{ route('name-entries.index') }}" class="mt-8 block text-sm text-slate-500 hover:underline">Browse all names</a>
+        <p class="mt-8 text-sm text-slate-500"><a href="{{ route('name-entries.index', ['letter' => Str::upper(Str::substr($name->name_en, 0, 1))]) }}" class="hover:underline">All names starting with {{ Str::upper(Str::substr($name->name_en, 0, 1)) }}</a> · <a href="{{ route('name-entries.index') }}" class="hover:underline">Browse all names</a></p>
         <x-explore group="islamic" title="More Islamic names and resources" />
     </div>
 </x-layout>
