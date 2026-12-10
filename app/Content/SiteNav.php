@@ -61,6 +61,7 @@ class SiteNav
                     [route('birthday-messages.index'), 'Birthday wishes'],
                     [route('birthday-messages.urdu'), 'Urdu birthday wishes'],
                     [route('messages.new-year'), 'New Year wishes'],
+                    [route('messages.page', 'ramadan-mubarak-messages'), 'Ramadan Mubarak messages'],
                     [route('messages.page', 'eid-mubarak-messages'), 'Eid Mubarak messages'],
                     [route('messages.page', 'good-morning-messages'), 'Good morning messages'],
                     [route('messages.page', 'good-night-messages'), 'Good night messages'],

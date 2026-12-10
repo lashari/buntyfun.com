@@ -62,6 +62,17 @@
             </ul>
         </section>
 
+        @if (! empty($page['links']))
+            <section class="mt-10">
+                <h2 class="text-lg font-bold">Also on BuntyFun</h2>
+                <ul class="mt-3 list-disc space-y-1 pl-5 text-slate-700">
+                    @foreach ($page['links'] as [$label, $path])
+                        <li><a href="{{ url($path) }}" class="text-navy-600 underline">{{ $label }}</a></li>
+                    @endforeach
+                </ul>
+            </section>
+        @endif
+
         <section class="mt-10">
             <h2 class="text-lg font-bold">More messages</h2>
             <div class="mt-3 flex flex-wrap gap-2 text-sm">
