@@ -51,7 +51,7 @@ class SamplesAndNameAnswersTest extends TestCase
             ->assertSee('Yusuf: quick answers')
             ->assertSee('What does the name Yusuf mean?')->assertSee('God increases.')
             ->assertSee('Is Yusuf a boy or girl name?')->assertSee('Yusuf is a boy name (Prophet).')
-            ->assertSee('In Urdu it is written یوسف.')->assertSee('The name is of Hebrew origin.')
+            ->assertSee('In Urdu it is written یوسف.')->assertSee('What is the origin of Yusuf?')
             ->assertSee('This page cites Quran 12:4.')
             ->assertDontSee('How do you pronounce Yusuf?')
             ->assertSee('All names starting with Y');

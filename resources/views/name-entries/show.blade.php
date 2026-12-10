@@ -64,7 +64,7 @@
                 $name->name_ur ? ['How do you write '.$name->name_en.' in Urdu?', 'In Urdu it is written '.$name->name_ur.'.'] : null,
                 $name->name_ar ? ['How do you write '.$name->name_en.' in Arabic?', 'In Arabic it is written '.$name->name_ar.'.'] : null,
                 $name->pronunciation ? ['How do you pronounce '.$name->name_en.'?', 'Say it '.$name->pronunciation.' (capitals mark the stressed part).'] : null,
-                $name->origin ? ['What is the origin of '.$name->name_en.'?', 'The name is of '.$name->origin.' origin.'] : null,
+                $name->origin ? ['What is the origin of '.$name->name_en.'?', Str::finish(Str::ucfirst($name->origin), '.')] : null,
                 $name->quranic_ref ? ['Is '.$name->name_en.' in the Quran?', 'Yes. This page cites '.$name->quranic_ref.'.'] : null,
             ]);
         @endphp
