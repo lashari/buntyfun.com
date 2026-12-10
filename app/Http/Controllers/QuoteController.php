@@ -9,11 +9,7 @@ use Illuminate\Http\Request;
 
 class QuoteController extends Controller
 {
-    /** An author page is indexed (and in the sitemap) from this many published quotes (12-10-2026: was 5). */
-    public const MIN_AUTHOR_INDEX = 7;
-
-    /** Authors listed on /quotes from this many quotes, so pages that dropped out of the index keep their link. */
-    public const MIN_AUTHOR_LIST = 5;
+    public const MIN_AUTHOR_INDEX = 5;
 
     public function index(Request $request, DailyPicker $picker)
     {
@@ -33,7 +29,7 @@ class QuoteController extends Controller
             'topics' => $this->topicCounts(),
             'authors' => Quote::where('status', 'published')->where('author', '!=', 'Anonymous')
                 ->selectRaw('author, author_slug, count(*) c')->groupBy('author', 'author_slug')
-                ->having('c', '>=', self::MIN_AUTHOR_LIST)->orderByDesc('c')->orderBy('author')->get(), // every indexable author (sitemap needs a link) plus the 5-6 quote ones
+                ->having('c', '>=', self::MIN_AUTHOR_INDEX)->orderByDesc('c')->orderBy('author')->get(), // all indexable authors: each one in the sitemap needs a link
             'total' => Quote::where('status', 'published')->count(),
         ]);
     }
@@ -63,7 +59,8 @@ class QuoteController extends Controller
             'intro' => $quotes->total().' '.\Illuminate\Support\Str::plural('quote', $quotes->total()).' by '.$name.', on '
                 .$topics->map(fn ($t) => strtolower(str_replace(' Quotes', '', QuoteTopics::label($t))))->take(5)->implode(', ')
                 .'. Tap a quote to copy it or share it on WhatsApp.',
-            'quotes' => $quotes, 'noindex' => $quotes->total() < self::MIN_AUTHOR_INDEX || $quotes->currentPage() > 1 || $name === 'Anonymous',
+            'quotes' => $quotes, 'noindex' => $quotes->total() < self::MIN_AUTHOR_INDEX || $quotes->currentPage() > 1 || $name === 'Anonymous'
+                || in_array($author, \App\Content\ThinPages::QUOTE_AUTHOR_SLUGS, true),
             'topics' => $this->topicCounts(), 'current' => null,
         ]);
     }

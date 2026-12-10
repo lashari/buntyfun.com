@@ -66,19 +66,22 @@ class ThinPagesAndPoetryIntrosTest extends TestCase
         $this->get('/urdu-poetry/qita')->assertOk()->assertSee('A qita is a short poem');
     }
 
-    public function test_author_pages_index_from_seven_quotes_and_stay_linked(): void
+    public function test_only_the_three_listed_author_pages_are_noindex_and_all_stay_linked(): void
     {
+        $this->assertSame(['euripides', 'publilius-syrus', 'peter-drucker'], ThinPages::QUOTE_AUTHOR_SLUGS);
         $mk = fn ($author, $n) => collect(range(1, $n))->each(fn ($i) => Quote::create(['body' => "$author saying number $i is here.", 'author' => $author,
             'author_slug' => \Illuminate\Support\Str::slug($author), 'topic' => 'wisdom', 'hash' => sha1("$author $i"), 'status' => 'published']));
-        $mk('Six Writer', 6);
-        $mk('Seven Writer', 7);
-        $mk('Filler', 3);
-        $this->assertSame(7, QuoteController::MIN_AUTHOR_INDEX);
-        $this->get('/quotes/author/six-writer')->assertOk()->assertSee('noindex, follow', false);
-        $this->get('/quotes/author/seven-writer')->assertOk()->assertDontSee('noindex', false);
+        $mk('Peter Drucker', 5);
+        $mk('Euripides', 6);
+        $mk('Ovid', 5);
+        $this->assertSame(5, QuoteController::MIN_AUTHOR_INDEX);
+        $this->get('/quotes/author/peter-drucker')->assertOk()->assertSee('<meta name="robots" content="noindex, follow">', false);
+        $this->get('/quotes/author/euripides')->assertOk()->assertSee('noindex, follow', false);
+        $this->get('/quotes/author/ovid')->assertOk()->assertDontSee('noindex', false);
         $map = $this->get(route('sitemap'))->getContent();
-        $this->assertStringNotContainsString('/quotes/author/six-writer<', $map);
-        $this->assertStringContainsString('/quotes/author/seven-writer<', $map);
-        $this->get('/quotes')->assertOk()->assertSee('/quotes/author/six-writer', false)->assertSee('/quotes/author/seven-writer', false);
+        $this->assertStringNotContainsString('/quotes/author/peter-drucker<', $map);
+        $this->assertStringNotContainsString('/quotes/author/euripides<', $map);
+        $this->assertStringContainsString('/quotes/author/ovid<', $map);
+        $this->get('/quotes')->assertOk()->assertSee('/quotes/author/peter-drucker', false)->assertSee('/quotes/author/ovid', false);
     }
 }

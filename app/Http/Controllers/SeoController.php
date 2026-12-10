@@ -88,7 +88,7 @@ class SeoController extends Controller
             }
             $authors = \App\Models\Quote::where('status', 'published')->where('author', '!=', 'Anonymous')
                 ->selectRaw('author_slug, count(*) c')->groupBy('author_slug')->having('c', '>=', \App\Http\Controllers\QuoteController::MIN_AUTHOR_INDEX)->pluck('author_slug');
-            foreach ($authors as $slug) {
+            foreach (array_diff($authors->all(), \App\Content\ThinPages::QUOTE_AUTHOR_SLUGS) as $slug) {
                 $urls->push(['loc' => route('quotes.author', $slug), 'changefreq' => 'monthly']);
             }
         }

@@ -14,4 +14,7 @@ class ThinPages
         'anees-rubai-13', 'anees-rubai-14', 'anees-rubai-15', 'anees-rubai-16', 'anees-rubai-17', 'anees-rubai-18',
         'dard-qita-1', 'dard-qita-2',
     ];
+
+    /** Quote author pages (by author_slug) with the least text of their own; listed on /quotes as before. */
+    public const QUOTE_AUTHOR_SLUGS = ['euripides', 'publilius-syrus', 'peter-drucker'];
 }
