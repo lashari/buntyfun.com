@@ -5,6 +5,9 @@
           :breadcrumbs="['Wallpapers' => route('wallpapers.index'), $label => null]">
     <div class="mx-auto max-w-6xl px-4 py-10">
         <h1 class="text-3xl font-bold">{{ $label }} Wallpapers</h1>
+        @if ($wallpapers->onFirstPage() && ($intro = \App\Content\WallpaperCategoryIntros::TEXT[$category] ?? null))
+            <p class="mt-3 max-w-3xl leading-relaxed text-slate-700">{{ $intro }}</p>
+        @endif
         @include('wallpapers.partials.chips', ['active' => $category])
 
         <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

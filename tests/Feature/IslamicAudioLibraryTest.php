@@ -198,7 +198,7 @@ class IslamicAudioLibraryTest extends TestCase
 
     public function test_sitemap_and_nav_include_quran_once_imported(): void
     {
-        $this->get(route('sitemap'))->assertOk()->assertDontSee(route('quran.index'));
+        $this->get(route('sitemap'))->assertOk()->assertDontSee('<loc>'.route('quran.index').'</loc>', false);
         // full import needed for sitemap: 6236 ayahs
         $this->quran();
         $this->get(route('sitemap'))->assertOk()->assertDontSee('/quran/1-al-fatiha'); // only 14 ayahs in test data

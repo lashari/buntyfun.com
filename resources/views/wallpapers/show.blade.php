@@ -29,6 +29,28 @@
             </a>
         </div>
 
+        @if ($note = $wallpaper->note())
+            <section class="mt-6 rounded-xl border border-slate-200 bg-white p-5">
+                <h2 class="text-base font-semibold">Why we picked this wallpaper</h2>
+                <p class="mt-2 leading-relaxed text-slate-700">{{ $note['text'] }}</p>
+                <dl class="mt-3 space-y-2 text-sm text-slate-700">
+                    @if ($fit = $wallpaper->screenFit())
+                        <div><dt class="inline font-medium text-slate-900">Fits:</dt> <dd class="inline">{{ $fit }} ({{ $wallpaper->width }} × {{ $wallpaper->height }} px)</dd></div>
+                    @endif
+                    @if ($note['colors'])
+                        <div class="flex flex-wrap items-center gap-2"><dt class="font-medium text-slate-900">Main colours:</dt>
+                            @foreach ($note['colors'] as $hex)
+                                <dd class="inline-flex items-center gap-1"><span class="inline-block h-4 w-4 rounded-full border border-slate-300" style="background: {{ $hex }}"></span><code class="text-xs">{{ $hex }}</code></dd>
+                            @endforeach
+                        </div>
+                    @endif
+                    @if ($note['tone'] !== 'mid')
+                        <div><dt class="inline font-medium text-slate-900">Tone:</dt> <dd class="inline">{{ $note['tone'] === 'dark' ? 'Dark picture: works well with dark mode and keeps light icons easy to read.' : 'Light picture: dark icons and text stay easy to read on top of it.' }}</dd></div>
+                    @endif
+                </dl>
+            </section>
+        @endif
+
         @if ($wallpaper->description)
             <section class="mt-6 rounded-xl border border-slate-200 bg-white p-5">
                 <h2 class="text-base font-semibold">About this image</h2>
