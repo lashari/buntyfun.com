@@ -311,6 +311,38 @@ Encyclopaedia Britannica, human body: https://www.britannica.com/science/human-b
                 ['After a bad day, do you know what would cheer them up?', [['Yes, I know exactly what to do', 3], ['Usually', 2], ['I would try something', 1], ['I would have to ask', 0]], null],
             ],
         ],
+        [
+            'slug' => 'ramadan-quiz',
+            'title' => 'Ramadan Quiz: 10 Questions About the Month of Fasting',
+            'intro' => 'Ten questions about Ramadan: when it falls, what the Quran says about fasting, Sehri and Iftar, Laylat al-Qadr and Eid ul-Fitr. Good for a family quiz at Iftar or a classroom warm-up. Every answer comes with a short explanation, and questions about the Quran give the surah and verse so you can read it yourself.',
+            'difficulty' => 'easy',
+            'reviewed' => '2026-12-10',
+            'sources' => "The Quran, Surah Al-Baqarah 2:183, 2:185 and 2:187, and Surah Al-Qadr 97:1-3 (Pickthall translation on this site): https://buntyfun.com/quran/2-al-baqara and https://buntyfun.com/quran/97-al-qadr
+Encyclopaedia Britannica, Ramadan: https://www.britannica.com/topic/Ramadan
+Encyclopaedia Britannica, Eid al-Fitr: https://www.britannica.com/topic/Eid-al-Fitr",
+            'questions' => [
+                ['Ramadan is which month of the Islamic (Hijri) calendar?', [['First', false], ['Seventh', false], ['Ninth', true], ['Twelfth', false]],
+                    'Ramadan is the ninth month. It comes after Shaban and before Shawwal, the month in which Eid ul-Fitr is celebrated.'],
+                ['According to the Quran, what began to be revealed in the month of Ramadan?', [['The Quran', true], ['The Torah', false], ['The Psalms', false], ['The Gospel', false]],
+                    'Surah Al-Baqarah 2:185 says: "The month of Ramadan in which was revealed the Qur\'an, a guidance for mankind".'],
+                ['Which verse says fasting was prescribed for believers as it was for those before them?', [['Al-Fatiha 1:5', false], ['Al-Baqarah 2:183', true], ['Al-Ikhlas 112:1', false], ['Yasin 36:1', false]],
+                    'Al-Baqarah 2:183: "Fasting is prescribed for you, even as it was prescribed for those before you, that ye may ward off (evil)."'],
+                ['What is the meal eaten before dawn during Ramadan called?', [['Iftar', false], ['Sehri (Suhoor)', true], ['Taraweeh', false], ['Itikaf', false]],
+                    'Sehri, also called Suhoor, is eaten before dawn. Iftar is the meal that breaks the fast at sunset.'],
+                ['According to Al-Baqarah 2:187, until when is the fast kept each day?', [['Until noon', false], ['Until Asr', false], ['Until nightfall', true], ['Until midnight', false]],
+                    'The verse says to eat and drink until the white thread of dawn is distinct from the black thread, "then strictly observe the fast till nightfall". In practice the fast is opened at Maghrib, at sunset.'],
+                ['The Quran says Laylat al-Qadr is better than how many months?', [['10 months', false], ['100 months', false], ['1,000 months', true], ['10,000 months', false]],
+                    'Surah Al-Qadr 97:3: "The Night of Power is better than a thousand months." That is more than 83 years.'],
+                ['Which surah is named after Laylat al-Qadr?', [['Surah Al-Qadr (97)', true], ['Surah Al-Fajr (89)', false], ['Surah Al-Layl (92)', false], ['Surah Al-Asr (103)', false]],
+                    'Surah Al-Qadr, the 97th surah, is five verses long. Its first verse says the Quran was revealed on the Night of Power (Laylat al-Qadr).'],
+                ['Why does Ramadan start about 11 days earlier every year on the Gregorian calendar?', [['Because the Islamic calendar follows the Moon', true], ['Because of leap years', false], ['Because of time zones', false], ['It does not move', false]],
+                    'A lunar year of 12 moon cycles is about 354 days, about 11 days shorter than a solar year, so Ramadan moves through all the seasons over roughly 33 years.'],
+                ['What is the festival at the end of Ramadan called?', [['Eid ul-Adha', false], ['Eid ul-Fitr', true], ['Shab-e-Barat', false], ['Ashura', false]],
+                    'Eid ul-Fitr, the festival of breaking the fast, falls on the first day of Shawwal. Eid ul-Adha comes about two months later, at the time of Hajj.'],
+                ['Which charity is paid for each family member before the Eid ul-Fitr prayer?', [['Zakat al-Fitr (Fitrana)', true], ['Jizya', false], ['Kharaj', false], ['Waqf', false]],
+                    'Zakat al-Fitr, called Fitrana in Pakistan, is a small fixed charity paid for each member of the household before the Eid prayer, so that people in need can celebrate Eid too.'],
+            ],
+        ],
     ];
 
     /**
