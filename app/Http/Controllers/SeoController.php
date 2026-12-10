@@ -88,7 +88,7 @@ class SeoController extends Controller
             }
             $authors = \App\Models\Quote::where('status', 'published')->where('author', '!=', 'Anonymous')
                 ->selectRaw('author_slug, count(*) c')->groupBy('author_slug')->having('c', '>=', \App\Http\Controllers\QuoteController::MIN_AUTHOR_INDEX)->pluck('author_slug');
-            foreach ($authors as $slug) {
+            foreach (array_diff($authors->all(), \App\Content\ThinPages::QUOTE_AUTHOR_SLUGS) as $slug) {
                 $urls->push(['loc' => route('quotes.author', $slug), 'changefreq' => 'monthly']);
             }
         }
@@ -204,7 +204,8 @@ class SeoController extends Controller
                 }
             }
         }
-        foreach ($poems as $poem) {
+        // Hub and poet counts above still use every indexable poem; only the thin single pages are left out.
+        foreach ($poems->reject->isThinNoindex() as $poem) {
             $urls->push(['loc' => route('poetry.show', [$poem->poet->slug, $poem->slug]), 'changefreq' => 'yearly', 'lastmod' => $poem->updated_at]);
         }
     }

@@ -59,7 +59,8 @@ class QuoteController extends Controller
             'intro' => $quotes->total().' '.\Illuminate\Support\Str::plural('quote', $quotes->total()).' by '.$name.', on '
                 .$topics->map(fn ($t) => strtolower(str_replace(' Quotes', '', QuoteTopics::label($t))))->take(5)->implode(', ')
                 .'. Tap a quote to copy it or share it on WhatsApp.',
-            'quotes' => $quotes, 'noindex' => $quotes->total() < self::MIN_AUTHOR_INDEX || $quotes->currentPage() > 1 || $name === 'Anonymous',
+            'quotes' => $quotes, 'noindex' => $quotes->total() < self::MIN_AUTHOR_INDEX || $quotes->currentPage() > 1 || $name === 'Anonymous'
+                || in_array($author, \App\Content\ThinPages::QUOTE_AUTHOR_SLUGS, true),
             'topics' => $this->topicCounts(), 'current' => null,
         ]);
     }

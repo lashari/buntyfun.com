@@ -10,7 +10,7 @@
 <x-layout :title="$poem->title.' — '.$poem->poet->name_en.' '.$single.' in Urdu | BuntyFun'"
           :description="$poem->poet->name_en.' '.Str::lower($single).': '.Str::limit($poem->firstLines(2), 120)"
           :meta="$poem->meta" :breadcrumbs="['Urdu Poetry' => route('poetry.index'), $poem->poet->name_en => route('poetry.segment', $poem->poet->slug), Str::limit($poem->title, 40) => null]"
-          :schema="$schema" :urduFont="true" :noindex="$preview">
+          :schema="$schema" :urduFont="true" :noindex="$preview || $poem->isThinNoindex()">
     <div class="mx-auto max-w-3xl px-4 py-10" x-data="poemCard({{ Js::from($plain) }}, {{ Js::from($poem->poet->name_ur) }})">
         @if ($preview)
             <p class="mb-4 rounded-lg border border-amber-300 bg-amber-50 px-4 py-2 text-sm text-amber-800">Preview: this poem is <strong>{{ Str::headline($poem->status) }}</strong>. Publish it from Admin → Library.</p>
