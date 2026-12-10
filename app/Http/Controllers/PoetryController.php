@@ -39,7 +39,12 @@ class PoetryController extends Controller
                 ->orderBy('poet_id')->orderBy('id')->paginate(30);
             abort_if($poems->isEmpty() && $request->query('page'), 404);
 
-            return view('poetry.category', ['key' => $segment, 'label' => $label, 'isForm' => $isForm, 'poems' => $poems]);
+            // Poets with the most published poems in this section, for the intro's "Poets in this section" links.
+            $poets = \App\Models\Poet::where('status', 'published')
+                ->withCount(['poems' => fn ($q) => $q->where('status', 'published')->where($isForm ? 'form' : 'mood', $segment)])
+                ->get()->where('poems_count', '>', 0)->sortByDesc('poems_count')->take(6)->values();
+
+            return view('poetry.category', ['key' => $segment, 'label' => $label, 'isForm' => $isForm, 'poems' => $poems, 'poets' => $poets]);
         }
 
         $poet = Poet::where('slug', $segment)->where('status', 'published')->firstOrFail();

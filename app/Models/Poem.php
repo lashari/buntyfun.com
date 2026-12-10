@@ -17,6 +17,12 @@ class Poem extends Model
 
     protected $fillable = ['poet_id', 'slug', 'title', 'form', 'mood', 'book', 'body', 'line_count', 'hash', 'source', 'source_url', 'license', 'status'];
 
+    /** On the thin-page list: readable, but noindex and not in the sitemap. */
+    public function isThinNoindex(): bool
+    {
+        return in_array($this->slug, \App\Content\ThinPages::POEM_SLUGS, true);
+    }
+
     public function poet(): BelongsTo
     {
         return $this->belongsTo(Poet::class);

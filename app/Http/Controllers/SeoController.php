@@ -204,7 +204,8 @@ class SeoController extends Controller
                 }
             }
         }
-        foreach ($poems as $poem) {
+        // Hub and poet counts above still use every indexable poem; only the thin single pages are left out.
+        foreach ($poems->reject->isThinNoindex() as $poem) {
             $urls->push(['loc' => route('poetry.show', [$poem->poet->slug, $poem->slug]), 'changefreq' => 'yearly', 'lastmod' => $poem->updated_at]);
         }
     }

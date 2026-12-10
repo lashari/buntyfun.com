@@ -9,7 +9,11 @@ use Illuminate\Http\Request;
 
 class QuoteController extends Controller
 {
-    public const MIN_AUTHOR_INDEX = 5;
+    /** An author page is indexed (and in the sitemap) from this many published quotes (12-10-2026: was 5). */
+    public const MIN_AUTHOR_INDEX = 7;
+
+    /** Authors listed on /quotes from this many quotes, so pages that dropped out of the index keep their link. */
+    public const MIN_AUTHOR_LIST = 5;
 
     public function index(Request $request, DailyPicker $picker)
     {
@@ -29,7 +33,7 @@ class QuoteController extends Controller
             'topics' => $this->topicCounts(),
             'authors' => Quote::where('status', 'published')->where('author', '!=', 'Anonymous')
                 ->selectRaw('author, author_slug, count(*) c')->groupBy('author', 'author_slug')
-                ->having('c', '>=', self::MIN_AUTHOR_INDEX)->orderByDesc('c')->orderBy('author')->get(), // all indexable authors: each one in the sitemap needs a link
+                ->having('c', '>=', self::MIN_AUTHOR_LIST)->orderByDesc('c')->orderBy('author')->get(), // every indexable author (sitemap needs a link) plus the 5-6 quote ones
             'total' => Quote::where('status', 'published')->count(),
         ]);
     }

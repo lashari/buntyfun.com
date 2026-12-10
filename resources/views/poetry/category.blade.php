@@ -4,6 +4,14 @@
           :breadcrumbs="['Urdu Poetry' => route('poetry.index'), $title => null]" :urduFont="true" :noindex="$poems->isEmpty()">
     <div class="mx-auto max-w-6xl px-4 py-10">
         <h1 class="text-3xl font-bold">{{ $isForm ? 'Urdu '.$title : $title }} <span class="font-urdu font-normal text-slate-500" lang="ur">{{ $label[1] }}</span></h1>
+        @if ($intro = \App\Content\PoetryIntros::TEXT[$key] ?? null)
+            <p class="mt-3 max-w-3xl leading-relaxed text-slate-700">{{ $intro }}</p>
+            @if (($poets ?? collect())->isNotEmpty())
+                <p class="mt-3 max-w-3xl text-sm text-slate-600">Poets in this section:
+                    @foreach ($poets as $p)<a href="{{ route('poetry.segment', $p->slug) }}" class="font-medium text-navy-600 underline">{{ $p->name_en }}</a>@if (! $loop->last), @endif @endforeach
+                </p>
+            @endif
+        @else
         <p class="mt-3 max-w-3xl leading-relaxed text-slate-700">
             @if ($isForm)
                 @switch($key)
@@ -18,6 +26,7 @@
                 Poems tagged {{ Str::lower(str_replace(' poetry', '', $title)) }} by our editors, from the classical poets in our collection.
             @endif
         </p>
+        @endif
         @include('poetry.partials.nav', ['active' => $key])
         <div class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             @forelse ($poems as $poem) @include('poetry.partials.card') @empty <p class="text-slate-500">Poems for this section are being checked and will appear soon.</p> @endforelse
