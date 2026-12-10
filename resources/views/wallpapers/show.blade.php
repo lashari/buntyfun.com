@@ -1,6 +1,6 @@
 <x-layout :title="$wallpaper->title.' — Wallpaper — BuntyFun'"
           :description="$wallpaper->hasUsefulDescription() ? Str::limit($wallpaper->description, 150) : 'Download '.$wallpaper->title.' free, '.$wallpaper->resolutionLabel().'.'"
-          :noindex="! $wallpaper->hasUsefulDescription()"
+          :noindex="! $wallpaper->hasUsefulDescription() || $wallpaper->isThinNoindex()"
           :schema="$wallpaper->schema()" :meta="$wallpaper->meta" :og-image="$wallpaper->previewUrl()" :breadcrumbs="['Wallpapers' => route('wallpapers.index'), Str::headline($wallpaper->category) => route('wallpapers.category', $wallpaper->category), $wallpaper->title => null]">
     <div class="mx-auto max-w-3xl px-4 py-10">
         <div class="relative">

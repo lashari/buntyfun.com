@@ -17,4 +17,24 @@ class ThinPages
 
     /** Quote author pages (by author_slug) with the least text of their own; listed on /quotes as before. */
     public const QUOTE_AUTHOR_SLUGS = ['euripides', 'publilius-syrus', 'peter-drucker'];
+
+    /**
+     * Single wallpaper pages kept for visitors (and in their category) but noindex + out of the sitemap
+     * (12-10-2026 wallpaper audit, approved): longest side under 1920 px, or the 3rd+ photo of the same subject.
+     */
+    public const WALLPAPER_SLUGS = [
+        'trifid-nebula-ihvfz6', 'galaxy-centaurus-a-g0qegk', 'galaxy-ngc-55-bv2af8', 'galaxy-ngc-247-zlnglh',
+        'utah-lake-the-west-mountains-and-wasatch-front-utah-7326-kofhak', 'looking-down-on-utah-lake-jun-04-cbkkut',
+        'n44c-nebula-yakeuy', 'the-twin-jet-nebula-ruhtpq', 'the-tarantula-nebula-mzyitu',
+        'kursunlu-selalesi-tabiat-parki-uoux1v', 'kursunlu-selalesi-selalesi-bolgesi-manzara-fotografi-2-ifxcz8',
+        'kursunlu-selalesi-selalesi-bolgesi-manzara-fotografi-ltqhsr', 'kursunlu-selalesi-selalesi-bolgesi-manzara-fotografi-b-gidfmf',
+        'sand-dunes-in-the-desert-sahara-desert-dakhla-oasis-egypt-eyykcp', 'planetary-nebula-ngc-7293-also-known-as-the-helix-nebula-tb0t3a',
+        'aurora-australis-sinuous-loop-rqscvc', 'earth-observation-4ojui4', 'earth-observation-wgy2ik',
+        'sports-car-chevrolet-corvette-c5-rostov-on-don-russia-p1pjj6', 'observatories-combine-to-crack-open-the-crab-nebula-gjorvg',
+    ];
+
+    /** Exact duplicate wallpaper pages: 301 to the copy that stays. */
+    public const WALLPAPER_REDIRECTS = [
+        'hubble-captures-vivid-auroras-in-jupiters-atmosphere-xkstfv' => 'hubble-captures-vivid-auroras-in-jupiters-atmosphere-jw9gnb',
+    ];
 }

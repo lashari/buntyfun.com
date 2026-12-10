@@ -50,6 +50,9 @@ class WallpaperController extends Controller
     public function show(Wallpaper $wallpaper)
     {
         abort_unless($wallpaper->status === 'published', 404);
+        if ($to = \App\Content\ThinPages::WALLPAPER_REDIRECTS[$wallpaper->slug] ?? null) {
+            return redirect()->route('wallpapers.show', $to, 301);
+        }
         \App\Models\ContentView::track($wallpaper);
 
         // Back / Next inside the same category, same order as the category page (newest first).

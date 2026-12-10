@@ -119,7 +119,7 @@ class SeoController extends Controller
         }
 
         // Single wallpaper pages only with a real caption; the rest stay noindex (category pages carry them).
-        foreach (Wallpaper::indexable()->get()->filter->hasUsefulDescription() as $wallpaper) {
+        foreach (Wallpaper::indexable()->get()->filter->hasUsefulDescription()->reject->isThinNoindex() as $wallpaper) {
             $urls->push(['loc' => route('wallpapers.show', $wallpaper), 'changefreq' => 'yearly']);
         }
 
