@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Content\DailyGames;
 use App\Content\FunPages;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
@@ -56,6 +57,31 @@ class FunPagesTest extends TestCase
                     $this->assertArrayHasKey(substr($path, 5), FunPages::PAGES, "$slug links $path");
                 }
             }
+        }
+    }
+
+    public function test_daily_games_data_is_playable(): void
+    {
+        $words = array_column(DailyGames::WORDS, 0);
+        $this->assertCount(count($words), array_unique($words));
+        foreach ($words as $w) {
+            $this->assertMatchesRegularExpression('/^[ابپتٹثجچحخدڈذرڑزژسشصضطظعغفقکگلمنںوہھیےآ]{4}$/u', $w);
+        }
+        foreach (['VERSES', 'SENTENCES_EN', 'SENTENCES_UR', 'PROVERBS'] as $set) {
+            $this->assertSame(0, count(constant(DailyGames::class.'::'.$set)) % 3, "$set needs three a day");
+        }
+        foreach (DailyGames::VERSES as [$path, $a, $b, $word, $wrong]) {
+            $this->assertArrayHasKey(strtok($path, '/'), DailyGames::POETS);
+            $this->assertSame(1, preg_match_all('/(?<=^|[\\s،؟!])'.preg_quote($word, '/').'(?=$|[\\s،؟!])/u', "$a\n$b"), $path);
+            $this->assertCount(4, array_unique([$word, ...$wrong]), $path);
+        }
+        foreach (DailyGames::PROVERBS as [$text, $word, $wrong]) {
+            $this->assertSame(1, substr_count($text, '___'), $text);
+            $this->assertCount(4, array_unique([$word, ...$wrong]), $text);
+        }
+        foreach (DailyGames::GROUPS as $g) {
+            $this->assertCount(4, $g);
+            $this->assertCount(16, array_unique(array_merge(...array_column($g, 1))), $g[0][0]);
         }
     }
 }

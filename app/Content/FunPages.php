@@ -10,6 +10,7 @@ namespace App\Content;
 class FunPages
 {
     public const GROUPS = [
+        'daily' => ['Daily word games', 'New puzzles every day in Urdu and English. Keep your streak and share your score.'],
         'make' => ['Make and share', 'Cards, wallpapers and text you can send right away.'],
         'party' => ['Party games', 'One phone is enough. Good for friends, family nights and long drives.'],
         'tools' => ['Quick fun tools', 'Small things that take ten seconds.'],
@@ -17,6 +18,67 @@ class FunPages
     ];
 
     public const PAGES = [
+        // Daily word games (12-22-2026): puzzles in DailyGames, one shared helper in fun/tools/_daily.
+        'urdu-word-game' => [
+            'group' => 'daily', 'type' => 'tool', 'partial' => 'urdu-word', 'urdu' => true, 'emoji' => '🟩', 'name' => 'Urdu Word Game', 'sub' => 'اردو لفظ: guess today\'s word',
+            'h1' => 'Daily Urdu Word Game',
+            'title' => 'Urdu Word Game: Guess the Daily Urdu Word Online | BuntyFun',
+            'description' => 'Guess the 4-letter Urdu word in 7 tries. A new word every day with its English meaning, a streak, and a result to share on WhatsApp. Free.',
+            'intro' => 'One Urdu word a day, the same for everyone. Type any four letters and the colours show how close you are.',
+            'tips' => ['Start with a word that has ا or ی. They appear in a large share of Urdu words.', 'ہ and ھ are different letters here, and so are ی and ے.', 'Stuck after three tries? Open the hint to see the English meaning.', 'A letter can appear twice, as in نانا.'],
+            'faq' => [['When does the new Urdu word come?', 'At midnight in your own time zone. Everyone gets the same word on the same date.'], ['Do I need an Urdu keyboard?', 'No. The Urdu letters are on the page. If your keyboard types Urdu, that works too.'], ['Can I use it to learn Urdu?', 'Yes. Every word ends with its pronunciation in English letters and its meaning, and practice rounds are unlimited.']],
+            'links' => [['Complete the verse', '/fun/complete-the-verse'], ['Urdu sentence game', '/fun/urdu-sentence-game'], ['English daily word', '/games/daily-word']],
+        ],
+        'complete-the-verse' => [
+            'group' => 'daily', 'type' => 'tool', 'partial' => 'blank', 'config' => ['set' => 'verses'], 'urdu' => true, 'emoji' => '📜', 'name' => 'Complete the Verse', 'sub' => 'Urdu poetry quiz: شعر مکمل کریں',
+            'h1' => 'Complete the Verse: Urdu Poetry Game',
+            'title' => 'Complete the Verse: Daily Urdu Poetry Quiz Game | BuntyFun',
+            'description' => 'Three Urdu verses a day with one word missing. Pick what Ghalib, Mir, Dagh or Iqbal really wrote, then read the full ghazal. Free, no sign-up.',
+            'intro' => 'Three verses by great Urdu poets, one missing word in each. Choose the word the poet really wrote.',
+            'tips' => ['Say the verse aloud. The wrong word often breaks the rhythm.', 'Several choices can make sense. Only one is what the poet wrote.', 'After each answer you can open the full poem.'],
+            'faq' => [['Which poets are in the game?', 'Ghalib, Mir, Iqbal, Dagh, Momin, Zauq, Dard, Hali, Akbar Allahabadi and Ameer Minai.'], ['Where do the verses come from?', 'From the public-domain poems in our Urdu poetry section, which are taken from Urdu Wikisource.']],
+            'links' => [['Urdu poetry', '/urdu-poetry'], ['Urdu word game', '/fun/urdu-word-game'], ['Ghalib poems', '/urdu-poetry/ghalib']],
+        ],
+        'sentence-scramble' => [
+            'group' => 'daily', 'type' => 'tool', 'partial' => 'sentence', 'config' => ['set' => 'en'], 'emoji' => '🔀', 'name' => 'Sentence Scramble', 'sub' => 'Put the words in order',
+            'h1' => 'Sentence Scramble: Put the Words in Order',
+            'title' => 'Sentence Scramble Game: Unscramble Sentences Online | BuntyFun',
+            'description' => 'Unscramble three jumbled sentences a day. Tap the words in the right order, keep your streak and practise as much as you like. Free online game.',
+            'intro' => 'The words are mixed up. Tap them in the right order to rebuild the sentence. The first word is given.',
+            'tips' => ['Find the verb first, then ask who is doing it.', 'Words like "the" and "a" almost always sit before a noun.', 'The word with the full stop goes last.', 'After a wrong try, the green words at the start are correct and stay in place.'],
+            'faq' => [['Is this good for learning English?', 'Yes. Rebuilding a sentence is common classroom practice for word order. Many of the sentences are well-known sayings.'], ['How many sentences are there?', 'Three new ones each day, and unlimited practice rounds.']],
+            'links' => [['Urdu sentence game', '/fun/urdu-sentence-game'], ['Finish the proverb', '/fun/finish-the-proverb'], ['Word scramble', '/games/word-scramble']],
+        ],
+        'urdu-sentence-game' => [
+            'group' => 'daily', 'type' => 'tool', 'partial' => 'sentence', 'config' => ['set' => 'ur'], 'urdu' => true, 'emoji' => '🧩', 'name' => 'Urdu Sentence Game', 'sub' => 'جملہ ترتیب دیں',
+            'h1' => 'Urdu Sentence Game: جملہ ترتیب دیں',
+            'title' => 'Urdu Sentence Game: Arrange Urdu Words & Proverbs | BuntyFun',
+            'description' => 'Arrange mixed Urdu words into the right sentence. Three a day, mostly famous Urdu proverbs, each with pronunciation and English meaning.',
+            'intro' => 'Put the Urdu words in the right order, from right to left. Most are well-known proverbs (محاورے اور کہاوتیں).',
+            'tips' => ['In Urdu the verb usually comes at the end.', 'Small words such as کا، کی، میں and کو follow the word they belong to.', 'Read the meaning at the end and try using the proverb today.'],
+            'faq' => [['Is the meaning shown in English?', 'Yes. After each sentence you see how to say it and what it means.'], ['Can children play it?', 'Yes. The everyday sentences are easy, and the proverbs are good practice for school.']],
+            'links' => [['Urdu word game', '/fun/urdu-word-game'], ['Complete the verse', '/fun/complete-the-verse'], ['English sentence scramble', '/fun/sentence-scramble']],
+        ],
+        'finish-the-proverb' => [
+            'group' => 'daily', 'type' => 'tool', 'partial' => 'blank', 'config' => ['set' => 'proverbs'], 'emoji' => '💬', 'name' => 'Finish the Proverb', 'sub' => 'Pick the missing word',
+            'h1' => 'Finish the Proverb',
+            'title' => 'Finish the Proverb Game: Complete English Sayings | BuntyFun',
+            'description' => 'Can you finish the saying? Three English proverbs a day with one word missing, each with a simple meaning. A free family and classroom game.',
+            'intro' => 'Three sayings a day, each with one word missing. Pick the right ending and see what it means.',
+            'tips' => ['Many proverbs rhyme or repeat a sound. Let your ear help.', 'In a group, let everyone say an answer before you tap.', 'Ask grandparents for the Urdu version of the same idea.'],
+            'faq' => [['How many proverbs are there?', 'Three each day and unlimited practice rounds.'], ['Are the meanings explained?', 'Yes, in one simple line after each answer.']],
+            'links' => [['Sentence scramble', '/fun/sentence-scramble'], ['Urdu proverbs game', '/fun/urdu-sentence-game'], ['Riddles', '/fun/riddles']],
+        ],
+        'word-groups' => [
+            'group' => 'daily', 'type' => 'tool', 'partial' => 'groups', 'emoji' => '🟪', 'name' => 'Word Groups', 'sub' => 'Find 4 groups of 4 words',
+            'h1' => 'Word Groups: Find the Four Groups',
+            'title' => 'Word Groups: Free Daily Word Grouping Puzzle Game | BuntyFun',
+            'description' => 'Sort 16 words into four groups of four. A new word grouping puzzle every day, four mistakes allowed, unlimited practice rounds. Free, no sign-up.',
+            'intro' => 'Sixteen words hide four groups of four. Pick four words that belong together. Some words seem to fit in two places.',
+            'tips' => ['Look for the odd words first. They belong to the hardest group.', 'If five words fit one group, one of them belongs somewhere else.', '"One away" means three of your four words are right.'],
+            'faq' => [['How many mistakes can I make?', 'The game ends at the fourth mistake and then shows all the groups.'], ['Can I play more than one puzzle a day?', 'Yes. Practice rounds are unlimited, and only the daily puzzle counts for your streak.']],
+            'links' => [['Sentence scramble', '/fun/sentence-scramble'], ['Word search', '/games/word-search'], ['Daily word', '/games/daily-word']],
+        ],
         'new-year-card-maker' => [
             'group' => 'make', 'type' => 'tool', 'partial' => 'card', 'emoji' => '🎆', 'name' => 'New Year Card Maker', 'sub' => 'Add a name, download the picture',
             'h1' => 'Happy New Year 2027 Card Maker',
@@ -227,7 +289,7 @@ class FunPages
         $now ??= now();
         $newYear = $now->month >= 11 || ($now->month === 1 && $now->day <= 7);
         $order = array_merge($newYear ? ['new-year-card-maker', 'new-year-countdown'] : ['greeting-card-maker', 'wallpaper-maker'],
-            ['truth-or-dare', 'would-you-rather', 'riddles', 'love-calculator', 'fancy-text-generator', 'spin-the-wheel']);
+            ['urdu-word-game', 'sentence-scramble', 'word-groups', 'truth-or-dare', 'riddles', 'love-calculator']);
 
         return array_replace(array_flip($order), array_intersect_key(self::PAGES, array_flip($order)));
     }
@@ -235,7 +297,7 @@ class FunPages
     /** @return array<int, array{0: string, 1: string}> links for menus: the most searched first. */
     public static function menu(): array
     {
-        $top = ['new-year-card-maker', 'truth-or-dare', 'would-you-rather', 'riddles', 'jokes', 'love-calculator', 'fancy-text-generator', 'spin-the-wheel', 'wallpaper-maker', 'jumma-mubarak-messages'];
+        $top = ['urdu-word-game', 'complete-the-verse', 'sentence-scramble', 'word-groups', 'new-year-card-maker', 'truth-or-dare', 'would-you-rather', 'riddles', 'jokes', 'love-calculator', 'fancy-text-generator'];
 
         return array_map(fn ($s) => [self::url($s), self::PAGES[$s]['name']], $top);
     }

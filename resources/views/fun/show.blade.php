@@ -2,15 +2,15 @@
     $wide = $p['type'] === 'tool';
     $share = $p['h1'].' '.route('fun.show', $slug);
 @endphp
-<x-layout :title="$p['title']" :description="$p['description']" :meta="$meta" :urdu-font="$slug === 'jumma-mubarak-messages' || ($p['partial'] ?? '') === 'card'"
+<x-layout :title="$p['title']" :description="$p['description']" :meta="$meta" 
+          :urdu-font="($p['urdu'] ?? false) || $slug === 'jumma-mubarak-messages' || ($p['partial'] ?? '') === 'card'"
           :breadcrumbs="['Fun' => route('fun.index'), $p['name'] => null]">
     <div class="mx-auto {{ $wide ? 'max-w-5xl' : 'max-w-3xl' }} px-4 py-8">
         <h1 class="text-3xl font-bold">{{ $p['h1'] }}</h1>
         <p class="mt-3 max-w-3xl leading-relaxed text-slate-700">{{ $p['intro'] }}</p>
-        <div class="mt-4 flex flex-wrap items-center gap-2 text-sm">
-            <a href="https://wa.me/?text={{ rawurlencode($share) }}" target="_blank" rel="noopener" onclick="BF.track('whatsapp', { page_path: location.pathname })" class="rounded-full bg-sea-700 px-4 py-1.5 font-semibold text-white hover:opacity-90">Send this page on WhatsApp</a>
-            <x-fav-button :title="$p['name']" :url="route('fun.show', $slug)" type="fun" />
-        </div>
+        @if ($p['group'] !== 'daily')
+            @include('fun.partials.share-bar')
+        @endif
 
         @if ($p['type'] === 'tool')
             @include('fun.tools.'.$p['partial'], ['cfg' => $p['config'] ?? []])
@@ -18,6 +18,10 @@
             @include('fun.partials.list')
         @else
             @include('fun.partials.deck')
+        @endif
+
+        @if ($p['group'] === 'daily') {{-- the game itself comes first on a phone --}}
+            <div class="mt-8 flex justify-center">@include('fun.partials.share-bar')</div>
         @endif
 
         <section class="mt-12 max-w-3xl rounded-xl bg-brand-50 p-6 prose-page">
