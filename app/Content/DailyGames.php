@@ -9,7 +9,7 @@ namespace App\Content;
  */
 class DailyGames
 {
-    public const START = '2026-12-23';
+    public const START = '2026-12-22';
 
     /** [word (exactly 4 letters), roman, meaning] */
     public const WORDS = [
