@@ -11,8 +11,10 @@ use Carbon\CarbonInterface;
  */
 class SeasonalBanner
 {
-    /** [from, to (inclusive), route, emoji, title, urdu, subtitle]; first match wins. */
+    /** [from, to (inclusive), message page or /path, emoji, title, urdu, subtitle]; first match wins. */
     public const DATED = [
+        // Shab e Meraj: night of 5 January 2027 (Rajab 1448 began 11 December, announced by the Ruet-e-Hilal Committee).
+        ['2027-01-02', '2027-01-06', '/fun/shab-e-meraj', '🌌', 'Shab e Meraj 2027', 'شبِ معراج مبارک', 'Date, countdown, messages and pictures →'],
         // Ramadan 1448 expected ~8 Feb 2027, Eid ul-Fitr ~9-10 Mar 2027, Eid ul-Adha ~16-17 May 2027.
         ['2027-01-16', '2027-03-07', 'ramadan-mubarak-messages', '🌙', 'Ramadan Mubarak Messages 2027', 'رمضان مبارک', 'Wishes, Iftar invitations, last ten nights — copy or WhatsApp →'],
         ['2027-03-08', '2027-03-16', 'eid-mubarak-messages', '🌙', 'Eid Mubarak Messages', 'عید مبارک', 'Eid ul-Fitr and Chand Raat wishes — copy or WhatsApp →'],
@@ -26,7 +28,7 @@ class SeasonalBanner
         $day = $now->format('Y-m-d');
         foreach (self::DATED as [$from, $to, $page, $emoji, $title, $urdu, $sub]) {
             if ($day >= $from && $day <= $to) {
-                return ['url' => route('messages.page', $page), 'emoji' => $emoji, 'title' => $title, 'urdu' => $urdu, 'subtitle' => $sub];
+                return ['url' => $page[0] === '/' ? url($page) : route('messages.page', $page), 'emoji' => $emoji, 'title' => $title, 'urdu' => $urdu, 'subtitle' => $sub];
             }
         }
         // New Year: every year from 1 November to 15 January.

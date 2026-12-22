@@ -111,6 +111,16 @@ class FunPages
             'faq' => [['Is my photo uploaded?', 'No. The picture is put together on your own device and nothing is sent to us.'], ['Can I write any name on the cake?', 'Yes, in English or Urdu, up to 18 letters.'], ['Is there a watermark?', 'Only a small buntyfun.com line at the bottom of the picture.']],
             'links' => [['Birthday images', '/pictures/happy-birthday-images'], ['Birthday wishes to copy', '/birthday-wishes'], ['Greeting card maker', '/fun/greeting-card-maker']],
         ],
+        'name-dp-maker' => [
+            'group' => 'make', 'type' => 'tool', 'partial' => 'name-dp', 'urdu' => true, 'emoji' => '🪪', 'name' => 'Name DP Maker', 'sub' => 'Stylish name picture, Urdu or English',
+            'h1' => 'Name DP Maker: Stylish Urdu and English Names',
+            'title' => 'Name DP Maker: Stylish Urdu & English Name Pictures | BuntyFun',
+            'description' => 'Make a stylish name DP for WhatsApp, Instagram or Facebook. Write your name in Urdu or English, pick from 12 designs and download it free.',
+            'intro' => 'Type your name, choose a design and save it as your DP. No Urdu keyboard? Type a common name in English and we offer the Urdu spelling. The small round picture shows how it will look on WhatsApp.',
+            'tips' => ['A DP is tiny in the chat list. One name in large letters is easier to read than a full name.', 'Try the lettering buttons: the same Urdu name looks very different in Nastaliq and Kufi.', 'Check the Urdu spelling with the person before you send it. Some names have two correct spellings.'],
+            'faq' => [['Is the name DP maker free?', 'Yes. There is no sign-up and no limit on how many pictures you make.'], ['Can I make a DP with an Urdu name?', 'Yes. Type it in Urdu, or type a common name in English letters and tap the Urdu spelling we suggest.'], ['Will WhatsApp cut off my name?', 'No. The name stays inside the round area that WhatsApp and Instagram show.'], ['Is my name saved on the site?', 'No. The picture is drawn on your own device and nothing you type is sent to us.']],
+            'links' => [['Fancy text for your bio', '/fun/fancy-text-generator'], ['Islamic names with meanings', '/islamic-names'], ['Birthday cake with name', '/fun/birthday-cake-with-name'], ['Wallpaper maker', '/fun/wallpaper-maker']],
+        ],
         'wallpaper-maker' => [
             'group' => 'make', 'type' => 'tool', 'partial' => 'card', 'emoji' => '🖼️', 'name' => 'Wallpaper Maker', 'sub' => 'Aesthetic phone and PC wallpapers',
             'h1' => 'Aesthetic Wallpaper Maker',
@@ -236,6 +246,16 @@ class FunPages
             'faq' => [['Which riddles are good for small children?', 'The easy set works from about age 5. Read them aloud and let the child ask questions.']],
             'links' => [['Daily Brain Challenge', '/games/daily-brain-challenge'], ['Emoji guess game', '/games/emoji-guess'], ['General knowledge quiz', '/quizzes/general-knowledge-quiz']],
         ],
+        'urdu-paheliyan' => [
+            'group' => 'read', 'type' => 'list', 'data' => FunLists::PAHELIYAN, 'reveal' => 'جواب دیکھیں', 'urdu' => true, 'emoji' => '🤔', 'name' => 'Urdu Paheliyan', 'sub' => 'اردو پہیلیاں جواب کے ساتھ',
+            'h1' => 'Urdu Paheliyan with Answers: اردو پہیلیاں',
+            'title' => 'Urdu Paheliyan with Answers for Kids & Adults | BuntyFun',
+            'description' => 'Urdu paheliyan with answers (jawab ke sath): easy riddles for kids, hard and funny ones for adults, maths and Amir Khusrau. Tap to see the answer.',
+            'intro' => 'اردو پہیلیاں، جواب کے ساتھ۔ Read the paheli, guess, then tap to see the jawab. Most answers also show the English word, so children who are still learning Urdu can play too.',
+            'tips' => ['WhatsApp sends only the question. Let the family group fight over the answer first.', 'For small children, read the paheli aloud twice and give one clue.', 'In class, let the student who solves one ask the next.'],
+            'faq' => [['What is a paheli?', 'Paheli (پہیلی) is the Urdu word for riddle. Paheliyan (پہیلیاں) is the plural.'], ['Which paheliyan are good for kids?', 'The first set. The answers are things a child sees every day, such as a clock, a kite or an umbrella.'], ['Did Amir Khusrau really write these riddles?', 'They have been credited to him for centuries, but they were passed on by word of mouth, so nobody can be certain. That is why the wording differs between books.']],
+            'links' => [['Riddles in English', '/fun/riddles'], ['Urdu word game', '/fun/urdu-word-game'], ['Urdu sentence game', '/fun/urdu-sentence-game'], ['Urdu jokes', '/urdu-jokes']],
+        ],
         'jokes' => [
             'group' => 'read', 'type' => 'list', 'data' => FunLists::JOKES, 'reveal' => 'Show punchline', 'emoji' => '😂', 'name' => 'Jokes', 'sub' => 'Dad, kids and knock knock',
             'h1' => 'Funny Jokes That Are Clean',
@@ -297,6 +317,17 @@ class FunPages
             'faq' => [['What does Jumma Mubarak mean?', 'It means "blessed Friday". Muslims say it to each other on Friday, the day of the weekly congregational prayer.']],
             'links' => [['Masnoon duas', '/duas'], ['Quran with audio', '/quran'], ['Make a Jumma card', '/fun/greeting-card-maker']],
         ],
+        'shab-e-meraj' => [
+            'pics' => 'shab-e-meraj-images', 'top' => 'meraj', 'config' => ['at' => '2027-01-05T17:30:00+05:00', 'end' => '2027-01-06T07:00:00+05:00'],
+            'group' => 'read', 'type' => 'list', 'data' => FunLists::SHAB_E_MERAJ, 'urdu' => true, 'emoji' => '🌌', 'name' => 'Shab e Meraj 2027', 'sub' => 'Date, countdown and messages',
+            'h1' => 'Shab e Meraj 2027: Date in Pakistan and Messages',
+            'title' => 'Shab e Meraj 2027 Date in Pakistan, Countdown & Wishes | BuntyFun',
+            'description' => 'Shab e Meraj 2027 in Pakistan is on the night of Tuesday 5 January (27 Rajab 1448). See the countdown, then copy messages in English and Urdu.',
+            'intro' => 'In Pakistan, Shab e Meraj 2027 is on the night between Tuesday 5 and Wednesday 6 January. The Central Ruet-e-Hilal Committee announced that Rajab 1448 began on Friday 11 December 2026, so 27 Rajab is 6 January, and an Islamic date starts at sunset the evening before.',
+            'tips' => ['Send a personal dua, by name. It means more than a forwarded picture.', 'Scholars differ on the exact date of the Meraj and on special worship for this night. For questions of practice, ask a scholar you trust.', 'The messages here are our own simple words. They are not quotations from hadith.'],
+            'faq' => [['When is Shab e Meraj 2027 in Pakistan?', 'On the night of Tuesday 5 January 2027, after sunset. 27 Rajab 1448 is Wednesday 6 January.'], ['Is the date the same in every country?', 'Not always. Each country follows its own moon sighting, so it can be a day earlier or later outside Pakistan.'], ['What does Shab e Meraj mean?', 'Shab means night and Meraj means ascension. It remembers the night journey of Prophet Muhammad ﷺ from Makkah to Jerusalem, mentioned in the first verse of Surah Al-Isra, and his ascension through the heavens, described in hadith.'], ['What comes after Shab e Meraj?', 'Shab e Barat is expected around the night of 23 January 2027, and Ramadan around 8 or 9 February. Both depend on the moon.']],
+            'links' => [['Shab e Meraj images', '/pictures/shab-e-meraj-images'], ['Read Surah Al-Isra', '/quran/17-al-isra'], ['Shab e Barat messages', '/fun/shab-e-barat-messages'], ['Ramadan calendar 2027', '/ramadan-calendar']],
+        ],
         'shab-e-barat-messages' => [
             'pics' => 'shab-e-barat-images',
             'group' => 'read', 'type' => 'list', 'data' => FunLists::SHAB_E_BARAT, 'urdu' => true, 'emoji' => '🕯️', 'name' => 'Shab e Barat Messages', 'sub' => 'Forgiveness, family and prayers',
@@ -321,7 +352,8 @@ class FunPages
         $now ??= now();
         $newYear = $now->month >= 11 || ($now->month === 1 && $now->day <= 7);
         $order = array_merge($newYear ? ['new-year-card-maker', 'new-year-countdown'] : ['greeting-card-maker', 'wallpaper-maker'],
-            ['urdu-word-game', 'sentence-scramble', 'word-groups', 'truth-or-dare', 'riddles', 'love-calculator']);
+            // Shab e Meraj 2027 takes one place until the night has passed.
+            ['name-dp-maker', 'urdu-paheliyan', 'urdu-word-game', $now->format('Y-m-d') <= '2027-01-06' ? 'shab-e-meraj' : 'sentence-scramble', 'word-groups', 'truth-or-dare']);
 
         return array_replace(array_flip($order), array_intersect_key(self::PAGES, array_flip($order)));
     }
@@ -329,7 +361,7 @@ class FunPages
     /** @return array<int, array{0: string, 1: string}> links for menus: the most searched first. */
     public static function menu(): array
     {
-        $top = ['urdu-word-game', 'complete-the-verse', 'sentence-scramble', 'word-groups', 'new-year-card-maker', 'truth-or-dare', 'would-you-rather', 'riddles', 'jokes', 'love-calculator', 'fancy-text-generator'];
+        $top = ['urdu-word-game', 'complete-the-verse', 'sentence-scramble', 'word-groups', 'name-dp-maker', 'new-year-card-maker', 'urdu-paheliyan', 'truth-or-dare', 'would-you-rather', 'riddles', 'jokes', 'love-calculator', 'fancy-text-generator'];
 
         return array_map(fn ($s) => [self::url($s), self::PAGES[$s]['name']], $top);
     }

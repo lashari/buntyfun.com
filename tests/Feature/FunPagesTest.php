@@ -47,6 +47,29 @@ class FunPagesTest extends TestCase
         $this->assertArrayHasKey('new-year-card-maker', FunPages::home(Carbon::parse('2026-12-22')));
         $this->assertArrayNotHasKey('new-year-card-maker', FunPages::home(Carbon::parse('2027-02-10')));
         $this->assertCount(8, FunPages::home());
+        $this->assertCount(8, FunPages::home(Carbon::parse('2027-02-10')));
+        $this->assertArrayHasKey('shab-e-meraj', FunPages::home(Carbon::parse('2027-01-06')));
+        $this->assertArrayNotHasKey('shab-e-meraj', FunPages::home(Carbon::parse('2027-01-07')));
+    }
+
+    public function test_paheliyan_have_answers_and_whatsapp_sends_only_the_question(): void
+    {
+        $all = array_merge(...array_values(array_column(\App\Content\FunLists::PAHELIYAN, 2)));
+        $this->assertCount(count($all), array_unique(array_column($all, 0)));
+        foreach ($all as [$q, $a]) {
+            $this->assertNotSame('', trim($a), $q);
+        }
+        [$q, $a] = $all[0];
+        $html = $this->get('/fun/urdu-paheliyan')->assertOk()->assertSee($a)->getContent();
+        $this->assertStringContainsString('https://wa.me/?text='.rawurlencode($q.' 🤔 '), $html);
+        $this->assertStringNotContainsString(rawurlencode($q."\n".$a), $html);
+    }
+
+    public function test_shab_e_meraj_page_shows_the_announced_date_and_its_pictures(): void
+    {
+        $this->get('/fun/shab-e-meraj')->assertOk()->assertSee('Tuesday 5 January 2027')->assertSee('merajCount', false)
+            ->assertSee(route('pictures.show', 'shab-e-meraj-images'), false)->assertSee('images/og/shab-e-meraj.jpg', false);
+        $this->get('/fun/name-dp-maker')->assertOk()->assertSee('nameDp()', false);
     }
 
     public function test_internal_links_on_fun_pages_use_known_paths(): void

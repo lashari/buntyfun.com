@@ -373,4 +373,96 @@ class FunLists
             'یا اللہ! تمام بیماروں کو شفا عطا فرما۔ آمین',
         ]],
     ];
+
+    /** Shab e Meraj 2027 (night of 5 January). Own words; nothing here is presented as hadith. */
+    public const SHAB_E_MERAJ = [
+        'family' => ['For family', null, [
+            'Shab e Meraj Mubarak. May Allah keep our family close to Him and close to each other.',
+            'Ammi, Abbu, tonight my first dua is for you. May Allah give you health, ease and a long life.',
+            'May this blessed night bring peace to our home and patience to our hearts. Shab e Meraj Mubarak.',
+            'To my brothers and sisters: we argue all year, but tonight every one of you is in my duas.',
+            'Far from home tonight, but not far from your prayers, I hope. Shab e Meraj Mubarak to everyone.',
+        ]],
+        'friends' => ['For friends', null, [
+            'Shab e Meraj Mubarak, my friend. May Allah open the door you have been knocking on for so long.',
+            'If you are awake tonight, keep a small dua for me. I will do the same for you.',
+            'May the worry you never talk about become easy after tonight. Ameen.',
+            'Shab e Meraj Mubarak. May Allah give you more than you asked for and better than you planned.',
+            'You asked me to pray for your exam, your job and your peace of mind. All three are on my list tonight.',
+        ]],
+        'status' => ['Short lines for status', null, [
+            'Shab e Meraj Mubarak 🌙', 'A night to remember where prayer came from.', 'Tonight: less phone, more dua.',
+            'After the hardest year came the greatest journey.', 'Every sajdah is a step closer.', 'Remember me in your duas tonight.',
+        ]],
+        'prayer' => ['A reminder about prayer', 'The five daily prayers are linked to this night, so many families use it to start again.', [
+            'The five daily prayers are the gift of this night. Let us begin again with the next one.',
+            'Missed many prayers? So did many of us. Fajr is a few hours away, and it is a good place to start.',
+            'Shab e Meraj comes once a year. Its gift comes five times a day.',
+            'Teach a child one thing tonight: we can talk to Allah five times every day.',
+        ]],
+        'urdu' => ['Shab e Meraj messages in Urdu', null, [
+            'شبِ معراج مبارک! اللہ تعالیٰ ہماری دعائیں قبول فرمائے۔ آمین',
+            'اس مبارک رات اپنی دعاؤں میں ہمیں بھی یاد رکھیے۔',
+            'پانچ وقت کی نماز اس رات کا تحفہ ہے۔ آئیے، اگلی نماز سے نئی شروعات کریں۔',
+            'امی ابو! آج کی رات میری پہلی دعا آپ کے لیے ہے۔ اللہ آپ کو صحت اور لمبی عمر دے۔',
+            'اللہ کرے یہ رات آپ کے گھر میں سکون، رحمت اور برکت لے کر آئے۔ شبِ معراج مبارک',
+            'یا اللہ! ہمیں نماز کا پابند بنا اور ہمارے دلوں کو سکون عطا فرما۔ آمین',
+        ]],
+    ];
+
+    /** Urdu riddles [question, answer]. The Khusrau set is traditional and only attributed to him. */
+    public const PAHELIYAN = [
+        'bachon-ke-liye' => ['بچوں کے لیے آسان پہیلیاں (for kids)', 'Easy ones for children from about age 5.', [
+            ['میرے پاس سوئیاں ہیں مگر میں سلائی نہیں کرتی۔ بتاؤ میں کون ہوں؟', 'گھڑی (clock)'],
+            ['وہ کون سی چیز ہے جسے توڑے بغیر کھایا نہیں جا سکتا؟', 'انڈا (egg)'],
+            ['دانت بہت ہیں مگر کاٹتی نہیں، روز صبح بالوں میں چلتی ہوں۔', 'کنگھی (comb)'],
+            ['ہرا گھر، لال کمرہ، اندر کالے کالے مہمان۔', 'تربوز (watermelon)'],
+            ['دوسروں کو خشک کرتا ہوں اور خود گیلا ہو جاتا ہوں۔', 'تولیہ (towel)'],
+            ['ایک ٹانگ پر کھڑی رہتی ہوں، بارش میں کھل جاتی ہوں۔', 'چھتری (umbrella)'],
+            ['رات کو نکلتا ہوں، کبھی پورا، کبھی آدھا اور کبھی غائب۔', 'چاند (moon)'],
+            ['نہ پر ہیں نہ ٹانگیں، پھر بھی آسمان پر اڑتی ہوں۔ ڈور کٹ جائے تو کھو جاتی ہوں۔', 'پتنگ (kite)'],
+            ['گلا ہے مگر سر نہیں، بازو ہیں مگر ہاتھ نہیں۔', 'قمیص (shirt)'],
+            ['بولتی نہیں، پھر بھی بہت کچھ سکھاتی ہوں۔ مجھے کھولو تو کہانیاں نکلتی ہیں۔', 'کتاب (book)'],
+            ['اپنا گھر پیٹھ پر اٹھائے پھرتا ہوں اور کبھی جلدی نہیں کرتا۔', 'کچھوا (tortoise)'],
+        ]],
+        'mushkil' => ['بڑوں کے لیے مشکل پہیلیاں (for adults)', 'Think twice before you open the answer.', [
+            ['اس میں سے جتنا نکالو، یہ اتنا ہی بڑا ہوتا جاتا ہے۔', 'گڑھا (hole)'],
+            ['وہ کیا ہے جو آپ کا ہے مگر دوسرے اسے آپ سے زیادہ استعمال کرتے ہیں؟', 'آپ کا نام (your name)'],
+            ['وہ کیا ہے جس کا نام لیتے ہی وہ ٹوٹ جاتی ہے؟', 'خاموشی (silence)'],
+            ['ہمیشہ آنے والا ہوتا ہے مگر کبھی آتا نہیں۔', 'آنے والا کل (tomorrow)'],
+            ['روشنی میں ساتھ چلتا ہے، اندھیرے میں ساتھ چھوڑ دیتا ہے۔', 'سایہ (shadow)'],
+            ['شہر ہیں مگر گھر نہیں، دریا ہیں مگر پانی نہیں، سڑکیں ہیں مگر گاڑیاں نہیں۔', 'نقشہ (map)'],
+            ['وہ کون سی دولت ہے جو بانٹنے سے بڑھتی ہے؟', 'علم (knowledge)'],
+            ['ہر سال اوپر جاتی ہے، نیچے کبھی نہیں آتی۔', 'عمر (age)'],
+            ['پر نہیں مگر اڑ جاتا ہے، ایک بار چلا جائے تو واپس نہیں آتا۔', 'وقت (time)'],
+            ['پانی سے بنتی ہوں اور پانی ہی میں گم ہو جاتی ہوں۔', 'برف (ice)'],
+            ['دو باپ اور دو بیٹے تھے۔ تین سیب تھے، پھر بھی سب کو ایک ایک پورا سیب ملا۔ کیسے؟', 'وہ تین لوگ تھے: دادا، باپ اور بیٹا (grandfather, father and son)'],
+        ]],
+        'mazahiya' => ['مزاحیہ پہیلیاں (funny)', 'Trick questions. The answer is sillier than you think.', [
+            ['ہاتھی کو فریج میں کیسے رکھیں گے؟', 'فریج کھولیں، ہاتھی رکھیں، فریج بند کر دیں۔'],
+            ['اب زرافے کو فریج میں کیسے رکھیں گے؟', 'پہلے ہاتھی کو باہر نکالیں، پھر زرافہ رکھیں۔'],
+            ['لوگ کس مہینے میں سب سے کم سوتے ہیں؟', 'فروری میں، کیونکہ اس میں دن ہی سب سے کم ہوتے ہیں۔'],
+            ['وہ کون سا سوال ہے جس کا جواب کبھی سچ میں ”ہاں“ نہیں ہو سکتا؟', '”کیا آپ سو رہے ہیں؟“'],
+            ['درخت پر دس چڑیاں بیٹھی تھیں۔ شکاری نے ایک کو گولی ماری۔ درخت پر کتنی رہ گئیں؟', 'ایک بھی نہیں۔ آواز سن کر سب اڑ گئیں۔'],
+            ['ایک آدمی بارش میں بغیر چھتری کے چلا مگر اس کا ایک بال بھی گیلا نہ ہوا۔ کیوں؟', 'کیونکہ وہ گنجا تھا۔'],
+            ['نیلے سمندر میں لال پتھر پھینکیں تو کیا ہو گا؟', 'پتھر گیلا ہو جائے گا۔'],
+            ['آدھا سیب بالکل کس چیز جیسا دکھتا ہے؟', 'دوسرے آدھے سیب جیسا۔'],
+            ['چائے میں چینی کس ہاتھ سے ہلانی چاہیے؟', 'کسی ہاتھ سے نہیں، چمچ سے۔'],
+        ]],
+        'hisab' => ['حساب کی پہیلیاں (maths)', 'Good for class. Most need careful reading, not a calculator.', [
+            ['ایک کسان کے پاس 17 بھیڑیں تھیں۔ 9 کے سوا سب بھاگ گئیں۔ کتنی بچیں؟', '9 بھیڑیں'],
+            ['ایک کلو روئی بھاری ہے یا ایک کلو لوہا؟', 'دونوں برابر ہیں، دونوں ایک ایک کلو ہیں۔'],
+            ['علی کے پانچ بھائی ہیں اور ہر بھائی کی ایک ہی بہن ہے۔ کل کتنے بہن بھائی ہیں؟', '7 (علی، پانچ بھائی اور ایک بہن)'],
+            ['3 بلیاں 3 منٹ میں 3 چوہے پکڑتی ہیں۔ 100 بلیاں 100 چوہے کتنی دیر میں پکڑیں گی؟', '3 منٹ میں'],
+            ['سال کے کتنے مہینوں میں 28 دن ہوتے ہیں؟', 'سب 12 مہینوں میں۔ کم از کم 28 دن ہر مہینے میں ہوتے ہیں۔'],
+            ['میز پر 6 سیب ہیں۔ آپ نے 4 اٹھا لیے۔ اب آپ کے پاس کتنے سیب ہیں؟', '4، وہی جو آپ نے اٹھائے۔'],
+            ['ایک گھونگھا 10 فٹ گہرے کنویں میں ہے۔ دن میں 3 فٹ چڑھتا ہے اور رات کو 2 فٹ پھسل جاتا ہے۔ کس دن باہر نکلے گا؟', 'آٹھویں دن۔ سات دن بعد وہ 7 فٹ پر ہوگا، پھر 3 فٹ چڑھ کر باہر نکل آئے گا۔'],
+        ]],
+        'ameer-khusrau' => ['امیر خسرو کی پہیلیاں (classic)', 'Traditional riddles that people credit to Amir Khusrau (1253–1325). The wording changes from one book to another.', [
+            ['ایک تھال موتی سے بھرا، سب کے سر پر اوندھا دھرا۔ چاروں اور وہ تھالی پھرے، موتی اس سے ایک نہ گرے۔', 'آسمان (the sky and its stars)'],
+            ['بالا تھا جب سب کو بھایا، بڑا ہوا کچھ کام نہ آیا۔ خسرو کہہ دیا اس کا ناؤں، بوجھو نہیں تو چھوڑو گاؤں۔', 'دِیا (oil lamp)۔ لفظ ”دیا“ پہیلی ہی میں موجود ہے۔'],
+            ['بیسوں کا سر کاٹ لیا، نہ مارا نہ خون کیا۔', 'ناخن (nails, all twenty of them)'],
+            ['ایک گنی نے یہ گن کینا، ہریل پنجرے میں دے دینا۔ دیکھو جادوگر کا کمال، ڈالے ہرا نکالے لال۔', 'پان (betel leaf)'],
+        ]],
+    ];
 }
