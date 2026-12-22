@@ -327,4 +327,50 @@ class FunLists
             'جمعہ مبارک! اللہ آپ کے گھر میں برکت اور دل میں سکون عطا فرمائے۔', 'یا اللہ! ہمارے والدین کو صحت اور لمبی عمر عطا فرما۔ آمین۔ جمعہ مبارک!',
         ]],
     ];
+
+    public const SHAB_E_BARAT = [
+        'forgiveness' => ['Shab e Barat messages asking for forgiveness', 'Send these to one person, not to a group.', [
+            'If I hurt you this year, in words or in silence, please forgive me. Shab e Barat Mubarak.',
+            'I have forgiven whatever there was between us. I hope you can forgive me too.',
+            'Ammi, Abbu, forgive me for every time I answered back. Please keep me in your prayers tonight.',
+            'Before I ask Allah to forgive me, I want to ask you. Please forgive my mistakes.',
+            'We have not spoken for a while, and I am sorry for my part in it. May this night bring us closer.',
+        ]],
+        'family' => ['Shab e Barat wishes for family', 'For parents, siblings and the family group.', [
+            'Shab e Barat Mubarak to my whole family. May Allah forgive us and keep our home together.',
+            'May Allah give our parents health, long life and peace of heart. Ameen.',
+            'Tonight I am praying for each of you by name. Shab e Barat Mubarak.',
+            'I am far from home tonight, but my prayers are with all of you.',
+            'May Allah guide our children and make them a comfort to our eyes. Ameen.',
+        ]],
+        'friends' => ['Shab e Barat wishes for friends', 'Warm and simple.', [
+            'Shab e Barat Mubarak, my friend. May your heart be light and your prayers be heard.',
+            'Remember me in your prayers tonight. You are already in mine.',
+            'May Allah open the door you have been praying for. Shab e Barat Mubarak.',
+            'A calm night, a clean heart and a fresh start. That is my wish for you.',
+            'Thank you for being a friend who tells me the truth. May Allah bless you tonight.',
+        ]],
+        'departed' => ['Prayers for those who have passed away', 'For anyone who is missing someone tonight.', [
+            'May Allah forgive those who are no longer with us and fill their graves with light. Ameen.',
+            'I know you are missing your father tonight. I am praying for him too.',
+            'O Allah, have mercy on our grandparents and everyone we have lost. Ameen.',
+            'Some chairs in our home are empty, but nobody is missing from our prayers.',
+        ]],
+        'short' => ['Short Shab e Barat status lines', 'One line for WhatsApp status or a story.', [
+            'Shab e Barat Mubarak. Forgive, and ask to be forgiven.',
+            'A quiet night and a long list of prayers.',
+            'O Allah, forgive us all. Ameen.',
+            'Phone down, hands up. Shab e Barat Mubarak.',
+            'Remember me in your prayers tonight.',
+            'Ramadan is close. May Allah let us reach it.',
+        ]],
+        'urdu' => ['Shab e Barat messages in Urdu', 'For elders and family groups.', [
+            'اگر کبھی میری کسی بات سے دل دکھا ہو تو معاف کر دیجیے۔ شبِ برات مبارک',
+            'یا اللہ! ہماری، ہمارے والدین اور سب پیاروں کی مغفرت فرما۔ آمین',
+            'آج کی رات دعاؤں میں ہمیں بھی یاد رکھیے۔',
+            'رمضان قریب ہے، اللہ ہمیں خیریت سے رمضان تک پہنچائے۔',
+            'یا اللہ! ہمارے والدین کو صحت اور لمبی عمر عطا فرما۔ آمین',
+            'یا اللہ! تمام بیماروں کو شفا عطا فرما۔ آمین',
+        ]],
+    ];
 }

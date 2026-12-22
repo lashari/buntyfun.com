@@ -296,6 +296,16 @@ class FunPages
             'faq' => [['What does Jumma Mubarak mean?', 'It means "blessed Friday". Muslims say it to each other on Friday, the day of the weekly congregational prayer.']],
             'links' => [['Masnoon duas', '/duas'], ['Quran with audio', '/quran'], ['Make a Jumma card', '/fun/greeting-card-maker']],
         ],
+        'shab-e-barat-messages' => [
+            'group' => 'read', 'type' => 'list', 'data' => FunLists::SHAB_E_BARAT, 'urdu' => true, 'emoji' => '🕯️', 'name' => 'Shab e Barat Messages', 'sub' => 'Forgiveness, family and prayers',
+            'h1' => 'Shab e Barat Messages',
+            'title' => 'Shab e Barat Messages 2027: Forgiveness, Family, Urdu | BuntyFun',
+            'description' => 'Shab e Barat messages to copy: asking for forgiveness, wishes for family and friends, prayers for those who passed away, short status lines and Urdu.',
+            'intro' => 'In Pakistan, Shab e Barat 2027 is expected around the night of Saturday 23 January, depending on the moon. These are personal messages and prayers in simple words. They are not quotations from hadith, and how the night is observed differs between scholars and families.',
+            'tips' => ['Name the thing you are sorry for if you can. It reads as an apology, not a forward.', 'If someone lost a parent this year, write to them alone instead of in the group.'],
+            'faq' => [['When is Shab e Barat 2027 in Pakistan?', 'It is expected around the night of Saturday 23 January 2027. The exact night depends on when the moon of Shaban is seen, so check the local announcement.'], ['What can I write on Shab e Barat?', 'Most people ask for forgiveness and prayers. A short line such as "If I ever hurt you, please forgive me" is enough.']],
+            'links' => [['Shab e Barat images', '/pictures/shab-e-barat-images'], ['Duas with sources', '/duas'], ['Ramadan calendar 2027', '/ramadan-calendar']],
+        ],
     ];
 
     public static function url(string $slug): string
