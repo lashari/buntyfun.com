@@ -39,6 +39,18 @@ class SeoController extends Controller
             $urls->push(['loc' => route('fun.show', $slug), 'changefreq' => 'monthly']);
         }
 
+        $urls->push(['loc' => route('pictures.index'), 'changefreq' => 'weekly']);
+        foreach (array_keys(\App\Content\PictureSets::SETS) as $set) {
+            $urls->push(['loc' => route('pictures.show', $set), 'changefreq' => 'weekly',
+                'images' => array_map(fn ($i) => asset(\App\Content\PictureSets::file($set, $i[0])), \App\Content\PictureSets::items($set))]);
+        }
+        foreach (['ramadan.index', 'ramadan.dua', 'zakat'] as $name) {
+            $urls->push(['loc' => route($name), 'changefreq' => 'weekly']);
+        }
+        foreach (array_keys(\App\Content\Ramadan::CITIES) as $city) {
+            $urls->push(['loc' => route('ramadan.city', $city), 'changefreq' => 'weekly']);
+        }
+
         // Empty sections are noindex until something is published — keep them out of the sitemap too.
         if (Message::indexable()->exists()) {
             $urls->push(['loc' => route('messages.index'), 'changefreq' => 'daily']);

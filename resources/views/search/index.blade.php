@@ -1,5 +1,5 @@
 @php
-    $sections = ['fun' => 'Fun', 'quizzes' => 'Quizzes', 'games' => 'Games', 'quotes' => 'Quotes', 'wishes' => 'Birthday Wishes', 'messages' => 'Messages',
+    $sections = ['more' => 'Pages', 'fun' => 'Fun', 'quizzes' => 'Quizzes', 'games' => 'Games', 'quotes' => 'Quotes', 'wishes' => 'Birthday Wishes', 'messages' => 'Messages',
         'names' => 'Islamic Names', 'urdu' => 'اردو', 'wallpapers' => 'Wallpapers', 'aiTools' => 'AI Fun Studio', 'poems' => 'Urdu Poetry', 'duas' => 'Duas', 'surahs' => 'Quran surahs', 'naats' => 'Naats'];
     $hasAny = array_sum(array_map(fn ($c) => $c->count(), $results));
 @endphp
@@ -35,6 +35,7 @@
                         @foreach ($results[$key] as $item)
                             <li>
                                 @switch($key)
+                                    @case('more') <a href="{{ $item[0] }}" class="text-navy-600 hover:underline">{{ $item[1] }}</a> @break
                                     @case('fun') <a href="{{ route('fun.show', $item['slug']) }}" class="text-navy-600 hover:underline">{{ $item['name'] }}</a> <span class="text-sm text-slate-500">— {{ $item['sub'] }}</span> @break
                                     @case('quizzes') <a href="{{ route('quizzes.show', $item) }}" class="text-navy-600 hover:underline">{{ $item->title }}</a> @break
                                     @case('games') <a href="{{ route('games.show', $item) }}" class="text-navy-600 hover:underline">{{ $item->title }}</a> @break

@@ -101,6 +101,16 @@ class FunPages
             'faq' => [['Which occasions are included?', 'Birthday, New Year, Eid, Ramadan, Jumma, anniversary, thank you, good morning and get well soon.'], ['What picture size do I get?', 'Square 1080×1080, status 1080×1920 or landscape 1920×1080, saved as PNG.']],
             'links' => [['Birthday wishes', '/birthday-wishes'], ['Eid Mubarak messages', '/eid-mubarak-messages'], ['Thank you messages', '/thank-you-messages']],
         ],
+        'birthday-cake-with-name' => [
+            'group' => 'make', 'type' => 'tool', 'partial' => 'cake', 'emoji' => '🎂', 'name' => 'Birthday Cake with Name', 'sub' => 'Write a name and add a photo',
+            'h1' => 'Birthday Cake with Name and Photo',
+            'title' => 'Birthday Cake with Name and Photo Maker, Free Online | BuntyFun',
+            'description' => 'Write a name on a birthday cake and add a photo. Choose from six cakes, then download the picture or share it on WhatsApp. Free, no sign-up.',
+            'intro' => 'Type a name and it appears on the cake. Add a photo if you like, pick a cake, and save the picture. Your photo stays on your own phone and is never uploaded.',
+            'tips' => ['Short names look best in large letters. For a long name, use the nickname everyone knows.', 'You can write the name in Urdu too.', 'Send it at midnight with one line of your own.'],
+            'faq' => [['Is my photo uploaded?', 'No. The picture is put together on your own device and nothing is sent to us.'], ['Can I write any name on the cake?', 'Yes, in English or Urdu, up to 18 letters.'], ['Is there a watermark?', 'Only a small buntyfun.com line at the bottom of the picture.']],
+            'links' => [['Birthday images', '/pictures/happy-birthday-images'], ['Birthday wishes to copy', '/birthday-wishes'], ['Greeting card maker', '/fun/greeting-card-maker']],
+        ],
         'wallpaper-maker' => [
             'group' => 'make', 'type' => 'tool', 'partial' => 'card', 'emoji' => '🖼️', 'name' => 'Wallpaper Maker', 'sub' => 'Aesthetic phone and PC wallpapers',
             'h1' => 'Aesthetic Wallpaper Maker',
@@ -195,6 +205,16 @@ class FunPages
             'tips' => ['Someone born on 29 February has a birthday on 28 February here in years without a leap day.', 'Your 10,000th day falls a little after you turn 27. It is a fun date to celebrate.'],
             'faq' => [['How is the age worked out?', 'Full years are counted first, then full months, then the days left over, using the real length of each month.'], ['Is my date of birth stored?', 'No. The calculation happens in your browser.']],
             'links' => [['Birthday wishes', '/birthday-wishes'], ['Birthday card maker', '/fun/greeting-card-maker'], ['Islamic calendar', '/islamic-calendar']],
+        ],
+        'ramadan-countdown' => [
+            'group' => 'tools', 'type' => 'tool', 'partial' => 'ramadan-countdown', 'urdu' => true, 'emoji' => '🌙', 'name' => 'Ramadan Countdown', 'sub' => 'Days left until Ramadan 2027',
+            'h1' => 'Ramadan 2027 Countdown',
+            'title' => 'Ramadan 2027 Countdown: How Many Days Left? | BuntyFun',
+            'description' => 'Live countdown to Ramadan 2027 and then to Eid. Ramadan is expected on 8 or 9 February 2027 in Pakistan, depending on the moon.',
+            'intro' => 'In Pakistan the first fast is expected on Monday 8 or Tuesday 9 February 2027. The final date depends on the moon and is announced the evening before.',
+            'tips' => ['Make up any fasts left from last Ramadan while there is still time.', 'Move your bedtime and breakfast a little earlier in the last two weeks.', 'Write down three duas you want to make every day of the month.'],
+            'faq' => [['When does Ramadan 2027 start in Pakistan?', 'It is expected on 8 or 9 February 2027. The Ruet-e-Hilal Committee announces the date after looking for the moon.'], ['When is Eid ul-Fitr 2027?', 'It is expected around Wednesday 10 March 2027, also depending on the moon.'], ['Why does the date change every year?', 'The Islamic year follows the moon and is about 11 days shorter than the solar year, so Ramadan comes earlier each year.']],
+            'links' => [['Sehri and iftar times by city', '/ramadan-calendar'], ['Ramadan Mubarak images', '/pictures/ramadan-mubarak-images'], ['Sehri and iftar dua', '/sehri-iftar-dua']],
         ],
         'new-year-countdown' => [
             'group' => 'tools', 'type' => 'tool', 'partial' => 'countdown', 'emoji' => '⏳', 'name' => 'New Year Countdown', 'sub' => 'Live clock and fireworks',

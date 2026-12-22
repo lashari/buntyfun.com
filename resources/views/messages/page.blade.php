@@ -1,5 +1,6 @@
+@php($pics = ['ramadan-mubarak-messages' => 'ramadan-mubarak-images', 'eid-mubarak-messages' => 'eid-mubarak-images'][$url] ?? null)
 <x-layout :title="$page['title']" :description="$page['description']"
-          :noindex="! $indexable" :ads="$ads" :urdu-font="true"
+          :noindex="! $indexable" :ads="$ads" :urdu-font="true" :og-image="$pics ? asset(\App\Content\PictureSets::file($pics, \App\Content\PictureSets::items($pics)[0][0])) : null"
           :breadcrumbs="['Messages' => route('messages.index'), $page['h1'] => null]">
     <div class="mx-auto max-w-3xl px-4 py-10"
          x-data="{
@@ -16,6 +17,10 @@
         @endif
         <p class="mt-4 leading-relaxed text-slate-700">{{ $page['intro'] }}</p>
         <p class="mt-3 text-sm text-slate-500">{{ $count }} messages. Tap <strong>Copy</strong> or <strong>WhatsApp</strong> on any of them.</p>
+
+        @if ($pics)
+            @include('pictures.strip', ['set' => $pics, 'n' => 6])
+        @endif
 
         @if ($sections->count() > 1)
             <nav class="mt-6 flex flex-wrap gap-2" aria-label="Jump to">
