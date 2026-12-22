@@ -353,7 +353,7 @@ class PictureSets
             ],
         ],
         'good-morning-images' => [
-            'name' => 'Good Morning Images', 'emoji' => '☀️', 'sub' => 'Chai, sunshine and duas', 'urdu_ok' => false, 'hd' => true,
+            'name' => 'Good Morning Images', 'emoji' => '☀️', 'sub' => 'Chai, sunshine and duas', 'urdu_ok' => true, 'hd' => true,
             'h1' => 'Good Morning Images',
             'title' => 'Good Morning Images: Free New Pictures for WhatsApp | BuntyFun',
             'description' => 'New good morning images to share on WhatsApp: funny, calm and with a dua. Free HD download, or add your own name to the picture.',
@@ -377,7 +377,7 @@ class PictureSets
             ],
         ],
         'good-night-images' => [
-            'name' => 'Good Night Images', 'emoji' => '🌙', 'sub' => 'Moon, stars and sweet dreams', 'urdu_ok' => false, 'hd' => true,
+            'name' => 'Good Night Images', 'emoji' => '🌙', 'sub' => 'Moon, stars and sweet dreams', 'urdu_ok' => true, 'hd' => true,
             'h1' => 'Good Night Images',
             'title' => 'Good Night Images: Free New Pictures for WhatsApp | BuntyFun',
             'description' => 'New good night images to share on WhatsApp: cute, calm and with a dua. Free HD download, or add your own name to the picture.',
