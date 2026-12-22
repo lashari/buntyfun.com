@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Bubble Shooter</title>
+<style>html,body{margin:0;height:100%;background:#061a36;overflow:hidden;font:600 16px system-ui,sans-serif;color:#fff}body{display:flex;align-items:center;justify-content:center}#g{position:relative;touch-action:none;user-select:none;-webkit-user-select:none}canvas{display:block;border-radius:12px;cursor:crosshair}
+#msg{position:absolute;inset:0;display:none;flex-direction:column;gap:14px;align-items:center;justify-content:center;background:#061a36dd;border-radius:12px;text-align:center;font-size:22px;padding:16px}#msg.on{display:flex}button{font:inherit;font-size:18px;color:#061a36;background:#fbbf24;border:0;border-radius:99px;padding:12px 26px;cursor:pointer}</style></head><body>
+<div id="g"><canvas id="c" width="480" height="640"></canvas><div id="msg" class="on" role="status"><span id="t">Match 3 or more bubbles of one colour</span><button id="b">Play</button></div></div>
+<script>
+(() => {
+const c = document.getElementById('c'), g = c.getContext('2d'), M = document.getElementById('msg'), W = 480, H = 640, R = 20, C = 11, RH = R * 1.732, X0 = 20, TOP = 40, MAXR = 14, SX = W / 2, SY = 598;
+const COL = ['#ff5d5d', '#ffc233', '#3ddc84', '#3aa8ff', '#c77dff', '#ff8f3a'], SIGN = ['●', '▲', '■', '◆', '★', '✚'];
+let G, off, cur, nxt, ball, aim = -Math.PI / 2, score, miss, level, best = 0, run = false, fall = [], raf;
+try { best = +localStorage.getItem('bf_bubble_best') || 0; } catch {}
+const cols = (r) => C - ((r + off) % 2), pos = (r, k) => [X0 + R + k * 2 * R + ((r + off) % 2) * R, TOP + R + r * RH];
+const cellsAround = (r, k) => { const o = (r + off) % 2 ? 1 : -1, q = o === 1 ? [0, 1] : [-1, 0]; return [[r, k - 1], [r, k + 1], [r - 1, k + q[0]], [r - 1, k + q[1]], [r + 1, k + q[0]], [r + 1, k + q[1]]].filter(([a, b]) => a >= 0 && a < MAXR && b >= 0 && b < cols(a)); };
+const kinds = () => { const s = new Set(); G.forEach((r) => r.forEach((v) => { if (v >= 0) s.add(v); })); return [...s]; };
+const pick = () => { const k = kinds(); return k.length ? k[Math.random() * k.length | 0] : 0; };
+const nCol = () => Math.min(6, 3 + level);
+function newRow(r) { return Array.from({ length: C }, (_, k) => k < C - ((r + off) % 2) ? Math.random() * nCol() | 0 : -1); }
+function board() { off = 0; G = Array.from({ length: MAXR }, (_, r) => r < 5 + Math.min(3, level) ? newRow(r) : Array(C).fill(-1)); cur = pick(); nxt = pick(); ball = null; miss = 0; }
+function start() { level = 1; score = 0; board(); play(); }
+function play() { M.className = ''; run = true; fall = []; cancelAnimationFrame(raf); loop(); }
+function stop(t, b, f) { run = false; draw(); if (score > best) { best = score; try { localStorage.setItem('bf_bubble_best', best); } catch {} t += ' New best score!'; } document.getElementById('t').textContent = t; const B = document.getElementById('b'); B.textContent = b; B.onclick = f; M.className = 'on'; }
+function group(r, k, same) { const seen = new Set([r * 99 + k]), q = [[r, k]], v = G[r][k]; for (const [a, b] of q) for (const [y, x] of cellsAround(a, b)) if (G[y][x] >= 0 && (!same || G[y][x] === v) && !seen.has(y * 99 + x)) { seen.add(y * 99 + x); q.push([y, x]); } return q; }
+function drop() { const keep = new Set(); for (let k = 0; k < cols(0); k++) if (G[0][k] >= 0 && !keep.has(k)) group(0, k).forEach(([a, b]) => keep.add(a * 99 + b)); let n = 0; G.forEach((r, a) => r.forEach((v, b) => { if (v >= 0 && !keep.has(a * 99 + b)) { pop(a, b); n++; } })); return n; }
+function pop(a, b) { const [x, y] = pos(a, b); fall.push({ x, y, v: G[a][b], vx: (Math.random() - .5) * 4, vy: -2 - Math.random() * 2 }); G[a][b] = -1; }
+const low = () => G[MAXR - 1].some((v) => v >= 0);
+function land() {
+  let bestCell = null, bd = 1e9; for (let r = 0; r < MAXR; r++) for (let k = 0; k < cols(r); k++) if (G[r][k] < 0 && (r === 0 || cellsAround(r, k).some(([a, b]) => G[a][b] >= 0))) { const [x, y] = pos(r, k), d = (x - ball.x) ** 2 + (y - ball.y) ** 2; if (d < bd) { bd = d; bestCell = [r, k]; } }
+  const v = ball.v; ball = null; if (!bestCell) return stop('Game over. Score ' + score + '.', 'Play again', start);
+  const [r, k] = bestCell; G[r][k] = v; const q = group(r, k, true);
+  if (q.length > 2) { q.forEach(([a, b]) => pop(a, b)); const d = drop(); score += q.length * 10 + d * 20; }
+  else if (++miss >= Math.max(4, 7 - level)) { miss = 0; if (low()) return stop('Game over. Score ' + score + '.', 'Play again', start); off ^= 1; G.pop(); G.unshift(newRow(0)); drop(); }
+  if (!kinds().length) { score += 500; level++; return stop('Level ' + (level - 1) + ' cleared! Score ' + score + '.', 'Level ' + level, () => { board(); play(); }); }
+  if (low()) return stop('The bubbles reached the bottom. Score ' + score + '.', 'Play again', start);
+  const ks = kinds(); if (!ks.includes(cur)) cur = pick(); if (!ks.includes(nxt)) nxt = pick();
+}
+function hit(x, y) { if (y <= TOP + R) return true; for (let r = 0; r < MAXR; r++) for (let k = 0; k < cols(r); k++) if (G[r][k] >= 0) { const [a, b] = pos(r, k); if ((a - x) ** 2 + (b - y) ** 2 < (R * 1.76) ** 2) return true; } return false; }
+const wall = (o) => { if (o.x < X0 + R) { o.x = 2 * (X0 + R) - o.x; o.vx = -o.vx; } if (o.x > W - X0 - R) { o.x = 2 * (W - X0 - R) - o.x; o.vx = -o.vx; } };
+function step() { for (let i = 0; i < 3 && ball; i++) { ball.x += ball.vx; ball.y += ball.vy; wall(ball); if (hit(ball.x, ball.y)) land(); } }
+function bub(x, y, v, r = R) { g.beginPath(); g.arc(x, y, r - 1, 0, 7); g.fillStyle = COL[v]; g.fill(); g.fillStyle = '#0003'; g.font = `700 ${r * .85}px system-ui`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(SIGN[v], x, y + 1); g.beginPath(); g.arc(x - r * .32, y - r * .36, r * .24, 0, 7); g.fillStyle = '#ffffff99'; g.fill(); }
+function draw() {
+  g.fillStyle = '#0b2d5b'; g.fillRect(0, 0, W, H); g.fillStyle = '#061a36'; g.fillRect(0, 0, X0, H); g.fillRect(W - X0, 0, X0, H); g.fillRect(0, 0, W, TOP);
+  g.fillStyle = '#fff'; g.font = '600 17px system-ui'; g.textBaseline = 'middle'; g.textAlign = 'left'; g.fillText('Score ' + score, X0, 21); g.textAlign = 'center'; g.fillText('Level ' + level, W / 2, 21); g.textAlign = 'right'; g.fillText('Best ' + Math.max(best, score), W - X0, 21);
+  g.strokeStyle = '#ffffff40'; g.setLineDash([6, 8]); g.beginPath(); const ly = TOP + (MAXR - 1) * RH; g.moveTo(X0, ly); g.lineTo(W - X0, ly); g.stroke(); g.setLineDash([]);
+  G.forEach((r, a) => r.forEach((v, b) => { if (v >= 0) bub(...pos(a, b), v); }));
+  if (run && !ball) { const o = { x: SX, y: SY, vx: Math.cos(aim) * 9, vy: Math.sin(aim) * 9 }; for (let i = 0; i < 90; i++) { o.x += o.vx; o.y += o.vy; wall(o); if (hit(o.x, o.y)) break; if (i % 3 === 0) { g.beginPath(); g.arc(o.x, o.y, 2.6, 0, 7); g.fillStyle = '#ffffffb0'; g.fill(); } } }
+  if (ball) bub(ball.x, ball.y, ball.v); else bub(SX, SY, cur);
+  bub(SX - 74, SY + 10, nxt, 14); g.fillStyle = '#ffffffb0'; g.font = '600 12px system-ui'; g.textAlign = 'center'; g.fillText('Next (tap to swap)', SX - 128, SY + 32);
+  g.textAlign = 'right'; g.fillText('New row in ' + (Math.max(4, 7 - level) - miss) + ' misses', W - X0 - 4, SY + 32);
+  fall = fall.filter((p) => { p.x += p.vx; p.y += p.vy; p.vy += .5; bub(p.x, p.y, p.v, R * .8); return p.y < H + 30; });
+}
+let lastT = 0; function loop(t = 0) { if (!run) return; if (t - lastT > 13 || !t) { lastT = t; step(); if (!run) return; draw(); } raf = requestAnimationFrame(loop); }
+const at = (e) => { const b = c.getBoundingClientRect(); return [(e.clientX - b.left) * W / b.width, (e.clientY - b.top) * H / b.height]; };
+const setAim = (x, y) => { const a = Math.atan2(y - SY, x - SX); aim = Math.max(-Math.PI + .14, Math.min(-.14, a > 0 ? (x < SX ? -Math.PI : 0) : a)); };
+function fire() { if (!run || ball) return; ball = { x: SX, y: SY, v: cur, vx: Math.cos(aim) * 5, vy: Math.sin(aim) * 5 }; cur = nxt; nxt = pick(); }
+const swap = () => { if (run && !ball) [cur, nxt] = [nxt, cur]; };
+c.addEventListener('pointermove', (e) => setAim(...at(e))); c.addEventListener('pointerdown', (e) => { e.preventDefault(); const p = at(e); if (p[1] < SY - 22) setAim(...p); });
+c.addEventListener('pointerup', (e) => { const p = at(e); if (p[1] >= SY - 22) { if (p[0] < SX + 24) swap(); return; } setAim(...p); fire(); });
+addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') aim = Math.max(-Math.PI + .14, aim - .05); else if (e.key === 'ArrowRight') aim = Math.min(-.14, aim + .05); else if (e.key === ' ' && run) fire(); else if (e.key === 'Shift') swap(); else return; e.preventDefault(); });
+const fit = () => { const k = Math.min(innerWidth / W, innerHeight / H); c.style.width = W * k + 'px'; c.style.height = H * k + 'px'; }; addEventListener('resize', fit); fit();
+level = 1; score = 0; board(); draw(); document.getElementById('b').onclick = start;
+window.__bs = { state: () => ({ run, ball: !!ball, cur, score, level, G, off }), aim: (a) => { aim = a; }, fire, pos, cols };
+})();
+</script></body></html>

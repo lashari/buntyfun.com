@@ -18,6 +18,8 @@
         <p class="mt-2 font-urdu text-2xl leading-loose text-orange-700" dir="rtl" lang="ur">نیا سال مبارک</p>
         <p class="mt-4 leading-relaxed text-slate-700">Here are {{ $count }} New Year wishes for {{ $year }}, each written for a particular person: parents, friends, your partner, the office group or a client. Pick a section, tap <strong>Copy</strong> or <strong>WhatsApp</strong>, and add the person's name or a memory from the past year so it sounds like you.</p>
 
+        <a href="{{ route('fun.show', 'new-year-card-maker') }}" class="mt-5 flex items-center justify-between gap-3 rounded-2xl bg-navy-700 px-5 py-4 font-semibold text-white hover:bg-navy-600"><span>🎆 Make a New Year picture with a name on it</span><span aria-hidden="true">→</span></a>
+
         <nav class="mt-6 flex flex-wrap gap-2" aria-label="Jump to">
             @foreach ($sections as $key => $items)
                 <a href="#{{ $key }}" class="rounded-full border border-slate-200 bg-white px-3 py-1 text-sm hover:border-brand-300">{{ \Illuminate\Support\Str::of(\App\Content\NewYearWishes::SECTIONS[$key][0])->replace('New Year wishes ', '')->replace('for ', '')->ucfirst() }}</a>

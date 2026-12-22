@@ -24,6 +24,7 @@ class SeoController extends Controller
             ['loc' => route('name-entries.index'), 'changefreq' => 'weekly'],
             ['loc' => route('urdu-content.index'), 'changefreq' => 'weekly'],
             ['loc' => route('ai-tools.index'), 'changefreq' => 'weekly'],
+            ['loc' => route('fun.index'), 'changefreq' => 'weekly'],
             ['loc' => route('listen'), 'changefreq' => 'monthly'],
             ['loc' => route('pages.about'), 'changefreq' => 'yearly'],
             ['loc' => route('pages.contact'), 'changefreq' => 'yearly'],
@@ -33,6 +34,10 @@ class SeoController extends Controller
             // Quran Tutor: separate static app under /quran-tutor/ (canonical set in its own page head).
             ['loc' => url('/').'/quran-tutor/', 'changefreq' => 'monthly'],
         ]);
+
+        foreach (array_keys(\App\Content\FunPages::PAGES) as $slug) {
+            $urls->push(['loc' => route('fun.show', $slug), 'changefreq' => 'monthly']);
+        }
 
         // Empty sections are noindex until something is published — keep them out of the sitemap too.
         if (Message::indexable()->exists()) {

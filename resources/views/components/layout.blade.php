@@ -247,7 +247,7 @@
                 <img src="{{ asset('images/brand/buntyfun-logo-dark.svg') }}" alt="BuntyFun" width="170" height="36" class="h-9 w-auto" loading="lazy">
                 <p class="font-semibold tracking-wide text-white">Play <span class="text-brand-400">•</span> Discover <span class="text-brand-400">•</span> Celebrate <span class="text-brand-400">•</span> Enjoy</p>
             </div>
-            <nav aria-label="Footer" class="grid grid-cols-2 gap-6 sm:grid-cols-4 lg:grid-cols-7">
+            <nav aria-label="Footer" class="grid grid-cols-2 gap-6 sm:grid-cols-4 lg:grid-cols-8">
                 @foreach ($navGroups as $g)
                     <div>
                         <a href="{{ $g['url'] }}" class="font-semibold text-white hover:text-brand-400">{{ $g['label'] }}</a>

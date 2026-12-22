@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Mahjong Solitaire</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;font:600 15px system-ui,sans-serif;color:#fff;background:radial-gradient(circle at 50% 35%,#1f6b5c,#08302b)}
+body{display:flex;flex-direction:column}
+header{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;padding:8px}
+button{font:inherit;color:#08302b;background:#fbbf24;border:0;border-radius:99px;padding:8px 14px;cursor:pointer}button:focus-visible{outline:3px solid #fff}
+#info{padding:0 8px;font-variant-numeric:tabular-nums}
+#wrap{flex:1;position:relative;min-height:0}#b{position:absolute;left:50%;top:50%;transform-origin:0 0}
+.t{position:absolute;width:44px;height:58px;padding:0;border-radius:7px;background:linear-gradient(160deg,#fffdf4,#f1e7cd);color:#123;border:1px solid #b9a77a;box-shadow:3px 4px 0 #c7a65b,4px 6px 7px #0007;display:flex;align-items:center;justify-content:center;transition:opacity .2s,transform .2s}
+.t svg{width:36px;height:48px;pointer-events:none}.t.blocked{filter:brightness(.72)}.t.sel{background:#ffe08a;transform:translateY(-4px)}.t.hint{animation:p .5s 4 alternate}.t.gone{opacity:0;transform:scale(1.2);pointer-events:none}
+@keyframes p{to{background:#7ee0c8}}
+#msg{position:absolute;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;background:#031a17d9;text-align:center;font-size:22px;z-index:9999;padding:16px}#msg.on{display:flex}
+</style></head><body>
+<header><span id="info"></span><button id="h">Hint</button><button id="u">Undo</button><button id="s">Shuffle</button><button id="n">New game</button></header>
+<div id="wrap"><div id="b"></div><div id="msg" role="status"><span id="mt"></span><button id="mb">Play again</button></div></div>
+<script>
+(() => {
+const $ = (i) => document.getElementById(i), W = 44, H = 58, D = 5;
+// half-tile grid: [x, y, layer]. The classic 144-tile pyramid ("turtle").
+const L = []; const row = (y, a, b, z) => { for (let x = a; x <= b; x += 2) L.push([x, y, z]); };
+[[2, 24], [6, 20], [4, 22], [2, 24], [2, 24], [4, 22], [6, 20], [2, 24]].forEach(([a, b], i) => row(i * 2, a, b, 0));
+L.push([0, 7, 0], [26, 7, 0], [28, 7, 0]);
+for (let y = 2; y <= 12; y += 2) row(y, 8, 18, 1);
+for (let y = 4; y <= 10; y += 2) row(y, 10, 16, 2);
+for (let y = 6; y <= 8; y += 2) row(y, 12, 14, 3);
+L.push([13, 7, 4]);
+const N = L.length, over = (a, b) => Math.abs(a[0] - b[0]) < 2 && Math.abs(a[1] - b[1]) < 2;
+const up = L.map((a) => L.map((b, j) => b[2] === a[2] + 1 && over(a, b) ? j : -1).filter((j) => j >= 0));
+const side = (dx) => L.map((a) => L.map((b, j) => b[2] === a[2] && b[0] === a[0] + dx && Math.abs(a[1] - b[1]) < 2 ? j : -1).filter((j) => j >= 0));
+const lf = side(-2), rt = side(2);
+const free = (i, on) => on[i] && !up[i].some((j) => on[j]) && (!lf[i].some((j) => on[j]) || !rt[i].some((j) => on[j]));
+// 36 faces x 4 copies, all drawn here: dots, bamboo sticks, numbers, and suits of simple signs.
+const col = ['#c0262d', '#0b6b4f', '#1e4c8a'], NAMES = [];
+const face = (k) => {
+  const s = k / 9 | 0, v = k % 9 + 1; let g = '';
+  const spots = { 1: [[18, 24]], 2: [[18, 12], [18, 36]], 3: [[9, 10], [18, 24], [27, 38]], 4: [[10, 13], [26, 13], [10, 35], [26, 35]], 5: [[9, 11], [27, 11], [18, 24], [9, 37], [27, 37]], 6: [[10, 9], [26, 9], [10, 24], [26, 24], [10, 39], [26, 39]], 7: [[8, 7], [18, 11], [28, 15], [10, 27], [26, 27], [10, 40], [26, 40]], 8: [[10, 7], [26, 7], [10, 18], [26, 18], [10, 29], [26, 29], [10, 40], [26, 40]], 9: [[7, 9], [18, 9], [29, 9], [7, 24], [18, 24], [29, 24], [7, 39], [18, 39], [29, 39]] }[v];
+  if (s === 0) spots.forEach(([x, y], i) => { const r = v === 1 ? 14 : v < 6 ? 6.5 : 4.8; g += `<circle cx="${x}" cy="${y}" r="${r}" fill="${col[i % 3]}"/><circle cx="${x}" cy="${y}" r="${r * .45}" fill="#fffdf4"/>`; });
+  if (s === 1) spots.forEach(([x, y], i) => { const h = v === 1 ? 32 : 11; g += `<rect x="${x - 2.6}" y="${y - h / 2}" width="5.2" height="${h}" rx="2.4" fill="${col[(i + 1) % 3]}"/><path d="M${x - 3.4} ${y}h6.8" stroke="#fffdf4" stroke-width="1.6"/>`; });
+  if (s === 2) g = `<text x="18" y="25" text-anchor="middle" font-size="25" font-weight="800" fill="#1e4c8a" font-family="Georgia,serif">${v}</text><path d="M7 32h22M10 38h16M13 44h10" stroke="#c0262d" stroke-width="3" stroke-linecap="round"/>`;
+  if (s === 3) g = [
+    '<path d="M18 6 30 24 18 42 6 24Z" fill="#c0262d"/>', '<path d="M18 42C2 30 5 12 18 20 31 12 34 30 18 42Z" fill="#c0262d"/>', '<path d="m18 6 4.5 12H34l-9.500 8L28 40l-10-8-10 8 3.500-14L2 18h11.500Z" fill="#d99a00"/>',
+    '<path d="M25 8a17 17 0 1 0 0 32A14 14 0 0 1 25 8Z" fill="#1e4c8a"/>', '<circle cx="18" cy="24" r="8" fill="#d99a00"/><path d="M18 6v6M18 36v6M2 24h5M29 24h5M7 12l4 4M25 32l4 4M29 12l-4 4M11 32l-4 4" stroke="#d99a00" stroke-width="3" stroke-linecap="round"/>', '<path d="M18 5C34 18 30 34 18 38 6 34 2 18 18 5Z" fill="#0b6b4f"/><path d="M18 14v30" stroke="#fffdf4" stroke-width="2"/><path d="M18 38v7" stroke="#0b6b4f" stroke-width="3"/>',
+    '<rect x="6" y="10" width="24" height="28" rx="3" fill="none" stroke="#1e4c8a" stroke-width="4"/>', '<g fill="#b5358c"><circle cx="18" cy="13" r="7"/><circle cx="8" cy="22" r="7"/><circle cx="28" cy="22" r="7"/><circle cx="12" cy="34" r="7"/><circle cx="24" cy="34" r="7"/></g><circle cx="18" cy="25" r="5" fill="#fbbf24"/>', '<path d="M3 18q7.500-10 15 0t15 0M3 28q7.500-10 15 0t15 0M3 38q7.500-10 15 0t15 0" fill="none" stroke="#0e7f88" stroke-width="4" stroke-linecap="round"/>'][v - 1];
+  return `<svg viewBox="0 0 36 48" aria-hidden="true">${g}</svg>`;
+};
+for (let k = 0; k < 36; k++) NAMES.push(k < 27 ? (k % 9 + 1) + ' of ' + ['dots', 'bamboo', 'numbers'][k / 9 | 0] : ['diamond', 'heart', 'star', 'moon', 'sun', 'leaf', 'frame', 'flower', 'waves'][k - 27]);
+let on, kind, sel, hist, t0, sec, els = [], shuffles;
+const mix = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+// Deal backwards: take free pairs off the board and give each pair one face, so a full solution always exists.
+function deal(pairs) {
+  for (let tries = 0; tries < 400; tries++) {
+    const live = on.slice(), out = kind.slice(), P = mix(pairs.slice()); let ok = true;
+    while (P.length) { const f = mix(L.map((_, i) => i).filter((i) => free(i, live))); if (f.length < 2) { ok = false; break; } f.sort((a, b) => L[b][2] - L[a][2] + (Math.random() - .5) * 3); const [a, b] = f, k = P.pop(); out[a] = out[b] = k; live[a] = live[b] = false; }
+    if (ok) { kind = out; return true; }
+  }
+  return false;
+}
+function start() {
+  on = L.map(() => true); kind = L.map(() => 0); sel = -1; hist = []; sec = 0; t0 = 0; shuffles = 0;
+  deal(Array.from({ length: 72 }, (_, i) => i % 36)); $('msg').className = ''; paint();
+}
+const moves = () => { const f = L.map((_, i) => i).filter((i) => free(i, on)), m = []; f.forEach((a, x) => f.slice(x + 1).forEach((b) => { if (kind[a] === kind[b]) m.push([a, b]); })); return m; };
+function paint() {
+  L.forEach(([x, y, z], i) => { const e = els[i], fr = free(i, on); if (e.dataset.k !== String(kind[i])) { e.innerHTML = face(kind[i]); e.dataset.k = kind[i]; } e.className = 't' + (on[i] ? fr ? '' : ' blocked' : ' gone') + (i === sel ? ' sel' : ''); e.tabIndex = fr ? 0 : -1; e.setAttribute('aria-label', NAMES[kind[i]] + (fr ? '' : ', blocked')); });
+  const left = on.filter(Boolean).length, m = left ? moves().length : 0; info(left, m);
+  if (!left) over_('You cleared the board in ' + clock() + (shuffles ? ' with ' + shuffles + ' shuffle' + (shuffles > 1 ? 's' : '') : '') + '! 🎉', 'Play again', start);
+  else if (!m) over_('No matching free tiles are left.', 'Shuffle the rest', shuffle);
+}
+const clock = () => (sec / 60 | 0) + ':' + String(sec % 60).padStart(2, '0');
+let last = [144, 0]; const info = (l = last[0], m = last[1]) => { last = [l, m]; $('info').textContent = l + ' tiles · ' + m + ' moves · ' + clock(); };
+function over_(t, b, f) { $('mt').textContent = t; $('mb').textContent = b; $('mb').onclick = f; $('msg').className = 'on'; $('mb').focus(); }
+function shuffle() {
+  $('msg').className = ''; sel = -1; const left = L.map((_, i) => i).filter((i) => on[i]); if (!left.length) return;
+  const c = {}; left.forEach((i) => { c[kind[i]] = (c[kind[i]] || 0) + 1; }); const pairs = []; for (const k in c) for (let j = 0; j < c[k] / 2; j++) pairs.push(+k);
+  shuffles++; hist = [];
+  if (!deal(pairs)) return over_('These last tiles are stacked and cannot be freed. So close!', 'New game', start);
+  paint();
+}
+function tap(i) {
+  if (!free(i, on)) return; if (!t0) t0 = 1;
+  if (sel === i) sel = -1; else if (sel >= 0 && kind[sel] === kind[i]) { on[sel] = on[i] = false; hist.push([sel, i]); sel = -1; } else sel = i;
+  paint();
+}
+L.forEach(([x, y, z], i) => { const e = document.createElement('button'); e.className = 't'; e.style.cssText = `left:${x * W / 2 - z * D}px;top:${y * H / 2 - z * D}px;z-index:${z * 1000 + y * 30 + x}`; e.onclick = () => tap(i); $('b').append(e); els.push(e); });
+const BW = 30 * W / 2 + 8, BH = 16 * H / 2 + 8;
+const fit = () => { const w = $('wrap').clientWidth, h = $('wrap').clientHeight, k = Math.min((w - 12) / BW, (h - 24) / BH, 1.7); $('b').style.transform = `scale(${k}) translate(${-BW / 2 + 4}px,${-BH / 2 + 8}px)`; };
+addEventListener('resize', fit); fit();
+$('n').onclick = start; $('s').onclick = shuffle;
+$('u').onclick = () => { const p = hist.pop(); if (p) { on[p[0]] = on[p[1]] = true; sel = -1; $('msg').className = ''; paint(); } };
+$('h').onclick = () => { const m = moves(); if (m.length) m[0].forEach((i) => { els[i].classList.add('hint'); setTimeout(() => els[i].classList.remove('hint'), 2100); }); };
+setInterval(() => { if (t0 && !document.hidden && !$('msg').className) { sec++; info(); } }, 1000);
+start();
+window.__mj = { L, free: () => L.map((_, i) => free(i, on)), moves, tap, on: () => on, N };
+})();
+</script></body></html>
