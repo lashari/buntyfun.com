@@ -11,7 +11,7 @@ class PictureSets
 {
     public const SETS = [
         'new-year-images' => [
-            'name' => 'New Year Images', 'emoji' => '🎆', 'sub' => '2027 pictures with quotes', 'urdu_ok' => false,
+            'name' => 'New Year Images', 'emoji' => '🎆', 'sub' => '2027 pictures with quotes', 'urdu_ok' => true,
             'h1' => 'Happy New Year 2027 Images with Quotes',
             'title' => 'Happy New Year 2027 Images with Quotes, Free Download | BuntyFun',
             'description' => 'Free Happy New Year 2027 images with quotes, wishes and duas. Download for WhatsApp status or add your own name to the picture. No sign-up.',
@@ -63,7 +63,7 @@ class PictureSets
             ],
         ],
         'ramadan-mubarak-images' => [
-            'name' => 'Ramadan Mubarak Images', 'emoji' => '🌙', 'sub' => 'Pictures with wishes and duas', 'urdu_ok' => false,
+            'name' => 'Ramadan Mubarak Images', 'emoji' => '🌙', 'sub' => 'Pictures with wishes and duas', 'urdu_ok' => true,
             'h1' => 'Ramadan Mubarak Images',
             'title' => 'Ramadan Mubarak Images 2027 with Dua, Free Download | BuntyFun',
             'description' => 'Free Ramadan Mubarak images for WhatsApp with wishes, prayers and the iftar dua. Download, use as a status, or add your own name. No sign-up.',
@@ -99,7 +99,7 @@ class PictureSets
             ],
         ],
         'shab-e-barat-images' => [
-            'name' => 'Shab e Barat Images', 'emoji' => '🕯️', 'sub' => 'Wishes and quiet prayers', 'urdu_ok' => false,
+            'name' => 'Shab e Barat Images', 'emoji' => '🕯️', 'sub' => 'Wishes and quiet prayers', 'urdu_ok' => true,
             'h1' => 'Shab e Barat Wishes and Images',
             'title' => 'Shab e Barat 2027 Wishes and Images in Urdu & English | BuntyFun',
             'description' => 'Shab e Barat 2027 wishes and free images for WhatsApp: asking forgiveness, prayers for parents and loved ones. Expected on the night of 23 January.',
@@ -121,7 +121,7 @@ class PictureSets
             ],
         ],
         'jumma-mubarak-images' => [
-            'name' => 'Jumma Mubarak Images', 'emoji' => '🕌', 'sub' => 'New ones for every Friday', 'urdu_ok' => false,
+            'name' => 'Jumma Mubarak Images', 'emoji' => '🕌', 'sub' => 'New ones for every Friday', 'urdu_ok' => true,
             'h1' => 'Jumma Mubarak Images',
             'title' => 'Jumma Mubarak Images with Dua in Urdu & English, Free | BuntyFun',
             'description' => 'Free Jumma Mubarak images for WhatsApp and status with short prayers for family and friends. Download, or add your own name to the picture.',
@@ -149,7 +149,7 @@ class PictureSets
             ],
         ],
         'eid-mubarak-images' => [
-            'name' => 'Eid Mubarak Images', 'emoji' => '✨', 'sub' => 'Eid and Chand Raat pictures', 'urdu_ok' => false,
+            'name' => 'Eid Mubarak Images', 'emoji' => '✨', 'sub' => 'Eid and Chand Raat pictures', 'urdu_ok' => true,
             'h1' => 'Eid Mubarak and Chand Raat Images',
             'title' => 'Eid Mubarak Images 2027 and Chand Raat Pictures, Free | BuntyFun',
             'description' => 'Free Eid Mubarak and Chand Raat images for WhatsApp in English and Urdu. Download, use as a status, or add your own name to the picture.',
@@ -175,7 +175,7 @@ class PictureSets
             ],
         ],
         'happy-birthday-images' => [
-            'name' => 'Birthday Images', 'emoji' => '🎂', 'sub' => 'Free birthday pictures', 'urdu_ok' => false,
+            'name' => 'Birthday Images', 'emoji' => '🎂', 'sub' => 'Free birthday pictures', 'urdu_ok' => true,
             'h1' => 'Happy Birthday Images',
             'title' => 'Happy Birthday Images: Free Pictures to Download & Share | BuntyFun',
             'description' => 'Free happy birthday images for friends, sisters, brothers, parents and partners. Download, or add a name to the picture. No sign-up needed.',
