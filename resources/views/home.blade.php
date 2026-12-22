@@ -57,6 +57,11 @@
                 @endforeach
             </div>
         </section>
+        <section aria-labelledby="h-pics">
+            <x-section-head id="h-pics" title="Pictures to share" :href="route('pictures.index')" more="All pictures" sub="Free to download. Add your own name." />
+            @include('pictures.tiles')
+            <x-link-chips class="mt-4" :links="[[route('ramadan.index'), 'Ramadan calendar 2027'], [route('ramadan.dua'), 'Sehri and iftar dua'], [route('zakat'), 'Zakat calculator']]" />
+        </section>
         @php $dailyQuote = \Illuminate\Support\Facades\Schema::hasTable('quotes') ? app(\App\Services\Library\DailyPicker::class)->item('quote') : null; @endphp
         <section x-data="{ streak: 0, done: false }" x-init="streak = BF.streak('daily_trivia'); done = BF.doneToday('daily_trivia')">
             <a href="{{ route('daily') }}" class="block rounded-2xl bg-linear-to-r from-navy-600 to-brand-600 p-6 text-white shadow-md transition hover:shadow-lg sm:p-8">

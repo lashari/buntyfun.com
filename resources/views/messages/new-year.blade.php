@@ -3,7 +3,7 @@
 @endphp
 <x-layout :title="'New Year Wishes '.$year.' — Messages for Family, Friends & Work | BuntyFun'"
           :description="$count.' New Year '.$year.' wishes for family, friends, love and work — funny, short, with a du\'a and in Urdu. Copy or send on WhatsApp.'"
-          :noindex="! $indexable" :urdu-font="true"
+          :noindex="! $indexable" :urdu-font="true" :og-image="asset(\App\Content\PictureSets::file('new-year-images', 'midnight-hope'))"
           :breadcrumbs="['Messages' => route('messages.index'), 'New Year Wishes '.$year => null]">
     <div class="mx-auto max-w-3xl px-4 py-10"
          x-data="{
@@ -19,6 +19,8 @@
         <p class="mt-4 leading-relaxed text-slate-700">Here are {{ $count }} New Year wishes for {{ $year }}, each written for a particular person: parents, friends, your partner, the office group or a client. Pick a section, tap <strong>Copy</strong> or <strong>WhatsApp</strong>, and add the person's name or a memory from the past year so it sounds like you.</p>
 
         <a href="{{ route('fun.show', 'new-year-card-maker') }}" class="mt-5 flex items-center justify-between gap-3 rounded-2xl bg-navy-700 px-5 py-4 font-semibold text-white hover:bg-navy-600"><span>🎆 Make a New Year picture with a name on it</span><span aria-hidden="true">→</span></a>
+
+        @include('pictures.strip', ['set' => 'new-year-images', 'n' => 6])
 
         <nav class="mt-6 flex flex-wrap gap-2" aria-label="Jump to">
             @foreach ($sections as $key => $items)
