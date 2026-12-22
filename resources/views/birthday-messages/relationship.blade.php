@@ -7,14 +7,18 @@
         'heartfelt' => 'Warm and sincere, for when you want to say thank you as well as happy birthday.',
     ];
     $count = $wishes->flatten()->count();
+    $pic = 'for-'.(['husband' => 'partner', 'wife' => 'partner', 'boyfriend' => 'partner', 'girlfriend' => 'partner'][$slug = basename(request()->path())] ?? $slug);
+    $own = collect(\App\Content\PictureSets::items('happy-birthday-images'))->contains(fn ($i) => $i[0] === $pic);
 @endphp
 <x-layout :title="$guide['title'].' — Funny, Emotional & Short | BuntyFun'"
           :description="$count.' original birthday wishes for your '.Str::lower($guide['label']).', grouped by tone, with tips on how to make the message personal.'"
-          :urdu-font="true"
+          :urdu-font="true" :og-image="$own ? asset(\App\Content\PictureSets::file('happy-birthday-images', $pic)) : null"
           :breadcrumbs="['Birthday Wishes' => route('birthday-messages.index'), $guide['label'] => null]">
     <div class="mx-auto max-w-3xl px-4 py-10">
         <h1 class="text-3xl font-bold">{{ $guide['title'] }}</h1>
         <p class="mt-4 leading-relaxed text-slate-700">{{ $guide['intro'] }}</p>
+
+        @include('pictures.strip', ['set' => 'happy-birthday-images', 'n' => 3, 'first' => $pic])
 
         @foreach ($wishes as $tone => $items)
             <section class="mt-10">

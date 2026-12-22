@@ -287,6 +287,7 @@ class FunPages
             'links' => [['Anniversary wishes', '/anniversary-wishes'], ['Love quotes', '/quotes/topic/love'], ['Urdu love quotes', '/urdu-love-quotes']],
         ],
         'jumma-mubarak-messages' => [
+            'pics' => 'jumma-mubarak-images',
             'group' => 'read', 'type' => 'list', 'data' => FunLists::JUMMA, 'emoji' => '🕌', 'name' => 'Jumma Mubarak Messages', 'sub' => 'Friday wishes in English and Urdu',
             'h1' => 'Jumma Mubarak Messages',
             'title' => 'Jumma Mubarak Messages, Wishes & Duas in English, Urdu | BuntyFun',
@@ -297,6 +298,7 @@ class FunPages
             'links' => [['Masnoon duas', '/duas'], ['Quran with audio', '/quran'], ['Make a Jumma card', '/fun/greeting-card-maker']],
         ],
         'shab-e-barat-messages' => [
+            'pics' => 'shab-e-barat-images',
             'group' => 'read', 'type' => 'list', 'data' => FunLists::SHAB_E_BARAT, 'urdu' => true, 'emoji' => '🕯️', 'name' => 'Shab e Barat Messages', 'sub' => 'Forgiveness, family and prayers',
             'h1' => 'Shab e Barat Messages',
             'title' => 'Shab e Barat Messages 2027: Forgiveness, Family, Urdu | BuntyFun',

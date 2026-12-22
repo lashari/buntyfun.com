@@ -6,7 +6,7 @@
     $pageTitle = $meta?->seo_title ? $meta->seo_title.' — BuntyFun' : ($title ?? config('app.name'));
     $pageDesc = $meta?->seo_description ?: ($description ?? 'Play exciting games, discover fun quizzes, create personalized wishes and explore something new every day.');
     // Fallback share image so every link preview shows the brand (logo set 20 Nov 2026).
-    $pageImage = $meta?->og_image ?: ($ogImage ?: asset('images/brand/og-default.jpg'));
+    $pageImage = $meta?->og_image ?: ($ogImage ?: (\App\Content\Previews::url(request()->path()) ?? asset('images/brand/og-default.jpg')));
     $isNoindex = $noindex || ($meta?->noindex ?? false);
     // Page 2+ of a list (only ?page=N, no filters) is its own page: self-canonical + "Page N" in the title,
     // so the items it lists stay reachable for crawlers. Filters/search keep the clean URL as canonical.

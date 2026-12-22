@@ -1,4 +1,4 @@
-@php($pics = ['ramadan-mubarak-messages' => 'ramadan-mubarak-images', 'eid-mubarak-messages' => 'eid-mubarak-images'][$url] ?? null)
+@php($pics = ['ramadan-mubarak-messages' => 'ramadan-mubarak-images', 'eid-mubarak-messages' => 'eid-mubarak-images', 'good-morning-messages' => 'good-morning-images', 'good-night-messages' => 'good-night-images'][$url] ?? null)
 <x-layout :title="$page['title']" :description="$page['description']"
           :noindex="! $indexable" :ads="$ads" :urdu-font="true" :og-image="$pics ? asset(\App\Content\PictureSets::file($pics, \App\Content\PictureSets::items($pics)[0][0])) : null"
           :breadcrumbs="['Messages' => route('messages.index'), $page['h1'] => null]">

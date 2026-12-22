@@ -21,6 +21,7 @@
         <a href="{{ route('fun.show', 'new-year-card-maker') }}" class="mt-5 flex items-center justify-between gap-3 rounded-2xl bg-navy-700 px-5 py-4 font-semibold text-white hover:bg-navy-600"><span>🎆 Make a New Year picture with a name on it</span><span aria-hidden="true">→</span></a>
 
         @include('pictures.strip', ['set' => 'new-year-images', 'n' => 6])
+        @include('pictures.strip', ['set' => 'new-year-3d-images', 'n' => 6])
 
         <nav class="mt-6 flex flex-wrap gap-2" aria-label="Jump to">
             @foreach ($sections as $key => $items)

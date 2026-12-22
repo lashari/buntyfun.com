@@ -1,5 +1,5 @@
 <x-layout title="Free Pictures to Share: New Year, Ramadan, Eid & Birthday | BuntyFun"
-          description="Free pictures for WhatsApp and status: New Year 2027, Ramadan Mubarak, Jumma, Eid, Shab e Barat and birthdays. Download or add your own name."
+          description="Free pictures for WhatsApp and status: New Year 2027, Quaid Day, Ramadan, Jumma, Eid and birthdays. Download or add your own name."
           :breadcrumbs="['Pictures' => null]"
           :schema="\App\Support\Schema::itemList('Pictures to share', collect(\App\Content\PictureSets::SETS)->map(fn ($s, $k) => [route('pictures.show', $k), $s['name']])->values())">
     <div class="mx-auto max-w-5xl px-4 py-8">

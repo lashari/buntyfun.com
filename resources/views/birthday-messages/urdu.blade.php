@@ -15,6 +15,8 @@
         <p class="mt-2 font-urdu text-2xl leading-loose text-orange-700" dir="rtl" lang="ur">سالگرہ مبارک — اردو میں پیار بھرے پیغامات</p>
         <p class="mt-4 leading-relaxed text-slate-700">A birthday message in Urdu often means more than a longer one in English, especially for parents and grandparents. Every wish below was written in Urdu, not machine-translated. Pick who it is for, tap <strong>Copy</strong> or <strong>WhatsApp</strong>, and add one personal line of your own.</p>
 
+        @include('pictures.strip', ['set' => 'happy-birthday-images', 'n' => 3, 'first' => 'urdu-salgirah'])
+
         <nav class="mt-6 flex flex-wrap gap-2" aria-label="Jump to">
             @foreach ($wishes as $relationship => $items)
                 <a href="#{{ \App\Models\BirthdayMessage::relationshipSlug($relationship) }}" class="rounded-full border border-slate-200 bg-white px-3 py-1 text-sm hover:border-brand-300">
