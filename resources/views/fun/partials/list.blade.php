@@ -15,14 +15,15 @@
                     @php
                         [$front, $answer] = is_array($item) ? $item : [$item, null];
                         $ur = (bool) preg_match('/\p{Arabic}/u', $front);
+                        $aUr = $answer && preg_match('/\p{Arabic}/u', $answer);
                         $id = $key.'-'.$i;
                         // Riddles are sent without the answer (that is the game); jokes go out complete.
-                        $send = $slug === 'riddles' ? $front.' 🤔 '.route('fun.show', $slug).'#'.$key : ($answer ? $front."\n".$answer : $front);
+                        $send = in_array($slug, ['riddles', 'urdu-paheliyan'], true) ? $front.' 🤔 '.route('fun.show', $slug).'#'.$key : ($answer ? $front."\n".$answer : $front);
                     @endphp
                     <li class="rounded-xl border border-slate-200 bg-white p-4 sm:p-5">
                         <p class="{{ $ur ? 'font-urdu text-lg leading-loose' : 'leading-relaxed' }} text-slate-800" @if ($ur) dir="rtl" lang="ur" @endif>{{ $front }}</p>
                         @if ($answer)
-                            <details class="mt-2"><summary class="inline-block cursor-pointer rounded-full bg-brand-50 px-3 py-1 text-sm font-semibold text-brand-700">{{ $reveal }}</summary><p class="mt-2 font-semibold text-navy-700">{{ $answer }}</p></details>
+                            <details class="mt-2"><summary class="inline-block cursor-pointer rounded-full bg-brand-50 px-3 py-1 text-sm font-semibold text-brand-700 {{ $aUr ? 'font-urdu' : '' }}">{{ $reveal }}</summary><p class="mt-2 font-semibold text-navy-700 {{ $aUr ? 'font-urdu leading-loose' : '' }}" @if ($aUr) dir="rtl" lang="ur" @endif>{{ $answer }}</p></details>
                         @endif
                         <div class="mt-3 flex flex-wrap items-center gap-2 text-sm">
                             <button type="button" class="rounded-full border border-slate-300 px-3 py-1 hover:bg-slate-50" @click="copy('{{ $id }}', {{ Js::from($answer ? $front."\n".$answer : $front) }})" x-text="copied === '{{ $id }}' ? 'Copied!' : 'Copy'">Copy</button>

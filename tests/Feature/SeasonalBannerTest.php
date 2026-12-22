@@ -15,6 +15,10 @@ class SeasonalBannerTest extends TestCase
     {
         $at = fn ($d) => SeasonalBanner::current(Carbon::parse($d))['url'] ?? null;
         $this->assertStringEndsWith('/new-year-wishes', $at('2026-12-10'));
+        $this->assertStringEndsWith('/new-year-wishes', $at('2027-01-01'));
+        $this->assertStringEndsWith('/fun/shab-e-meraj', $at('2027-01-02'));
+        $this->assertStringEndsWith('/fun/shab-e-meraj', $at('2027-01-06'));
+        $this->assertStringEndsWith('/new-year-wishes', $at('2027-01-07'));
         $this->assertStringEndsWith('/new-year-wishes', $at('2027-01-15'));
         $this->assertStringEndsWith('/ramadan-mubarak-messages', $at('2027-01-16'));
         $this->assertStringEndsWith('/ramadan-mubarak-messages', $at('2027-03-07'));

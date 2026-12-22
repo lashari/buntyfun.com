@@ -13,7 +13,8 @@ class Previews
     public const PAGES = [
         '/' => 'home', 'games' => 'games', 'games/*' => 'games', 'fun' => 'fun', 'pictures' => 'pictures',
         'fun/birthday-cake-with-name' => 'cake', 'fun/urdu-word-game' => 'urdu-word',
-        'fun/jumma-mubarak-messages' => 'jumma', 'fun/shab-e-barat-messages' => 'shab-e-barat', 'fun/*' => 'fun',
+        'fun/jumma-mubarak-messages' => 'jumma', 'fun/shab-e-barat-messages' => 'shab-e-barat', 'fun/shab-e-meraj' => 'shab-e-meraj',
+        'fun/name-dp-maker' => 'name-dp', 'fun/urdu-paheliyan' => 'paheliyan', 'fun/*' => 'fun',
         'zakat-calculator' => 'zakat', 'birthday-wishes' => 'birthday', 'birthday-wishes/*' => 'birthday',
         'good-morning-messages' => 'good-morning', 'islamic-names' => 'names', 'islamic-names/*' => 'names',
         'wallpapers' => 'wallpapers', 'quotes' => 'quotes', 'quotes/*' => 'quotes', 'quizzes' => 'quizzes', 'quizzes/*' => 'quizzes',
