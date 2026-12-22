@@ -101,7 +101,7 @@ Route::prefix('naats')->group(function () {
 Route::get('/99-names-of-allah', [\App\Http\Controllers\IslamicController::class, 'allahNames'])->name('islamic.allah-names');
 Route::controller(\App\Http\Controllers\SeasonController::class)->group(function () {
     Route::get('/pictures', 'pictures')->name('pictures.index');
-    Route::get('/pictures/{set}', 'pictureSet')->where('set', '[a-z-]+')->name('pictures.show');
+    Route::get('/pictures/{set}', 'pictureSet')->where('set', '[a-z0-9-]+')->name('pictures.show');
     Route::get('/ramadan-calendar', 'ramadan')->name('ramadan.index');
     Route::get('/ramadan-calendar/{city}', 'ramadanCity')->where('city', '[a-z]+')->name('ramadan.city');
     Route::get('/sehri-iftar-dua', 'sehriDua')->name('ramadan.dua');

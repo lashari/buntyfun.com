@@ -25,6 +25,10 @@ class SeasonPagesTest extends TestCase
                 $file = PictureSets::file($set, $i[0]);
                 $this->assertFileExists(public_path($file));
                 $this->assertFileExists(public_path("images/pictures/$set/s/$i[0].jpg"));
+                if (($s['hd'] ?? false) || $i[1] === 'trend') {
+                    $this->assertFileExists(public_path("images/pictures/$set/l/$i[0].jpg"));
+                    $this->assertStringContainsString(asset("images/pictures/$set/l/$i[0].jpg"), $html);
+                }
                 $visible = $i[2] !== 'ur' || $s['urdu_ok'];
                 $this->assertSame($visible, str_contains($html, 'id="'.$i[0].'"'), "$set $i[0]");
                 $this->assertSame($visible, str_contains($sitemap, asset($file)), "$set $i[0]");
@@ -47,6 +51,18 @@ class SeasonPagesTest extends TestCase
         $this->assertSame(['5:53 am', '6:23 pm'], [Ramadan::days('karachi')[0]['sehri'], Ramadan::days('karachi')[0]['iftar']]);
         $this->get('/ramadan-calendar/nowhere')->assertNotFound();
         $this->get(route('search', ['q' => 'zakat']))->assertOk()->assertSee(route('zakat'), false);
+    }
+
+    public function test_main_pages_have_their_own_link_preview(): void
+    {
+        foreach (\App\Content\Previews::PAGES as $page => $name) {
+            $this->assertFileExists(public_path("images/og/$name.jpg"));
+            if (! str_contains($page, '*') && $page !== 'good-morning-messages') {
+                $this->get("/$page")->assertOk()->assertSee('<meta property="og:image" content="'.asset("images/og/$name.jpg").'">', false);
+            }
+        }
+        $this->get('/fun/jumma-mubarak-messages')->assertSee(route('pictures.show', 'jumma-mubarak-images'), false);
+        $this->get('/birthday-wishes')->assertSee(route('pictures.show', 'happy-birthday-images'), false);
     }
 
     public function test_new_year_page_and_home_show_pictures(): void

@@ -12,6 +12,10 @@
             @include('fun.partials.share-bar')
         @endif
 
+        @isset($p['pics'])
+            @include('pictures.strip', ['set' => $p['pics'], 'n' => 6])
+        @endisset
+
         @if ($p['type'] === 'tool')
             @include('fun.tools.'.$p['partial'], ['cfg' => $p['config'] ?? []])
         @elseif ($p['type'] === 'list')

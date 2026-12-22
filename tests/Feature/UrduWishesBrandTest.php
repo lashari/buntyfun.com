@@ -51,7 +51,8 @@ class UrduWishesBrandTest extends TestCase
         $this->get('/')->assertOk()
             ->assertSee('images/brand/buntyfun-logo.svg', false)
             ->assertSee('images/brand/apple-touch-icon.png', false)
-            ->assertSee('images/brand/og-default.jpg', false);
+            ->assertSee('images/og/home.jpg', false);
+        $this->get('/search')->assertOk()->assertSee('images/brand/og-default.jpg', false); // pages without their own preview
         foreach (['images/brand/buntyfun-logo.svg', 'images/brand/buntyfun-mark.svg', 'images/brand/icon.svg', 'images/brand/og-default.jpg', 'images/brand/apple-touch-icon.png', 'favicon.ico'] as $f) {
             $this->assertFileExists(public_path($f));
         }

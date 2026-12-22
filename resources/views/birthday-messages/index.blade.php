@@ -14,6 +14,8 @@
             </div>
         @endif
 
+        <div class="max-w-xl">@include('pictures.strip', ['set' => 'happy-birthday-images', 'n' => 6])</div>
+
         <form method="GET" class="mt-4 flex flex-wrap gap-3">
             <select name="relationship" class="rounded-lg border border-slate-300 px-3 py-2 text-sm" onchange="this.form.submit()">
                 <option value="">All relationships</option>
