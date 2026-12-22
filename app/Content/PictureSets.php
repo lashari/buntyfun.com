@@ -106,7 +106,7 @@ class PictureSets
             'intro' => 'In Pakistan, Shab e Barat 2027 is expected around the night of Saturday 23 January, depending on the moon. Many families spend the evening in prayer and ask one another for forgiveness. These pictures carry our own simple prayers. They are not quotations from hadith.',
             'groups' => ['wishes' => 'Shab e Barat images', 'urdu' => 'Shab e Barat images in Urdu (شبِ برات)'],
             'tips' => ['A personal line asking for forgiveness means more than a forwarded picture.', 'How people observe this night differs between scholars and families. Keep messages gentle.', 'The date follows the moon. Check the local announcement in the second week of January.'],
-            'links' => [['Ramadan calendar 2027', '/ramadan-calendar'], ['Ramadan Mubarak images', '/pictures/ramadan-mubarak-images'], ['Duas with sources', '/duas']],
+            'links' => [['Shab e Barat messages to copy', '/fun/shab-e-barat-messages'], ['Ramadan calendar 2027', '/ramadan-calendar'], ['Ramadan Mubarak images', '/pictures/ramadan-mubarak-images'], ['Duas with sources', '/duas']],
             'items' => [
                 ['forgive-me', 'wishes', 'en', 'Shab e Barat', 'If I ever hurt you, knowingly or not, please forgive me tonight.'],
                 ['quiet-night', 'wishes', 'en', 'Shab e Barat Mubarak', 'A quiet night, a clean heart, and a long list of people to pray for.'],
