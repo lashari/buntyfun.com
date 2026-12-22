@@ -27,7 +27,9 @@ class SeasonPagesTest extends TestCase
                 $this->assertFileExists(public_path("images/pictures/$set/s/$i[0].jpg"));
                 if (($s['hd'] ?? false) || $i[1] === 'trend') {
                     $this->assertFileExists(public_path("images/pictures/$set/l/$i[0].jpg"));
-                    $this->assertStringContainsString(asset("images/pictures/$set/l/$i[0].jpg"), $html);
+                    if ($i[2] !== 'ur' || $s['urdu_ok']) {
+                        $this->assertStringContainsString(asset("images/pictures/$set/l/$i[0].jpg"), $html);
+                    }
                 }
                 $visible = $i[2] !== 'ur' || $s['urdu_ok'];
                 $this->assertSame($visible, str_contains($html, 'id="'.$i[0].'"'), "$set $i[0]");
