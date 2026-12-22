@@ -45,6 +45,11 @@ class SiteNav
                     array_map(fn ($slug, $title) => [route('games.show', $slug), $title], array_keys($live['games']), $live['games'])
                 ),
             ],
+            'fun' => [
+                'label' => 'Fun', 'url' => route('fun.index'),
+                'intro' => 'Party games, card and wallpaper makers, riddles, jokes and quick fun tools.',
+                'links' => array_merge([[route('fun.index'), 'All fun pages']], FunPages::menu()),
+            ],
             'quizzes' => [
                 'label' => 'Quizzes', 'url' => route('quizzes.index'),
                 'intro' => 'Short trivia quizzes with every answer explained.',

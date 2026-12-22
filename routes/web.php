@@ -65,6 +65,9 @@ Route::prefix('quotes')->group(function () {
     Route::get('/q/{quote}', [\App\Http\Controllers\QuoteController::class, 'show'])->whereNumber('quote')->name('quotes.show');
 });
 
+Route::get('/fun', [\App\Http\Controllers\FunController::class, 'index'])->name('fun.index');
+Route::get('/fun/{page}', [\App\Http\Controllers\FunController::class, 'show'])->where('page', '[a-z-]+')->name('fun.show');
+
 Route::prefix('games')->group(function () {
     Route::get('/', [GameController::class, 'index'])->name('games.index');
     Route::get('/{game:slug}', [GameController::class, 'show'])->name('games.show');

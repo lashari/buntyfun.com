@@ -49,6 +49,14 @@
     @endif
 
     <div class="mx-auto max-w-6xl space-y-12 px-4 py-12">
+        <section aria-labelledby="h-fun">
+            <x-section-head id="h-fun" title="Fun right now" :href="route('fun.index')" more="All fun pages" sub="Make something, play together or have a quick laugh" />
+            <div class="grid grid-cols-2 gap-3 lg:grid-cols-4">
+                @foreach (\App\Content\FunPages::home() as $slug => $p)
+                    @include('fun.partials.tile', ['slug' => $slug, 'p' => $p])
+                @endforeach
+            </div>
+        </section>
         @php $dailyQuote = \Illuminate\Support\Facades\Schema::hasTable('quotes') ? app(\App\Services\Library\DailyPicker::class)->item('quote') : null; @endphp
         <section x-data="{ streak: 0, done: false }" x-init="streak = BF.streak('daily_trivia'); done = BF.doneToday('daily_trivia')">
             <a href="{{ route('daily') }}" class="block rounded-2xl bg-linear-to-r from-navy-600 to-brand-600 p-6 text-white shadow-md transition hover:shadow-lg sm:p-8">

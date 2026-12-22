@@ -21,13 +21,14 @@ class SearchController extends Controller
     public function index(Request $request)
     {
         $q = mb_substr(trim((string) $request->query('q', '')), 0, 80);
-        $results = array_fill_keys(['quizzes', 'games', 'quotes', 'wishes', 'messages', 'names', 'urdu', 'wallpapers', 'aiTools', 'poems', 'duas', 'surahs', 'naats'], collect());
+        $results = array_fill_keys(['fun', 'quizzes', 'games', 'quotes', 'wishes', 'messages', 'names', 'urdu', 'wallpapers', 'aiTools', 'poems', 'duas', 'surahs', 'naats'], collect());
 
         if (mb_strlen($q) >= 2) {
             $like = '%'.str_replace(['\\', '%', '_'], ['\\\\', '\%', '\_'], $q).'%';
             $any = fn ($query, array $cols) => $query->where('status', 'published')
                 ->where(fn ($w) => collect($cols)->each(fn ($c) => $w->orWhere($c, 'like', $like)))->take(self::PER_SECTION)->get();
 
+            $results['fun'] = \App\Content\FunPages::search($q, self::PER_SECTION);
             $results['quizzes'] = $any(Quiz::query(), ['title', 'intro']);
             $results['games'] = $any(Game::query(), ['title', 'slug']);
             $results['quotes'] = $any(Quote::query(), ['body', 'author']);
