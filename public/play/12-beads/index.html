@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>12 Beads — BuntyFun</title>
+<link rel="stylesheet" href="../_shared/bf-game.css?v=1">
+<style>
+:root{--bg:#e9dcc3;--ink:#3a2a18;--accent:#7a3e12}
+svg{width:100%;height:100%;display:block}.pt{cursor:pointer}.pt:focus{outline:none}.pt:focus-visible .hit{stroke:#f59e0b;stroke-width:.06}
+.hit{fill:transparent}.w{fill:#fffaf0;stroke:#a98654;stroke-width:.04}.k{fill:#7b2d26;stroke:#4a1712;stroke-width:.04}
+.sel .w,.sel .k{stroke:#f59e0b;stroke-width:.09}.can .w,.can .k{stroke:#2e8b57;stroke-width:.07}.go .dot{fill:#2e8b57}.dot{fill:none;pointer-events:none}.from .hit{fill:rgba(122,62,18,.16)}
+label{font-size:14px;font-weight:600;display:flex;align-items:center;gap:6px;min-height:40px}input{width:18px;height:18px}
+</style>
+</head>
+<body>
+<div class="bar"><select id="who" aria-label="Opponent"><option value="1">Computer: Easy</option><option value="2" selected>Computer: Medium</option><option value="3">Computer: Hard</option><option value="0">2 players</option></select>
+<label><input type="checkbox" id="must"> Must capture</label></div>
+<div class="bar"><span class="stat" id="c1"></span><span class="stat" id="c2"></span></div>
+<p class="msg" id="msg" aria-live="polite"></p>
+<div class="stage"><svg id="s" viewBox="-.5 -.5 5 5" role="group" aria-label="12 Beads board, 5 by 5 points"></svg></div>
+<div class="bar"><button id="stop" type="button" disabled>End turn</button><button id="undo" type="button">Undo</button><button id="new" type="button">New game</button></div>
+<script src="../_shared/bf-game.js?v=1"></script>
+<script src="logic.js?v=1"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = BFG.$, NS = 'http://www.w3.org/2000/svg', b, me, sel, chain, cpu, busy, over, quiet, past, timer, from = -1, must = BFG.get('beads_must', false); $('#must').checked = must;
+  function el(n, a, p) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; }
+  function name(p) { return cpu ? (p === 1 ? 'You' : 'Computer') : p === 1 ? 'White' : 'Red'; }
+  function start() { clearTimeout(timer); BFG.hideCard(); cpu = +$('#who').value; b = Beads.start(); me = 1; sel = -1; chain = false; busy = false; over = false; quiet = 0; past = []; from = -1; next(); }
+  function targets(i) { var j = Beads.jumps(b, i).map(function (x) { return x[1]; }); if (chain || (must && Beads.canJump(b, me))) return j; return j.concat(Beads.steps(b, i)); }
+  function draw() {
+    var v = $('#s'), act = document.activeElement && document.activeElement.getAttribute('data-i'); v.innerHTML = '';
+    var L = { stroke: '#7a5a34', 'stroke-width': 0.035 };
+    for (var k = 0; k < 25; k++) Beads.NEAR[k].forEach(function (n) { if (n > k) el('line', Object.assign({ x1: k % 5, y1: (k / 5) | 0, x2: n % 5, y2: (n / 5) | 0 }, L), v); });
+    var t = sel >= 0 ? targets(sel) : [];
+    for (k = 0; k < 25; k++) (function (i) {
+      var mine = !busy && !over && b[i] === me && !chain && targets(i).length, c = ['pt']; if (i === sel) c.push('sel'); else if (mine && sel < 0) c.push('can'); if (t.indexOf(i) >= 0) c.push('go'); if (i === from) c.push('from');
+      var g = el('g', { 'class': c.join(' '), 'data-i': i, tabindex: mine || t.indexOf(i) >= 0 ? 0 : -1, role: 'button', 'aria-label': 'Row ' + (((i / 5) | 0) + 1) + ', column ' + (i % 5 + 1) + ', ' + (b[i] ? (b[i] === 1 ? 'white bead' : 'red bead') : 'empty') }, v), x = i % 5, y = (i / 5) | 0;
+      el('circle', { 'class': 'hit', cx: x, cy: y, r: 0.46 }, g); if (b[i]) el('circle', { 'class': b[i] === 1 ? 'w' : 'k', cx: x, cy: y, r: 0.3 }, g); el('circle', { 'class': 'dot', cx: x, cy: y, r: 0.13 }, g);
+      g.addEventListener('click', function () { tap(i); }); g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tap(i); } });
+    })(k);
+    if (act !== null && act !== undefined) { var f = v.querySelector('[data-i="' + act + '"]'); if (f) f.focus({ preventScroll: true }); }
+    $('#c1').textContent = (cpu ? 'You (white) ' : 'White ') + Beads.count(b, 1); $('#c2').textContent = (cpu ? 'Computer (red) ' : 'Red ') + Beads.count(b, 2);
+    $('#stop').disabled = !chain || must; $('#undo').disabled = busy || chain || !past.length || over;
+  }
+  function tap(i) {
+    if (busy || over) return;
+    if (sel >= 0 && targets(sel).indexOf(i) >= 0) {
+      if (!chain) past.push({ b: b, me: me, q: quiet });
+      var j = Beads.jumps(b, sel).filter(function (x) { return x[1] === i; })[0]; from = sel;
+      if (j) { b = Beads.hop(b, sel, j); quiet = 0; sel = i; if (Beads.jumps(b, i).length) { chain = true; $('#msg').textContent = must ? 'Keep capturing.' : 'Capture again, or press End turn.'; draw(); return; } }
+      else { b = b.slice(); b[i] = me; b[sel] = 0; quiet++; }
+      pass(); return;
+    }
+    if (chain) return; sel = b[i] === me && sel !== i ? i : -1;
+    if (sel >= 0 && !targets(sel).length) { sel = -1; $('#msg').textContent = must && Beads.canJump(b, me) ? 'You must capture this turn.' : 'That bead cannot move.'; } draw();
+  }
+  function pass() { sel = -1; chain = false; me = 3 - me; next(); }
+  function next() {
+    var other = 3 - me; busy = false;
+    if (!Beads.count(b, me)) return end(other, 'All beads captured.'); if (!Beads.moves(b, me, must).length) return end(other, name(me) + ' cannot move.'); if (quiet >= 60) return end(0, '60 moves without a capture.');
+    var c = cpu && me === 2; busy = !!c; $('#msg').textContent = c ? 'Computer is thinking…' : cpu ? 'Your turn.' : name(me) + ' to move.'; draw();
+    if (c) timer = setTimeout(function () { play(Beads.choose(b, 2, cpu, must)); }, 420);
+  }
+  function play(m) {
+    var k = 0; (function one() {
+      var a = m.path[k], z = m.path[k + 1], j = m.took.length ? Beads.jumps(b, a).filter(function (x) { return x[1] === z; })[0] : null; from = a;
+      if (j) { b = Beads.hop(b, a, j); quiet = 0; } else { b = b.slice(); b[z] = 2; b[a] = 0; quiet++; }
+      k++; if (k < m.path.length - 1) { draw(); timer = setTimeout(one, 380); } else pass();
+    })();
+  }
+  function end(w, why) { over = true; busy = false; $('#msg').textContent = why; draw(); timer = setTimeout(function () { BFG.card({ title: w ? name(w) + (cpu && w === 1 ? ' win' : ' wins') : 'It is a draw', text: why, buttons: [['Play again', start, true], ['Share', function () { BFG.share((cpu && w === 1 ? 'I beat the computer at' : 'I just played') + ' 12 Beads (Bara Guti) on BuntyFun. Your turn!'); return false; }]] }); }, 600); }
+  $('#stop').onclick = function () { if (chain && !must) pass(); };
+  /* Against the computer, undo goes back to your own last turn. */
+  $('#undo').onclick = function () { var p = past.pop(); if (!p) return; clearTimeout(timer); b = p.b; me = p.me; quiet = p.q; sel = -1; from = -1; next(); };
+  $('#new').onclick = start; $('#who').onchange = start; $('#must').onchange = function () { must = this.checked; BFG.set('beads_must', must); start(); }; start();
+})();
+</script>
+</body>
+</html>

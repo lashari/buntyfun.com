@@ -70,6 +70,7 @@ Route::get('/fun/{page}', [\App\Http\Controllers\FunController::class, 'show'])-
 
 Route::prefix('games')->group(function () {
     Route::get('/', [GameController::class, 'index'])->name('games.index');
+    Route::get('/{group}', [GameController::class, 'group'])->whereIn('group', array_keys(\App\Content\GameGroups::ALL))->name('games.group');
     Route::get('/{game:slug}', [GameController::class, 'show'])->name('games.show');
     Route::post('/{game:slug}/scores', [GameController::class, 'storeScore'])->middleware('throttle:20,1')->name('games.scores.store');
 });

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nut Sort — BuntyFun</title>
+<link rel="stylesheet" href="../_shared/bf-game.css?v=1">
+<style>
+:root{--bg:#f3ede2;--ink:#3b2f24;--accent:#b4531a}
+.stage{display:grid;justify-content:center;align-content:center;gap:16px 10px}
+.bolt{position:relative;min-height:0;padding:0;background:none;border-radius:8px;display:block}
+.bolt::before{content:"";position:absolute;left:50%;top:0;bottom:6px;width:22%;transform:translateX(-50%);border-radius:6px 6px 0 0;background:repeating-linear-gradient(#a9adb3 0 3px,#d6d9dd 3px 6px)}
+.bolt::after{content:"";position:absolute;left:4%;right:4%;bottom:0;height:9px;border-radius:4px;background:#7c8087}
+.n{position:absolute;left:3%;right:3%;border-radius:22%/38%;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;text-shadow:0 1px 1px rgba(0,0,0,.45);box-shadow:inset 0 3px 0 rgba(255,255,255,.35),inset 0 -4px 0 rgba(0,0,0,.2);transition:transform .13s;z-index:1}
+.up .n.m{transform:translateY(-34%)}
+.ok::after{background:#2e8b57}
+.no{animation:sh .25s}@keyframes sh{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+</style>
+</head>
+<body>
+<div class="bar spread"><span class="stat" id="lv"></span><span class="stat" id="mv"></span></div>
+<p class="msg" id="msg" aria-live="polite">Tap a bolt, then tap where its top nuts should go.</p>
+<div class="stage"></div>
+<div class="bar"><button id="undo" type="button">Undo</button><button id="again" type="button">Restart</button><button id="extra" type="button">Extra bolt</button><button id="hint" type="button">Hint</button></div>
+<script src="../_shared/bf-game.js?v=1"></script>
+<script src="logic.js?v=1"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = BFG.$, C = ['#d64545', '#2f7fd6', '#e0a100', '#2f9e5b', '#8b54c9', '#e2711d', '#0f9d9d', '#d6518f', '#6b4a2f', '#5b6572'], M = ['●', '▲', '■', '★', '◆', '✚', '♥', '♣', '☾', '✖'];
+  var level = BFG.get('nut_level', 1), s, past, sel = -1, moves, extra, done, plan = null, box = document.querySelector('.stage'), first;
+  function start() { BFG.hideCard(); first = Nuts.level(level); reset(); }
+  function reset() { s = first.map(function (b) { return b.slice(); }); past = []; plan = null; sel = -1; moves = 0; extra = false; done = false; $('#msg').textContent = 'Tap a bolt, then tap where its top nuts should go.'; draw(); }
+  function draw() {
+    [].slice.call(box.querySelectorAll('.bolt')).forEach(function (e) { e.remove(); });
+    var n = s.length, W = box.clientWidth - 16, H = box.clientHeight - 16, best = 0, cols = n;
+    for (var c = 2; c <= n; c++) { var r = Math.ceil(n / c), w = Math.min((W - 10 * (c - 1)) / c, ((H - 16 * (r - 1)) / r) / 2.55, 92); if (w > best) { best = w; cols = c; } }
+    var nh = best * 0.5; box.style.gridTemplateColumns = 'repeat(' + cols + ',' + best + 'px)';
+    s.forEach(function (b, i) {
+      var e = document.createElement('button'); e.type = 'button'; e.className = 'bolt' + (i === sel ? ' up' : '') + (Nuts.done(b) ? ' ok' : ''); e.style.height = nh * 4 + best * 0.5 + 'px'; e.dataset.i = i;
+      e.setAttribute('aria-label', 'Bolt ' + (i + 1) + ': ' + (b.length ? b.map(function (x) { return M[x]; }).join(' ') : 'empty') + (Nuts.done(b) ? ', complete' : '')); var top = Nuts.run(b);
+      b.forEach(function (x, k) { var q = document.createElement('span'); q.className = 'n' + (k >= b.length - top ? ' m' : ''); q.style.cssText = 'height:' + (nh - 2) + 'px;bottom:' + (9 + k * nh) + 'px;background:' + C[x] + ';font-size:' + best * 0.3 + 'px'; q.textContent = M[x]; e.appendChild(q); });
+      e.onclick = function () { tap(i); }; box.appendChild(e);
+    });
+    $('#lv').textContent = 'Level ' + level; $('#mv').textContent = 'Moves ' + moves; $('#undo').disabled = !past.length || done; $('#extra').disabled = extra || done; $('#hint').disabled = done;
+  }
+  /* Hints follow one worked-out solution until the player leaves it, so they never go in circles. */
+  function go(a, b) { if (plan && plan.length && plan[0][0] === a && plan[0][1] === b) plan.shift(); else plan = null; past.push(s); s = Nuts.move(s, a, b); moves++; sel = -1; draw(); if (Nuts.won(s)) win(); }
+  function tap(i) {
+    if (done) return; $('#msg').textContent = '';
+    if (sel < 0) { if (s[i].length && !Nuts.done(s[i])) { sel = i; draw(); focusBolt(i); } return; }
+    if (sel === i) { sel = -1; draw(); focusBolt(i); return; }
+    if (Nuts.can(s, sel, i)) { go(sel, i); focusBolt(i); return; }
+    if (s[i].length && !Nuts.done(s[i])) { sel = i; draw(); focusBolt(i); return; }
+    var e = box.querySelector('[data-i="' + i + '"]'); e.classList.add('no'); setTimeout(function () { e.classList.remove('no'); }, 260); $('#msg').textContent = 'Nuts can go on the same colour or an empty bolt.';
+  }
+  function focusBolt(i) { var e = box.querySelector('[data-i="' + i + '"]'); if (e) e.focus({ preventScroll: true }); }
+  function win() { done = true; draw(); var l = level; level++; BFG.set('nut_level', level); setTimeout(function () { BFG.card({ title: 'Level ' + l + ' sorted', text: 'You used ' + moves + ' moves.', buttons: [['Next level', start, true], ['Share', function () { BFG.share('I finished level ' + l + ' of Nut Sort on BuntyFun in ' + moves + ' moves 🔩'); return false; }]] }); }, 450); }
+  $('#undo').onclick = function () { if (past.length) { s = past.pop(); plan = null; moves++; sel = -1; if (s.length <= first.length) extra = false; draw(); } };
+  $('#again').onclick = function () { BFG.hideCard(); if (done) { level--; BFG.set('nut_level', level); } reset(); };
+  $('#extra').onclick = function () { past.push(s); plan = null; s = s.concat([[]]); extra = true; sel = -1; draw(); };
+  $('#hint').onclick = function () { var p = plan = plan && plan.length ? plan : Nuts.solve(s, 20000); if (p && p.length) { sel = p[0][0]; draw(); $('#msg').textContent = 'Move bolt ' + (p[0][0] + 1) + ' to bolt ' + (p[0][1] + 1) + '.'; } else $('#msg').textContent = 'No way on from here. Undo some moves or use the extra bolt.'; };
+  start(); addEventListener('resize', draw);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Carrom — BuntyFun</title>
+<link rel="stylesheet" href="../_shared/bf-game.css?v=1">
+<style>
+:root{--bg:#4a2413;--ink:#f8ead6;--soft:rgba(255,255,255,.14);--accent:#e0a243;--on-accent:#33180a}
+select option{color:#222}canvas{display:block;border-radius:10px;touch-action:none;cursor:crosshair}
+.pos{display:flex;align-items:center;gap:10px;padding:2px 16px 4px;flex:none;font-size:13px;font-weight:600}
+input[type=range]{flex:1;height:34px;accent-color:#e0a243;touch-action:pan-y}
+.stat{font-size:13px;padding:0 3px}.on{color:#ffd58a;text-decoration:underline;text-underline-offset:5px}
+</style>
+</head>
+<body>
+<div class="bar"><select id="who" aria-label="Opponent"><option value="1">Computer: Easy</option><option value="2" selected>Computer: Medium</option><option value="3">Computer: Hard</option><option value="0">2 players</option></select><button id="new" type="button">New game</button></div>
+<div class="bar spread"><span class="stat" id="p0"></span><span class="stat" id="q"></span><span class="stat" id="p1"></span></div>
+<p class="msg" id="msg" aria-live="polite"></p>
+<div class="stage"><canvas id="c" tabindex="0" role="application" aria-label="Carrom board. Left and right arrows aim, up and down change power, Enter shoots."></canvas></div>
+<label class="pos">Striker <input id="x" type="range" min="22" max="78" step="0.5" value="50" aria-label="Striker position"></label>
+<script src="../_shared/bf-game.js?v=1"></script>
+<script src="logic.js?v=1"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = BFG.$, K = Carrom, cv = $('#c'), cx = cv.getContext('2d'), st, x = 50, aim = null, phase = 'aim', cpu, pull = null, run = 0, size = 300, striker = null, all = null, was = null, acc = 0, prev = 0, timer, token = 0, note = '';
+  function name(p) { return cpu ? (p ? 'Computer' : 'You') : 'Player ' + (p + 1); }
+  function start() { token++; clearTimeout(timer); cancelAnimationFrame(run); BFG.hideCard(); cpu = +$('#who').value; st = K.start(); x = 50; note = ''; turn(); }
+  function free() { return K.clear(st, x, K.LINE[st.turn], K.RS); }
+  function nudge() { if (free()) return; for (var d = 1; d < 60; d += 1) for (var s = -1; s < 2; s += 2) { var o = x; x = Math.max(K.X0, Math.min(K.X1, o + s * d)); if (free()) return; x = o; } }
+  function turn() {
+    phase = cpu && st.turn ? 'cpu' : 'aim'; x = 50; nudge(); $('#x').value = x; $('#x').disabled = phase !== 'aim'; aim = null; hud(); draw();
+    $('#msg').textContent = (note ? note + ' ' : '') + (phase === 'cpu' ? 'Computer is aiming…' : (cpu ? 'Your shot' : name(st.turn) + (st.turn ? ' (black)' : ' (white)')) + (note ? '.' : ': pull back on the board and let go.'));
+    if (phase === 'cpu') { var t = token; timer = setTimeout(function () { var k = K.choose(st, cpu); if (t !== token) return; x = k.x; aim = { a: k.ang, p: k.pow }; draw(); timer = setTimeout(shoot, 650); }, 500); }
+  }
+  function hud() {
+    $('#p0').textContent = name(0) + ', white ' + K.left(st, 'w'); $('#p1').textContent = name(1) + ', black ' + K.left(st, 'b'); $('#p0').classList.toggle('on', !st.turn); $('#p1').classList.toggle('on', !!st.turn);
+    $('#q').textContent = 'Queen: ' + (st.queen === 'board' ? 'on' : st.queen === 'cover' ? 'cover it' : name(st.queen));
+  }
+  function shoot() {
+    if (!aim || aim.p < 0.04 || !free()) return; phase = 'roll'; $('#x').disabled = true; $('#msg').textContent = ''; note = ''; was = st.d.filter(function (a) { return a.on; });
+    striker = K.shoot(st, x, aim.a, aim.p); aim = null; all = st.d.concat(striker); acc = 0; prev = performance.now(); run = requestAnimationFrame(roll);
+  }
+  function roll(now) {
+    acc += Math.min(0.05, (now - prev) / 1000); prev = now; var moving = true;
+    while (acc >= K.DT && moving) { moving = K.step(all, K.DT); acc -= K.DT; }
+    draw(); if (moving) { run = requestAnimationFrame(roll); return; }
+    var r = K.judge(st, was.filter(function (a) { return !a.on; }), !striker.on); striker = null; note = r.note; hud(); draw(); if (st.over) end(); else timer = setTimeout(turn, 350);
+  }
+  function end() { phase = 'over'; var o = st.over; $('#msg').textContent = note; BFG.card({ title: name(o.win) + (cpu && !o.win ? ' win' : ' wins'), text: 'By ' + o.points + (o.points === 1 ? ' point' : ' points') + (st.queen === o.win ? ', with 3 for the queen.' : '.'), buttons: [['Play again', start, true], ['Share', function () { BFG.share((cpu && !o.win ? 'I beat the computer at Carrom by ' + o.points + ' points' : 'I just played Carrom') + ' on BuntyFun 🎯 Your turn!'); return false; }]] }); }
+  function resize() { var s = document.querySelector('.stage'), d = Math.min(3, devicePixelRatio || 1); size = Math.max(160, Math.floor(Math.min(s.clientWidth - 16, s.clientHeight - 8, 640))); cv.style.width = cv.style.height = size + 'px'; cv.width = cv.height = size * d; draw(); }
+  /* The frame is 5 units wide around the 100 x 100 playing area. */
+  function disc(px, py, r, a, b, c) { cx.beginPath(); cx.arc(px, py + 0.35, r, 0, 7); cx.fillStyle = 'rgba(60,25,5,.35)'; cx.fill(); cx.beginPath(); cx.arc(px, py, r, 0, 7); cx.fillStyle = a; cx.fill(); cx.lineWidth = 0.35; cx.strokeStyle = b; cx.stroke(); cx.beginPath(); cx.arc(px, py, r * 0.55, 0, 7); cx.strokeStyle = c; cx.stroke(); }
+  function draw() {
+    if (!st) return; var k = cv.width / 110; cx.setTransform(k, 0, 0, k, 5 * k, 5 * k);
+    cx.fillStyle = '#2d1409'; cx.fillRect(-5, -5, 110, 110); cx.fillStyle = '#ecc88f'; cx.fillRect(0, 0, 100, 100);
+    K.PK.forEach(function (p) { cx.beginPath(); cx.arc(p[0], p[1], K.RP, 0, 7); cx.fillStyle = '#1c0d06'; cx.fill(); });
+    cx.lineWidth = 0.4; cx.strokeStyle = '#7a3b17';
+    for (var i = 0; i < 4; i++) { cx.save(); cx.translate(50, 50); cx.rotate(i * Math.PI / 2); cx.strokeRect(-30, 30.4, 60, 5.2); [-30, 30].forEach(function (q) { cx.beginPath(); cx.arc(q, 33, 2.6, 0, 7); cx.fillStyle = '#b8322a'; cx.fill(); cx.stroke(); }); cx.beginPath(); cx.moveTo(38, 38); cx.lineTo(26, 26); cx.stroke(); cx.restore(); }
+    cx.beginPath(); cx.arc(50, 50, 13, 0, 7); cx.stroke(); cx.beginPath(); cx.arc(50, 50, 2.6, 0, 7); cx.stroke();
+    st.d.forEach(function (a) { if (a.on) disc(a.x, a.y, a.r, a.t === 'w' ? '#fbf3e2' : a.t === 'b' ? '#2b2623' : '#d3263f', a.t === 'b' ? '#000' : '#8a5a2b', a.t === 'w' ? '#c9ab7b' : a.t === 'b' ? '#6d625b' : '#ff9aa8'); });
+    var y = K.LINE[st.turn];
+    if (striker) { if (striker.on) disc(striker.x, striker.y, striker.r, '#3f7fbf', '#17324d', '#d7e9fb'); }
+    else if (phase !== 'over') {
+      var ok = free(); disc(x, y, K.RS, ok ? '#3f7fbf' : '#c0392b', '#17324d', '#d7e9fb');
+      if (aim) { var ux = Math.cos(aim.a), uy = Math.sin(aim.a), L = 12 + aim.p * 48; cx.save(); cx.setLineDash([1.6, 1.4]); cx.lineWidth = 0.7; cx.strokeStyle = '#17324d'; cx.beginPath(); cx.moveTo(x + ux * 4, y + uy * 4); cx.lineTo(x + ux * L, y + uy * L); cx.stroke(); cx.restore(); cx.fillStyle = 'rgba(0,0,0,.25)'; cx.fillRect(30, 101.4, 40, 2); cx.fillStyle = aim.p > 0.8 ? '#ff7a59' : '#ffd58a'; cx.fillRect(30, 101.4, 40 * aim.p, 2); }
+    }
+  }
+  cv.addEventListener('pointerdown', function (e) { if (phase !== 'aim') return; e.preventDefault(); pull = [e.clientX, e.clientY]; aim = null; try { cv.setPointerCapture(e.pointerId); } catch (q) { /* synthetic */ } });
+  cv.addEventListener('pointermove', function (e) { if (!pull || phase !== 'aim') return; var dx = pull[0] - e.clientX, dy = pull[1] - e.clientY, d = Math.hypot(dx, dy); aim = d < 8 ? null : { a: Math.atan2(dy, dx), p: Math.min(1, d / (size * 0.36)) }; draw(); });
+  cv.addEventListener('pointerup', function () { if (!pull) return; pull = null; if (phase !== 'aim') return; if (aim && !free()) $('#msg').textContent = 'Move the striker: it is touching a coin.'; if (aim) shoot(); });
+  cv.addEventListener('pointercancel', function () { pull = null; aim = null; draw(); });
+  cv.addEventListener('keydown', function (e) {
+    if (phase !== 'aim' || ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Enter', ' '].indexOf(e.key) < 0) return; e.preventDefault();
+    if (!aim) aim = { a: st.turn ? Math.PI / 2 : -Math.PI / 2, p: 0.6 }; var s = e.shiftKey ? 0.005 : 0.03;
+    if (e.key === 'ArrowLeft') aim.a -= s; else if (e.key === 'ArrowRight') aim.a += s; else if (e.key === 'ArrowUp') aim.p = Math.min(1, aim.p + 0.05); else if (e.key === 'ArrowDown') aim.p = Math.max(0.1, aim.p - 0.05); else { shoot(); return; } draw();
+  });
+  $('#x').addEventListener('input', function () { if (phase !== 'aim') return; x = +this.value; $('#msg').textContent = free() ? '' : 'The striker cannot touch a coin.'; draw(); });
+  $('#new').onclick = start; $('#who').onchange = start; start(); resize(); addEventListener('resize', resize);
+})();
+</script>
+</body>
+</html>

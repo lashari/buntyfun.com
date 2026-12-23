@@ -35,6 +35,17 @@
             </div>
         </div>
 
+        {{-- BuntyFun games send their result text here; the share links stay outside the sandboxed frame. --}}
+        <div x-data="{ text: '', get msg() { return this.text + ' {{ route('games.show', $game) }}' } }" x-show="text" x-cloak
+             @message.window="if ($event.origin === location.origin && typeof $event.data?.bfShare === 'string') { text = $event.data.bfShare.slice(0, 300); $nextTick(() => $el.scrollIntoView({ block: 'nearest' })) }"
+             class="mt-4 rounded-xl bg-emerald-50 p-4 text-sm">
+            <p class="font-semibold" x-text="text"></p>
+            <div class="mt-3 flex flex-wrap gap-2">
+                <a :href="'https://wa.me/?text=' + encodeURIComponent(msg)" target="_blank" rel="noopener" class="rounded-full bg-emerald-700 px-5 py-2 font-semibold text-white">Share on WhatsApp</a>
+                <button type="button" x-data="{ done: false }" @click="navigator.clipboard.writeText(msg).then(() => done = true)" class="rounded-full bg-slate-200 px-4 py-2 font-semibold" x-text="done ? 'Copied' : 'Copy text'">Copy text</button>
+            </div>
+        </div>
+
         <p class="mt-6 text-xs text-slate-500">
             @if (! empty($oss['original']))
                 A BuntyFun original game, made for this site.

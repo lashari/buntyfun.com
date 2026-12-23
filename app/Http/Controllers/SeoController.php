@@ -117,6 +117,11 @@ class SeoController extends Controller
             $urls->push(['loc' => route('quizzes.show', $quiz), 'changefreq' => 'monthly', 'lastmod' => $quiz->updated_at]);
         }
 
+        foreach (array_keys(\App\Content\GameGroups::ALL) as $group) {
+            if (\App\Content\GameGroups::games($group)->isNotEmpty()) {
+                $urls->push(['loc' => route('games.group', $group), 'changefreq' => 'weekly']);
+            }
+        }
         foreach (Game::indexable()->get() as $game) {
             $urls->push(['loc' => route('games.show', $game), 'changefreq' => 'monthly']);
         }

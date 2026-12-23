@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Content\GameGroups;
 use App\Content\OssGames;
 use App\Models\Game;
 use Illuminate\Http\Request;
@@ -20,6 +21,16 @@ class GameController extends Controller
         }
 
         return view('games.index', ['games' => $games, 'for' => $for]);
+    }
+
+    /** /games/2-player, /games/puzzle, /games/daily */
+    public function group(string $group)
+    {
+        $info = GameGroups::ALL[$group];
+        $games = GameGroups::games($group);
+        abort_if($games->isEmpty(), 404);
+
+        return view('games.group', ['group' => $group, 'info' => $info, 'games' => $games]);
     }
 
     public function show(Request $request, Game $game)

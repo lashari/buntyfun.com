@@ -8,6 +8,11 @@
                 <a href="{{ route('games.index', ['for' => $key]) }}" class="rounded-full px-3 py-1 {{ $for === $key ? 'bg-brand-600 font-semibold text-white' : 'border border-slate-300 bg-white text-slate-700 hover:bg-slate-50' }}">{{ $label }}</a>
             @endforeach
         </nav>
+        <nav class="mt-3 flex flex-wrap gap-2 text-sm" aria-label="Game groups">
+            @foreach (\App\Content\GameGroups::ALL as $key => $info)
+                <a href="{{ route('games.group', $key) }}" class="rounded-full border border-slate-300 bg-white px-3 py-1 text-slate-700 hover:bg-slate-50">{{ $info['label'] }}</a>
+            @endforeach
+        </nav>
         <x-my-games type="game" class="mt-6" />
         <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             @forelse ($games as $game)

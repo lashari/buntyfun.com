@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Block Puzzle 8x8 — BuntyFun</title>
+<link rel="stylesheet" href="../_shared/bf-game.css?v=1">
+<style>
+:root{--bg:#1f2b3a;--ink:#eef3f8;--soft:rgba(255,255,255,.12);--accent:#f4b740;--on-accent:#2b1d00}
+.stage{flex-direction:column;gap:10px}
+#b{display:grid;grid-template-columns:repeat(8,1fr);gap:2px;background:#16202c;padding:4px;border-radius:10px;touch-action:none;flex:none}
+#b i{background:#2b3a4d;border-radius:4px;display:block}
+.c1{background:#ef6f6c!important}.c2{background:#f4b740!important}.c3{background:#58b77d!important}.c4{background:#4c9be8!important}.c5{background:#a685e2!important}.c6{background:#f08a4b!important}.c7{background:#3fc1c0!important}
+#b .c1,#b .c2,#b .c3,#b .c4,#b .c5,#b .c6,#b .c7,.pc i{box-shadow:inset 0 2px 0 rgba(255,255,255,.35),inset 0 -2px 0 rgba(0,0,0,.18)}
+#b .g{opacity:.55}#b .no{background:#5b2f36!important;opacity:1}
+#b .pop{animation:pop .28s}@keyframes pop{50%{background:#fff;transform:scale(1.08)}}
+#t{display:flex;justify-content:center;gap:8px;flex:none;width:100%}
+#t button{flex:1;max-width:130px;padding:0;display:flex;align-items:center;justify-content:center;touch-action:none}
+#t button[aria-pressed="true"]{background:rgba(244,183,64,.35)}
+.pc{position:relative;display:block}.pc i{position:absolute;border-radius:4px}
+#drag{position:fixed;left:0;top:0;pointer-events:none;z-index:20}
+</style>
+</head>
+<body>
+<div class="bar spread"><span class="stat">Score <b id="sc">0</b></span><span class="stat" id="st"></span><span class="stat">Best <b id="be">0</b></span></div>
+<p class="msg" id="msg" aria-live="polite">Drag a shape onto the board.</p>
+<div class="stage"><div id="b" tabindex="0" role="application" aria-label="Block board. Press 1, 2 or 3 to pick a shape, arrow keys to move it, Enter to place it."></div><div id="t"></div></div>
+<div class="bar"><button id="new" type="button">New game</button></div>
+<script src="../_shared/bf-game.js?v=1"></script>
+<script src="logic.js?v=1"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = BFG.$, N = Blocks.N, board, tray, score, streak, best = BFG.get('block_best', 0), sel = -1, cur = null, cell = 40, over = false, drag = null;
+  var B = $('#b'), T = $('#t'), cells = [];
+  for (var i = 0; i < 64; i++) { cells.push(B.appendChild(document.createElement('i'))); }
+  function save() { BFG.set('block_game', over ? null : { b: board, t: tray.map(function (s) { return s ? s.id : -1; }), s: score, k: streak }); }
+  function shapeEl(s, c) {
+    var e = document.createElement('span'); e.className = 'pc'; e.style.width = s.w * c + 'px'; e.style.height = s.h * c + 'px';
+    s.cells.forEach(function (q) { var x = document.createElement('i'); x.className = 'c' + s.color; x.style.cssText = 'left:' + q[0] * c + 'px;top:' + q[1] * c + 'px;width:' + (c - 2) + 'px;height:' + (c - 2) + 'px'; e.appendChild(x); });
+    return e;
+  }
+  function size() {
+    var st = document.querySelector('.stage'), w = st.clientWidth - 16, h = st.clientHeight - 18, px = Math.max(160, Math.min(w, h * 0.74, 560));
+    B.style.width = B.style.height = px + 'px'; T.style.height = Math.max(60, Math.min(px * 0.3, h - px)) + 'px'; T.style.maxWidth = px + 'px'; cell = (px - 6) / N; trayDraw();
+  }
+  function paint(clearGhost) {
+    cells.forEach(function (c, i) { c.className = board[i] ? 'c' + board[i] : ''; });
+    if (!clearGhost && cur && sel >= 0 && tray[sel]) {
+      var s = tray[sel], ok = Blocks.fits(board, s, cur[0], cur[1]);
+      s.cells.forEach(function (q) { var x = cur[0] + q[0], y = cur[1] + q[1]; if (x < 0 || y < 0 || x >= N || y >= N) return; var c = cells[y * N + x]; if (ok) c.className = 'g c' + s.color; else if (!drag) c.className += ' no'; });
+    }
+  }
+  function trayDraw() {
+    T.innerHTML = '';
+    tray.forEach(function (s, i) {
+      var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-pressed', String(i === sel));
+      if (!s) { b.disabled = true; b.setAttribute('aria-label', 'Used'); T.appendChild(b); return; }
+      b.setAttribute('aria-label', 'Shape ' + (i + 1) + ', ' + s.cells.length + ' squares');
+      var room = Math.min((T.clientHeight - 12) / Math.max(s.h, 3), (Math.min(130, (T.clientWidth - 16) / 3) - 12) / Math.max(s.w, 3)); b.appendChild(shapeEl(s, Math.min(room, cell * 0.62)));
+      if (!Blocks.anyFit(board, s)) b.style.opacity = 0.4;
+      b.addEventListener('pointerdown', function (e) { down(e, i); });
+      b.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose(i); B.focus(); } });
+      T.appendChild(b);
+    });
+  }
+  function hud() { $('#sc').textContent = score; $('#be').textContent = best; $('#st').textContent = streak > 1 ? 'Streak ' + streak : ''; }
+  function choose(i) { if (!tray[i] || over) return; sel = i; cur = Blocks.anyFit(board, tray[i]) || [0, 0]; trayDraw(); paint(); $('#msg').textContent = 'Now tap the board to place it.'; }
+  function put(x, y) {
+    var s = tray[sel]; if (!s || !Blocks.fits(board, s, x, y)) { $('#msg').textContent = 'It does not fit there.'; return false; }
+    var r = Blocks.place(board, s, x, y); board = r.board; streak = r.lines ? streak + 1 : 0; var got = Blocks.points(s, r.lines, streak); score += got;
+    tray[sel] = null; sel = -1; cur = null; if (tray.every(function (q) { return !q; })) tray = Blocks.tray(board, Math.random);
+    if (score > best) { best = score; BFG.set('block_best', best); }
+    paint(true); trayDraw(); hud(); r.cleared.forEach(function (c) { cells[c].classList.add('pop'); });
+    $('#msg').textContent = r.lines ? (r.lines > 1 ? r.lines + ' lines! +' : 'Line cleared. +') + got : '';
+    if (Blocks.stuck(board, tray)) {
+      over = true;
+      setTimeout(function () { BFG.card({ title: 'No space left', text: 'Score ' + score + (score >= best ? '. That is your best so far.' : '. Your best is ' + best + '.'), buttons: [['Play again', fresh, true], ['Share', function () { BFG.share('I scored ' + score + ' in Block Puzzle 8x8 on BuntyFun 🟦 Can you beat it?'); return false; }]] }); }, 500);
+    }
+    save(); return true;
+  }
+  function at(px, py, s) { var r = B.getBoundingClientRect(); return [Math.round((px - r.left - 4) / cell), Math.round((py - r.top - 4) / cell)]; }
+  function down(e, i) {
+    if (over) return; e.preventDefault(); var s = tray[i], lift = e.pointerType === 'mouse' ? 0 : 56, g = shapeEl(s, cell); g.id = 'drag'; g.style.visibility = 'hidden'; document.body.appendChild(g);
+    drag = { i: i, x0: e.clientX, y0: e.clientY, moved: false }; var el = e.currentTarget; try { el.setPointerCapture(e.pointerId); } catch (x) { /* synthetic */ }
+    function pos(ev) { return [ev.clientX - s.w * cell / 2, ev.clientY - s.h * cell / 2 - lift]; }
+    function move(ev) {
+      if (!drag.moved && Math.hypot(ev.clientX - drag.x0, ev.clientY - drag.y0) < 7) return;
+      if (!drag.moved) { drag.moved = true; sel = i; g.style.visibility = ''; el.firstChild.style.opacity = 0.25; }
+      var p = pos(ev); g.style.transform = 'translate(' + p[0] + 'px,' + p[1] + 'px)'; cur = at(p[0], p[1], s); paint();
+    }
+    function up(ev) {
+      el.removeEventListener('pointermove', move); el.removeEventListener('pointerup', up); el.removeEventListener('pointercancel', stop); g.remove(); var m = drag.moved; drag = null;
+      if (!m) { choose(i); return; }
+      var p = pos(ev), c = at(p[0], p[1], s); if (!Blocks.fits(board, s, c[0], c[1]) || !put(c[0], c[1])) stop();
+    }
+    function stop() { g.remove(); drag = null; sel = -1; cur = null; paint(true); trayDraw(); }
+    el.addEventListener('pointermove', move); el.addEventListener('pointerup', up); el.addEventListener('pointercancel', stop);
+  }
+  /* Tap way: shape picked first, the tapped square becomes its middle. */
+  function hover(e) { var s = tray[sel], r = B.getBoundingClientRect(); if (!s) return; cur = [Math.max(0, Math.min(N - s.w, Math.floor((e.clientX - r.left - 4) / cell) - ((s.w - 1) >> 1))), Math.max(0, Math.min(N - s.h, Math.floor((e.clientY - r.top - 4) / cell) - ((s.h - 1) >> 1)))]; paint(); }
+  B.addEventListener('pointermove', function (e) { if (sel >= 0 && !drag) hover(e); });
+  B.addEventListener('click', function (e) { if (sel >= 0 && !over) { hover(e); put(cur[0], cur[1]); } });
+  B.addEventListener('keydown', function (e) {
+    if (e.key >= '1' && e.key <= '3') { choose(+e.key - 1); return; }
+    var d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key], s = tray[sel];
+    if (d && s) { e.preventDefault(); cur = [Math.max(0, Math.min(N - s.w, cur[0] + d[0])), Math.max(0, Math.min(N - s.h, cur[1] + d[1]))]; paint(); }
+    if ((e.key === 'Enter' || e.key === ' ') && s) { e.preventDefault(); put(cur[0], cur[1]); }
+  });
+  function fresh() { board = Blocks.empty(); tray = Blocks.tray(board, Math.random); score = 0; streak = 0; over = false; sel = -1; cur = null; paint(true); trayDraw(); hud(); $('#msg').textContent = 'Drag a shape onto the board.'; save(); }
+  $('#new').onclick = function () { BFG.hideCard(); fresh(); };
+  var old = BFG.get('block_game', null);
+  if (old && old.b && old.b.length === 64) { board = old.b; tray = old.t.map(function (i) { return Blocks.SHAPES[i] || null; }); score = old.s; streak = old.k; if (Blocks.stuck(board, tray)) fresh(); else { paint(true); hud(); } } else fresh();
+  size(); addEventListener('resize', size);
+})();
+</script>
+</body>
+</html>
