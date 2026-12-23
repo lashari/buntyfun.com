@@ -11,6 +11,35 @@ namespace App\Content;
 class PictureSets
 {
     public const SETS = [
+        // Item: [..., speech and date, true when we read the line in the full text of the speech].
+        'quaid-e-azam-quotes' => [
+            'name' => 'Quaid-e-Azam Quotes', 'emoji' => '🇵🇰', 'sub' => 'With his photo, speech and date', 'urdu_ok' => false, 'hd' => true, 'page' => 'pictures.quaid',
+            'h1' => 'Quaid-e-Azam Quotes with Pictures',
+            'title' => 'Quaid-e-Azam Quotes with Pictures, Speech and Date | BuntyFun',
+            'description' => '16 Quaid-e-Azam quotes in English with his photo, each with the speech and date. Free pictures for 25 December status, school speech and classroom.',
+            'intro' => 'Sixteen sayings of Quaid-e-Azam Muhammad Ali Jinnah, each on a picture with his photo. Under every quote you will find where he said it and when, ready for a speech or a school project.',
+            'groups' => ['nation' => 'Quaid quotes about Pakistan and its people', 'students' => 'Quaid quotes for students', 'work' => 'Quaid quotes on unity and hard work'],
+            'tips' => ['Schools and offices: tap "Add name" to put your own name under the picture.', 'Giving a speech? Say the place and the year after the quote. It sounds stronger, and it is true.', 'Use the status size for a WhatsApp or Instagram story.'],
+            'links' => [['Quaid Day pictures', '/pictures/quaid-day-images'], ['All quotes', '/quotes'], ['General knowledge quizzes', '/quizzes'], ['Urdu quotes', '/urdu-quotes']],
+            'items' => [
+                ['one-state', 'nation', 'en', 'Quaid-e-Azam quote', 'We are all citizens, and equal citizens, of one State.', 'Constituent Assembly of Pakistan, Karachi, 11 August 1947', true],
+                ['you-are-free', 'nation', 'en', 'Quaid-e-Azam quote', 'You are free; you are free to go to your temples, you are free to go to your mosques or to any other place of worship in this State of Pakistan.', 'Constituent Assembly of Pakistan, Karachi, 11 August 1947', true],
+                ['justice', 'nation', 'en', 'Quaid-e-Azam quote', 'My guiding principle will be justice and complete impartiality.', 'Constituent Assembly of Pakistan, Karachi, 11 August 1947', true],
+                ['no-power', 'nation', 'en', 'Quaid-e-Azam quote', 'There is no power on earth that can undo Pakistan.', 'University Stadium, Lahore, 30 October 1947', false],
+                ['proud-pakistani', 'nation', 'en', 'Quaid-e-Azam quote', 'As Pakistanis we must feel, behave and act, and we should be proud to be known as Pakistanis and nothing else.', 'Reply to the Quetta Municipality, 15 June 1948', false],
+                ['peace', 'nation', 'en', 'Quaid-e-Azam quote', 'Our object should be peace within, and peace without.', 'Lahore, 15 August 1947', false],
+                ['women-beside-you', 'nation', 'en', 'Quaid-e-Azam quote', 'No nation can rise to the height of glory unless your women are side by side with you.', 'Muslim University Union, Aligarh, 10 March 1944', false],
+                ['studies-first', 'students', 'en', 'Quaid-e-Azam quote', 'You must devote yourself wholeheartedly to your studies, for that is your first obligation to yourselves, your parents and to the State.', 'Islamia College, Peshawar, 12 April 1948', false],
+                ['learn-to-obey', 'students', 'en', 'Quaid-e-Azam quote', 'You must learn to obey, for only then you can learn to command.', 'Islamia College, Peshawar, 12 April 1948', false],
+                ['think-hundred-times', 'students', 'en', 'Quaid-e-Azam quote', 'Think a hundred times before you take any decision, but once a decision is taken, stand by it as one man.', 'Muslim League session, Lucknow, 1937, as printed in a 1976 book by Z. A. Suleri', false],
+                ['our-motto', 'work', 'en', 'Quaid-e-Azam quote', 'Never forget our motto: Unity, Discipline and Faith.', 'Radio Pakistan, Lahore, 30 October 1947', false],
+                ['bury-the-hatchet', 'work', 'en', 'Quaid-e-Azam quote', 'If you will work in co-operation, forgetting the past, burying the hatchet, you are bound to succeed.', 'Constituent Assembly of Pakistan, Karachi, 11 August 1947', true],
+                ['no-amount-of-work', 'work', 'en', 'Quaid-e-Azam quote', 'No amount of trouble, no amount of hard work or sacrifice, is too much or to be shirked if you individually and collectively make a contribution for the collective good of your nation and your state.', 'Public meeting, Dacca, 21 March 1948', true],
+                ['one-formation', 'work', 'en', 'Quaid-e-Azam quote', 'A nation can never progress unless it marches in one formation.', 'Karachi Bar Association, 25 January 1948', false],
+                ['architects', 'work', 'en', 'Quaid-e-Azam quote', 'God has given us a grand opportunity to show our worth as architects of a new State; let it not be said that we did not prove equal to the task.', 'Address to government officers, Karachi, 11 October 1947', false],
+                ['hope-courage', 'work', 'en', 'Quaid-e-Azam quote', 'My message to you all is of hope, courage and confidence.', 'Eid message to the nation, 24 October 1947', false],
+            ],
+        ],
         'new-year-images' => [
             'name' => 'New Year Images', 'emoji' => '🎆', 'sub' => '2027 pictures with quotes', 'urdu_ok' => true,
             'h1' => 'Happy New Year 2027 Images with Quotes',
@@ -197,8 +226,8 @@ class PictureSets
             'description' => 'Free Quaid-e-Azam Day pictures for 25 December 2026, the 150th birthday of Muhammad Ali Jinnah. Download for WhatsApp status or add your name.',
             'intro' => 'Muhammad Ali Jinnah was born on 25 December 1876, so 2026 marks 150 years. The day falls on a Friday this year. These pictures are our own designs: share them with family, use them in a school project, or put your school or company name on one.',
             'groups' => ['mazar' => 'Mazar-e-Quaid pictures', 'years' => '150 years of the Quaid', 'words' => 'Unity, faith, discipline'],
-            'tips' => ['Schools and offices: tap "Add name" to put your own name under the picture.', 'Use the status size for a WhatsApp or Instagram story.', 'We wrote these lines ourselves and used only his well-known motto, Unity, Faith, Discipline, so there are no doubtful quotes to worry about.'],
-            'links' => [['Jumma Mubarak pictures', '/pictures/jumma-mubarak-images'], ['Happy New Year 2027 pictures', '/pictures/new-year-images']],
+            'tips' => ['Schools and offices: tap "Add name" to put your own name under the picture.', 'Use the status size for a WhatsApp or Instagram story.', 'Want his own words? The Quaid-e-Azam quotes page has his photo, the speech and the date.'],
+            'links' => [['Quaid-e-Azam quotes with pictures', '/pictures/quaid-e-azam-quotes'], ['Jumma Mubarak pictures', '/pictures/jumma-mubarak-images'], ['Happy New Year 2027 pictures', '/pictures/new-year-images']],
             'items' => [
                 ['mazar-morning', 'mazar', 'en', 'Quaid-e-Azam Day', '25 December 2026'],
                 ['mazar-night', 'mazar', 'en', 'Mazar-e-Quaid at night', 'A nation remembers its founder'],

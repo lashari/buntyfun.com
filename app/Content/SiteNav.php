@@ -75,6 +75,7 @@ class SiteNav
                     [route('messages.page', 'anniversary-wishes'), 'Anniversary wishes'],
                     $live['messages'] ? [route('messages.index'), 'All messages'] : null,
                     $live['quotes'] ? [route('quotes.index'), 'Quotes'] : null,
+                    [route('pictures.show', 'quaid-e-azam-quotes'), 'Quaid-e-Azam quotes'],
                 ])),
             ],
             'islamic' => [
