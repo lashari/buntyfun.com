@@ -2,16 +2,10 @@
 
 namespace App\Content;
 
-/** What each AI Fun Studio tool expects and returns; keys are ai_tools.slug. */
+/** What each AI Fun Studio tool expects and returns; keys are ai_tools.slug. Tools with a full page of their own are in AiToolPages. */
 class AiToolGuides
 {
     public const ALL = [
-        'joke-generator' => [
-            'input' => 'A topic, such as "Monday mornings", "cricket", "my cat" or "exams".',
-            'examples' => ['load-shedding', 'online meetings', 'my little brother'],
-            'output' => 'One short, clean joke about your topic, suitable for family chats.',
-            'uses' => ['Breaking the ice in a group chat', 'A light opener for a presentation', 'Something to send a friend who is having a long day'],
-        ],
         'roast-generator' => [
             'input' => 'A first name plus one or two harmless habits, e.g. "Ahmed, always late, loves biryani".',
             'examples' => ['Sara, never replies on time', 'my friend who checks the fridge every 5 minutes'],
@@ -30,20 +24,6 @@ class AiToolGuides
             'examples' => ['first day at a new job', 'chai on a rainy evening', 'graduation selfie'],
             'output' => 'A short, witty caption you can paste under a photo.',
             'uses' => ['Instagram and Facebook posts', 'WhatsApp status', 'Photo albums'],
-        ],
-        'birthday-message-generator' => [
-            'input' => 'Who it is for and one detail, e.g. "my dad, loves gardening, turning 60".',
-            'examples' => ['best friend from university', 'my colleague Hina who always brings cake', 'my 10-year-old son who loves dinosaurs'],
-            'output' => 'A personalised birthday message built around the detail you gave.',
-            'uses' => ['When none of our ready-made wishes fits', 'A first draft you then edit in your own words'],
-            'note' => 'Browse our hand-picked birthday wishes too; they are grouped by relationship with tips.',
-        ],
-        'pickup-line-generator' => [
-            'input' => 'A theme, e.g. "maths", "coffee", "space" or "cricket".',
-            'examples' => ['chemistry', 'books', 'biryani'],
-            'output' => 'One cheesy, clean pickup line on your theme, meant to make someone laugh.',
-            'uses' => ['A joke for a friend', 'Fun for a themed party or card'],
-            'note' => 'These are jokes, not dating advice. Keep it respectful.',
         ],
         'story-generator' => [
             'input' => 'A few words or a character, e.g. "a goat who wants to be a pilot".',
@@ -65,12 +45,6 @@ class AiToolGuides
             'uses' => ['Refreshing a social profile', 'A short "about me" line'],
             'note' => 'Only include details you are happy to make public.',
         ],
-        'greeting-generator' => [
-            'input' => 'The occasion and the person, e.g. "Eid, my neighbours" or "new baby, cousin".',
-            'examples' => ['Jummah Mubarak to family group', 'congratulations on a new job', 'get well soon to my teacher'],
-            'output' => 'A warm greeting message for the occasion.',
-            'uses' => ['Eid, Ramadan and festival greetings', 'Congratulations and get-well messages'],
-        ],
     ];
 
     /**
@@ -78,19 +52,6 @@ class AiToolGuides
      * (12-10-2026: AI Fun pages had ~70 unique words; this is what a visitor actually needs before typing).
      */
     public const MORE = [
-        'joke-generator' => [
-            'tips' => [
-                'Name one clear subject, such as "traffic in Lahore", rather than a whole sentence. The joke stays sharper.',
-                'Say who will read it ("for my office group", "for kids") so the humour suits that crowd.',
-                'Press Generate two or three times and keep the best one. Every press writes a new joke.',
-            ],
-            'faq' => [
-                ['Are the jokes safe to share with family?', 'The tool is told to write clean jokes with no swearing and nothing about religion, race or other groups. It is still an AI, so read the joke before you forward it.'],
-                ['Can it write jokes in Urdu?', 'Type your topic in Urdu, or add "in Urdu", and it usually answers in Urdu. Wordplay works best in the language you type in.'],
-                ['Why did I get a similar joke twice?', 'A one-word topic gives the model little to work with. Add a detail such as a place, a person or a situation to get something fresh.'],
-            ],
-            'related' => [['Daily riddle and brain teaser', '/daily'], ['Free quizzes with answers', '/quizzes'], ['Friendship messages', '/friendship-messages']],
-        ],
         'roast-generator' => [
             'tips' => [
                 'Give one or two harmless, well-known habits ("always late", "steals fries"). Habits make funnier roasts than looks.',
@@ -129,32 +90,6 @@ class AiToolGuides
                 ['Is a quote a better caption?', 'Sometimes. For a thoughtful photo, a short line from a real author can work better; browse our quotes by topic.'],
             ],
             'related' => [['Quotes by topic', '/quotes'], ['Motivational quotes', '/motivational-quotes'], ['HD wallpapers', '/wallpapers']],
-        ],
-        'birthday-message-generator' => [
-            'tips' => [
-                'Include one true detail: a shared memory, a hobby or the age they are turning. That is what makes a message feel written for them.',
-                'Say the relationship (mother, colleague, best friend) so the tone is right: warm for family, lighter for friends.',
-                'Treat the result as a first draft. Change a word or two so it sounds like you.',
-            ],
-            'faq' => [
-                ['Can it write a birthday message in Urdu?', 'Yes. Type the details in Urdu or add "in Urdu". We also have hand-written Urdu birthday wishes ready to copy.'],
-                ['How long is the message?', 'Usually two to four sentences, short enough for a card, WhatsApp or a social post.'],
-                ['Should I add a dua?', 'Many families like one. Add "with a dua" to your details, or end the message with your own.'],
-            ],
-            'related' => [['Birthday wishes by relationship', '/birthday-wishes'], ['Urdu birthday wishes', '/birthday-wishes/urdu'], ['Anniversary wishes', '/anniversary-wishes']],
-        ],
-        'pickup-line-generator' => [
-            'tips' => [
-                'Pick a theme the other person loves (books, cricket, coding) so the line becomes an inside joke.',
-                'The cheesier the better: these work as a laugh, not as a serious approach.',
-                'Use them on cards, themed parties or between friends who know it is a joke.',
-            ],
-            'faq' => [
-                ['Are the lines clean?', 'Yes, the tool is told to keep them light and respectful with nothing explicit.'],
-                ['Will these work on a date?', 'They are meant to make people laugh. Real conversation and respect matter far more than any line.'],
-                ['Can I make one for a science class?', 'Yes. Themes like chemistry, physics or maths give classic nerdy puns that students enjoy.'],
-            ],
-            'related' => [['Joke generator', '/ai-fun/joke-generator'], ['Anniversary wishes', '/anniversary-wishes'], ['Free quizzes', '/quizzes']],
         ],
         'story-generator' => [
             'tips' => [
@@ -195,78 +130,10 @@ class AiToolGuides
             ],
             'related' => [['Nickname generator', '/ai-fun/nickname-generator'], ['Caption generator', '/ai-fun/caption-generator'], ['Quotes by topic', '/quotes']],
         ],
-        'greeting-generator' => [
-            'tips' => [
-                'Name the occasion and the person ("Eid, my teacher") so the greeting fits both.',
-                'Say the style you want (formal for a boss, warm for family, short for a group chat).',
-                'For religious occasions, add the dua or phrase your family uses, such as "Eid Mubarak, Taqabbal Allahu minna wa minkum".',
-            ],
-            'faq' => [
-                ['Which occasions does it handle?', 'Any: Eid, Ramadan, Jummah, weddings, a new baby, a new job, exams, get well soon, new year and more.'],
-                ['Can it write in Urdu?', 'Yes. Write your request in Urdu or add "in Urdu".'],
-                ['Is there a ready-made list instead?', 'Yes. Our message pages have hand-picked greetings for Eid, good morning, thank you, get well and more.'],
-            ],
-            'related' => [['Eid Mubarak messages', '/eid-mubarak-messages'], ['New Year wishes 2027', '/new-year-wishes'], ['Get well soon messages', '/get-well-soon-messages']],
-        ],
-    ];
-
-    /**
-     * Hand-written ready-made results (12-10-2026): the tools Google shows most had no finished text on the page,
-     * so a visitor who cannot or will not generate still gets something to copy.
-     */
-    public const SAMPLES = [
-        'pickup-line-generator' => [
-            'Are you a cup of chai? Because you make every rainy day better.',
-            'Are you made of copper and tellurium? Because you are Cu-Te.',
-            'If you were a vegetable, you would be a cute-cumber.',
-            'Are you a library book? Because I keep checking you out.',
-            'Is your name Wi-Fi? Because I am feeling a strong connection.',
-            'You must be a plate of biryani, because nobody can say no to you.',
-            'Are you a cricket ball? Because you just bowled me over.',
-            'If you were a triangle, you would be acute one.',
-            'Are you a parking ticket? Because you have "fine" written all over you.',
-            'You must be the square root of -1, because you cannot be real.',
-        ],
-        'joke-generator' => [
-            'Why did the student eat his homework? Because the teacher said it was a piece of cake.',
-            'I told my phone I needed a break. Now it only opens the calculator.',
-            'Why did the cricket ball go to school? It wanted to be a little more bowl-d.',
-            'My alarm clock and I have a deal: it rings, I ignore it, we both pretend it worked.',
-            'Why are fish so smart? They live in schools.',
-            'Load-shedding taught me one thing: the fridge light was my best friend.',
-            'Why did the computer go to the doctor? It had a virus and too many tabs open.',
-            'I tried to start a diet, but the samosas started a protest.',
-            'What do you call a sleeping bull? A bulldozer.',
-            'Why did the math book look sad? It had too many problems.',
-        ],
-        'greeting-generator' => [
-            'Eid Mubarak! May Allah accept your fasts and prayers and fill your home with peace and happiness.',
-            'Jummah Mubarak to everyone in the family. May this blessed day bring you ease and many answered duas.',
-            'Congratulations on your new job! You worked hard for this, and it shows. Wishing you a great first week.',
-            'Get well soon. We miss your smile and your stories. Rest, recover and come back stronger.',
-            'Congratulations on your baby! May your little one grow up healthy, happy and surrounded by love.',
-            'Happy New Year! Thank you for being part of my last year. Here is to more laughter in the next one.',
-            'Ramadan Mubarak! May this month bring you closeness to Allah, patience and a heart full of gratitude.',
-            'Best of luck in your exams. You have prepared well; stay calm, read every question twice and trust yourself.',
-            'Congratulations on your wedding! May your life together be full of kindness, barakah and good laughs.',
-            'Thank you for everything you did for us. Your help meant more than words can say.',
-        ],
-        'birthday-message-generator' => [
-            'Happy birthday, Abbu! Thank you for every early morning, every school run and every "I am proud of you".',
-            'Happy birthday to my best friend: the one who knows all my secrets and still picks up my calls.',
-            'Happy birthday, Ammi! Your duas are the reason good things keep finding me.',
-            'Wishing you a birthday as sweet as the cake you always bring to the office. Happy birthday!',
-            'Happy birthday, little dinosaur expert! May your year be roar-some and full of adventures.',
-            'Another year older, still not wiser about bedtime. Happy birthday, troublemaker!',
-            'Happy birthday to my brother, my first teammate and still my favourite opponent.',
-            'Happy birthday! May this year bring you good health, open doors and a reason to smile every day.',
-            'Happy 60th! Sixty years of wisdom, kindness and the best stories. Here is to many more.',
-            'Happy birthday to the friend who turns every ordinary day into a memory. Stay just as you are.',
-        ],
     ];
 
     public static function for(string $slug): ?array
     {
-        return isset(self::ALL[$slug]) ? self::ALL[$slug] + (self::MORE[$slug] ?? []) + ['samples' => self::SAMPLES[$slug] ?? []] : null;
+        return isset(self::ALL[$slug]) ? self::ALL[$slug] + (self::MORE[$slug] ?? []) : null;
     }
 }

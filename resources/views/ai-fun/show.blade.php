@@ -1,4 +1,7 @@
-@php $guide = \App\Content\AiToolGuides::for($tool->slug); @endphp
+@php
+    $page = \App\Content\AiToolPages::for($tool->slug);
+    $guide = $page ? null : \App\Content\AiToolGuides::for($tool->slug);
+@endphp
 <x-layout :title="$tool->title.' — Free Online AI Tool | BuntyFun'" :description="$tool->description.' Type a few words, get a result in seconds, copy it. Free, no sign-up.'"
           :meta="$tool->meta" :breadcrumbs="['AI Fun Studio' => route('ai-tools.index'), $tool->title => null]">
     <div class="mx-auto max-w-xl px-4 py-10"
@@ -35,7 +38,7 @@
              },
          }">
         <h1 class="text-2xl font-bold">{{ $tool->title }}</h1>
-        <p class="mt-1 text-sm text-slate-500">{{ $tool->description }}</p>
+        <p class="mt-1 text-sm text-slate-500">{{ $page['lead'] ?? $tool->description }}</p>
 
         <form @submit.prevent="generate()" class="mt-6">
             <textarea x-model="input" rows="2" maxlength="300" placeholder="Type something to get started…"
@@ -44,8 +47,7 @@
                 <p class="text-xs text-slate-500" x-text="`${remaining} free generation${remaining === 1 ? '' : 's'} left today`"></p>
                 <button type="submit" :disabled="loading || remaining <= 0"
                         class="rounded-full bg-brand-600 px-6 py-2 font-semibold text-white hover:bg-brand-700 disabled:opacity-50">
-                    <span x-show="!loading">Generate</span>
-                    <span x-show="loading" x-cloak>Generating…</span>
+                    <span x-text="loading ? 'Generating…' : 'Generate'">Generate</span>
                 </button>
             </div>
         </form>
@@ -56,12 +58,13 @@
             <p class="whitespace-pre-line text-lg leading-relaxed" x-text="output"></p>
             <button type="button" @click="navigator.clipboard.writeText(output); copied = true; setTimeout(() => copied = false, 2000)"
                     class="mt-4 rounded-full border border-slate-300 px-4 py-1.5 text-sm hover:bg-slate-50">
-                <span x-show="!copied">Copy</span>
-                <span x-show="copied" x-cloak>Copied!</span>
+                <span x-text="copied ? 'Copied!' : 'Copy'">Copy</span>
             </button>
         </div>
 
-        @if ($guide)
+        @if ($page)
+            @include('ai-fun.partials.page', ['page' => $page])
+        @elseif ($guide)
             <section class="mt-10 prose-page">
                 <h2>How it works</h2>
                 <ol>
@@ -82,18 +85,6 @@
                     @endforeach
                 </ul>
                 @isset($guide['note'])<p>{{ $guide['note'] }}</p>@endisset
-                @if (! empty($guide['samples']))
-                    <h2>Ready-made {{ Str::lower(Str::before($tool->title, ' Generator')) }}s you can copy</h2>
-                    <p>Written by our team, not by the AI. Tap Copy and paste it anywhere.</p>
-                    <ul class="not-prose mt-3 space-y-2">
-                        @foreach ($guide['samples'] as $sample)
-                            <li x-data="{ ok: false }" class="flex items-start justify-between gap-3 rounded-lg border border-slate-200 bg-white p-3 text-sm">
-                                <span>{{ $sample }}</span>
-                                <button type="button" class="shrink-0 text-xs font-semibold text-navy-600" @click="navigator.clipboard.writeText(@js($sample)); ok = true; setTimeout(() => ok = false, 1500)"><span x-show="!ok">Copy</span><span x-show="ok" x-cloak>Copied!</span></button>
-                            </li>
-                        @endforeach
-                    </ul>
-                @endif
                 @if (! empty($guide['tips']))
                     <h3>Tips for a better result</h3>
                     <ul>

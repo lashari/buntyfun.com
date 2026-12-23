@@ -124,7 +124,7 @@ class SeoController extends Controller
             }
         }
         foreach (Game::indexable()->get() as $game) {
-            $urls->push(['loc' => route('games.show', $game), 'changefreq' => 'monthly']);
+            $urls->push(['loc' => route('games.show', $game), 'changefreq' => 'monthly', 'lastmod' => $game->updated_at]);
         }
 
         if ($snippets) {
@@ -134,7 +134,7 @@ class SeoController extends Controller
         }
 
         foreach (NameEntry::indexable()->with('meta')->get()->filter->isIndexable() as $name) {
-            $urls->push(['loc' => route('name-entries.show', $name), 'changefreq' => 'yearly']);
+            $urls->push(['loc' => route('name-entries.show', $name), 'changefreq' => 'yearly', 'lastmod' => $name->updated_at]);
         }
 
         if ($snippets) {
@@ -145,14 +145,16 @@ class SeoController extends Controller
 
         // Single wallpaper pages only with a real caption; the rest stay noindex (category pages carry them).
         foreach (Wallpaper::indexable()->get()->filter->hasUsefulDescription()->reject->isThinNoindex() as $wallpaper) {
-            $urls->push(['loc' => route('wallpapers.show', $wallpaper), 'changefreq' => 'yearly']);
+            $urls->push(['loc' => route('wallpapers.show', $wallpaper), 'changefreq' => 'yearly', 'lastmod' => $wallpaper->updated_at]);
         }
 
         foreach (AiTool::indexable()->get() as $tool) {
-            $urls->push(['loc' => route('ai-tools.show', $tool), 'changefreq' => 'monthly']);
+            $urls->push(['loc' => route('ai-tools.show', $tool), 'changefreq' => 'monthly', 'lastmod' => $tool->updated_at]);
         }
 
         $this->libraryUrls($urls);
+
+        $urls = $urls->map(fn ($u) => ['lastmod' => \App\Content\ContentDates::latest($u['loc'], $u['lastmod'] ?? null)] + $u);
 
         $xml = view('seo.sitemap', ['urls' => $urls])->render();
 
@@ -218,14 +220,14 @@ class SeoController extends Controller
         if ($poems->isEmpty()) {
             return;
         }
-        $urls->push(['loc' => route('poetry.index'), 'changefreq' => 'daily']);
+        $urls->push(['loc' => route('poetry.index'), 'changefreq' => 'daily', 'lastmod' => $poems->max('updated_at')]);
         foreach ($poems->groupBy(fn ($p) => $p->poet->slug) as $slug => $list) {
-            $urls->push(['loc' => route('poetry.segment', $slug), 'changefreq' => 'weekly']);
+            $urls->push(['loc' => route('poetry.segment', $slug), 'changefreq' => 'weekly', 'lastmod' => $list->max('updated_at')]);
         }
-        foreach ([$poems->countBy('form'), $poems->whereNotNull('mood')->countBy('mood')] as $counts) {
-            foreach ($counts as $key => $c) {
-                if ($c >= 5) {
-                    $urls->push(['loc' => route('poetry.segment', $key), 'changefreq' => 'weekly']);
+        foreach ([$poems->groupBy('form'), $poems->whereNotNull('mood')->groupBy('mood')] as $groups) {
+            foreach ($groups as $key => $list) {
+                if ($list->count() >= 5) {
+                    $urls->push(['loc' => route('poetry.segment', $key), 'changefreq' => 'weekly', 'lastmod' => $list->max('updated_at')]);
                 }
             }
         }

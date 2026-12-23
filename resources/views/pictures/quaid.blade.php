@@ -6,7 +6,7 @@
             <li class="rounded-xl border border-slate-200 bg-white p-4" x-data="{ copied: false }">
                 <p class="text-slate-800">“{{ $i[4] }}”</p>
                 <p class="mt-1 text-sm text-slate-500">{{ $i[5] }}{{ $i[6] ? ' · checked in the full speech' : '' }}</p>
-                <button type="button" @click="BF.copy(@js('“'.$i[4].'” Quaid-e-Azam Muhammad Ali Jinnah, '.$i[5])).then(ok => { copied = ok; setTimeout(() => copied = false, 1500) })" class="mt-2 rounded-full border border-slate-300 px-3 py-1.5 text-sm font-semibold hover:bg-slate-50"><span x-show="!copied">Copy</span><span x-show="copied" x-cloak>Copied!</span></button>
+                <button type="button" @click="BF.copy(@js('“'.$i[4].'” Quaid-e-Azam Muhammad Ali Jinnah, '.$i[5])).then(ok => { copied = ok; setTimeout(() => copied = false, 1500) })" class="mt-2 rounded-full border border-slate-300 px-3 py-1.5 text-sm font-semibold hover:bg-slate-50"><span x-text="copied ? 'Copied!' : 'Copy'">Copy</span></button>
             </li>
         @endforeach
     </ul>

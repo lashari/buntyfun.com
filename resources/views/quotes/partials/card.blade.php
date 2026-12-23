@@ -10,7 +10,7 @@
     @endif
     <div class="mt-4 flex flex-wrap gap-2 text-xs font-semibold">
         <button type="button" @click="BF.copy(text + ' — buntyfun.com').then(ok => { copied = ok; setTimeout(() => copied = false, 1500) })" class="rounded-full border border-slate-300 px-3 py-1.5 hover:bg-slate-50">
-            <span x-show="!copied">Copy</span><span x-show="copied" x-cloak>Copied!</span>
+            <span x-text="copied ? 'Copied!' : 'Copy'">Copy</span>
         </button>
         <a :href="'https://wa.me/?text=' + encodeURIComponent(text + ' {{ route('quotes.show', $quote) }}')" target="_blank" rel="noopener" class="rounded-full bg-emerald-700 px-3 py-1.5 text-white hover:bg-emerald-800">WhatsApp</a>
         <a href="{{ route('quotes.show', $quote) }}" class="rounded-full border border-slate-300 px-3 py-1.5 hover:bg-slate-50">Share card</a>
