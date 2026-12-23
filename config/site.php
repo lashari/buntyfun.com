@@ -14,6 +14,7 @@ return [
         'Facebook' => 'https://www.facebook.com/buntyfun',
         'Instagram' => 'https://www.instagram.com/buntyfun.official/',
         'Pinterest' => 'https://www.pinterest.com/buntyfun_com/',
+        'LinkedIn' => 'https://www.linkedin.com/company/buntyfun/',
     ],
     'policies_updated' => '2026-11-20',          // bump when Privacy/Terms text changes
 

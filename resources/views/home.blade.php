@@ -14,6 +14,11 @@
             [route('wallpapers.index'), '🖼️', 'Wallpapers', 'Free HD downloads', 'bg-navy-50 text-navy-700'],
             [route('ai-tools.index'), '🤖', 'AI Fun Tools', 'Jokes, greetings & more', 'bg-navy-50 text-navy-700'],
         ];
+        // Until Eid the Ramadan calendar takes the first place and Wallpapers steps out, so the grid stays 12 tiles.
+        if (now('Asia/Karachi')->toDateString() < \App\Content\Ramadan::EID) {
+            $tiles = array_filter($tiles, fn ($t) => $t[2] !== 'Wallpapers');
+            array_unshift($tiles, [route('ramadan.index'), '🌙', 'Ramadan 2027', 'Sehri & iftar, 68 cities', 'bg-sun-50 text-brand-800']);
+        }
     @endphp
     <section class="px-3 pt-4 sm:px-4 sm:pt-6">
         <div class="relative mx-auto max-w-6xl overflow-hidden rounded-3xl bg-cream bg-cover bg-center px-6 py-16 text-center shadow-sm ring-1 ring-brand-100 sm:py-24"

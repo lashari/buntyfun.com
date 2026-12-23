@@ -1,4 +1,4 @@
-@php use App\Content\Ramadan; $share = "Ramadan 2027 {$c['name']}: sehri and iftar times ".route('ramadan.city', $city); @endphp
+@php use App\Content\Ramadan; @endphp
 <x-layout :title="'Ramadan Calendar 2027 '.$c['name'].': Sehri & Iftar Time | BuntyFun'"
           :description="'Sehri and iftar time in '.$c['name'].' for all 30 days of Ramadan 2027. First day: sehri ends '.$days[0]['sehri'].', iftar '.$days[0]['iftar'].'. Print or share it free.'"
           :meta="$meta" :urdu-font="true" :og-image="asset('images/pictures/ramadan-mubarak-images/family-ramadan.jpg')" :breadcrumbs="['Ramadan Calendar' => route('ramadan.index'), $c['name'] => null]">
@@ -7,9 +7,9 @@
         <h1 class="text-3xl font-bold">Ramadan Calendar 2027 {{ $c['name'] }}</h1>
         <p class="mt-2 font-urdu text-2xl leading-loose text-orange-700" dir="rtl" lang="ur">{{ $c['ur'] }}: سحری اور افطار کے اوقات</p>
         <p class="mt-2 leading-relaxed text-slate-700">@unless (Ramadan::CONFIRMED) Counted from {{ $days[0]['date']->format('j F') }}, the expected first fast. If the moon is seen a day earlier or later, the date and its times stay correct; only the roza number moves. @endunless {{ $c['note'] }}</p>
-        <div class="no-print mt-4 flex flex-wrap gap-2 text-sm font-semibold">
+        @include('ramadan.partials.today', ['cities' => [$city => $c]])
+        <div class="no-print mt-4 flex flex-wrap justify-center gap-2 text-sm font-semibold">
             <button type="button" onclick="window.print()" class="rounded-full bg-brand-600 px-4 py-2 text-white hover:bg-brand-700">Print or save as PDF</button>
-            <a href="https://wa.me/?text={{ rawurlencode($share) }}" target="_blank" rel="noopener" class="rounded-full bg-sea-700 px-4 py-2 text-white">Send on WhatsApp</a>
         </div>
         <div class="mt-5 overflow-x-auto rounded-xl border border-slate-200 bg-white">
             <table id="cal" class="w-full text-left">

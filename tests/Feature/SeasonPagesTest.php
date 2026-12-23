@@ -55,6 +55,31 @@ class SeasonPagesTest extends TestCase
         $this->get(route('search', ['q' => 'zakat']))->assertOk()->assertSee(route('zakat'), false);
     }
 
+    public function test_ramadan_page_lists_every_city_and_follows_the_day(): void
+    {
+        $all = array_merge(...array_values(Ramadan::provinces()));
+        $this->assertCount(68, $all);
+        $this->assertSame([], array_diff_key(Ramadan::CITIES, $all));
+        foreach ($all as $slug => $c) {
+            $this->assertSame(range(1, 30), array_column(Ramadan::daysFrom($c['times']), 'roza'), $slug);
+            foreach (explode(' ', $c['times']) as $pair) {
+                [$sehri, $iftar] = array_map('intval', explode('-', $pair));
+                $this->assertTrue($sehri > 290 && $sehri < 380 && $iftar > 1050 && $iftar < 1150, "$slug $pair");
+            }
+        }
+        $html = $this->get('/ramadan-calendar')->assertOk()->assertSee('First day sehri and iftar times in 68 cities')->getContent();
+        foreach ($all as $c) {
+            $this->assertStringContainsString($c['name'], $html);
+        }
+        preg_match('~<title>(.*?)</title>~', $html, $t);
+        $this->assertLessThanOrEqual(75, mb_strlen(html_entity_decode($t[1])));
+        // 10 pm UTC on 14 February is already 15 February in Pakistan.
+        $this->travelTo('2027-02-14 22:00:00');
+        $this->get('/ramadan-calendar')->assertOk()->assertSee('Monday 15 February 2027, 7 Ramadan 1448')->assertSee(Ramadan::days('karachi')[6]['iftar']);
+        $this->travelTo('2027-03-20 08:00:00');
+        $this->get('/ramadan-calendar')->assertOk()->assertSee('Tuesday 9 February 2027, 1 Ramadan 1448');
+    }
+
     public function test_main_pages_have_their_own_link_preview(): void
     {
         foreach (\App\Content\Previews::PAGES as $page => $name) {
