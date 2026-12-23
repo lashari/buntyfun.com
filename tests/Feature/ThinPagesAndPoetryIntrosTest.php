@@ -66,21 +66,21 @@ class ThinPagesAndPoetryIntrosTest extends TestCase
         $this->get('/urdu-poetry/qita')->assertOk()->assertSee('A qita is a short poem');
     }
 
-    public function test_only_the_three_listed_author_pages_are_noindex_and_all_stay_linked(): void
+    public function test_author_pages_with_five_quotes_are_indexable_and_linked(): void
     {
-        $this->assertSame(['euripides', 'publilius-syrus', 'peter-drucker'], ThinPages::QUOTE_AUTHOR_SLUGS);
+        $this->assertSame([], ThinPages::QUOTE_AUTHOR_SLUGS);
         $mk = fn ($author, $n) => collect(range(1, $n))->each(fn ($i) => Quote::create(['body' => "$author saying number $i is here.", 'author' => $author,
             'author_slug' => \Illuminate\Support\Str::slug($author), 'topic' => 'wisdom', 'hash' => sha1("$author $i"), 'status' => 'published']));
         $mk('Peter Drucker', 5);
         $mk('Euripides', 6);
         $mk('Ovid', 5);
         $this->assertSame(5, QuoteController::MIN_AUTHOR_INDEX);
-        $this->get('/quotes/author/peter-drucker')->assertOk()->assertSee('<meta name="robots" content="noindex, follow">', false);
-        $this->get('/quotes/author/euripides')->assertOk()->assertSee('noindex, follow', false);
+        $this->get('/quotes/author/peter-drucker')->assertOk()->assertDontSee('noindex', false);
+        $this->get('/quotes/author/euripides')->assertOk()->assertDontSee('noindex', false);
         $this->get('/quotes/author/ovid')->assertOk()->assertDontSee('noindex', false);
         $map = $this->get(route('sitemap'))->getContent();
-        $this->assertStringNotContainsString('/quotes/author/peter-drucker<', $map);
-        $this->assertStringNotContainsString('/quotes/author/euripides<', $map);
+        $this->assertStringContainsString('/quotes/author/peter-drucker<', $map);
+        $this->assertStringContainsString('/quotes/author/euripides<', $map);
         $this->assertStringContainsString('/quotes/author/ovid<', $map);
         $this->get('/quotes')->assertOk()->assertSee('/quotes/author/peter-drucker', false)->assertSee('/quotes/author/ovid', false);
     }

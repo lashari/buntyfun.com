@@ -38,6 +38,10 @@
             <div class="max-w-xl">@include('pictures.strip', ['set' => 'quaid-e-azam-quotes', 'n' => 6])</div>
         @endif
 
+        @if ($q === '')
+            <a href="{{ route('quotes.wrong') }}" class="mt-8 block max-w-3xl rounded-xl border border-slate-200 bg-white p-5 shadow-sm hover:shadow-md"><span class="block font-semibold">Who really said it?</span><span class="mt-1 block text-sm text-slate-600">Famous quotes with the wrong name on them, and where they come from →</span></a>
+        @endif
+
         <h2 class="mt-10 text-xl font-bold">Browse by topic</h2>
         @include('quotes.partials.topics', ['current' => null])
 
@@ -52,7 +56,7 @@
 
         <section class="prose-page mt-12 max-w-3xl">
             <h2>About these quotes</h2>
-            <p>The collection is based on QuoteSlate, an open (MIT-licensed) quote list, and every quote is read by our editors before it is published. Famous lines are often credited to the wrong person; when we cannot confirm an attribution we leave the quote out or mark the author as Anonymous.</p>
+            <p>The collection is based on QuoteSlate, an open (MIT-licensed) quote list, and it came with some mistakes in the authors' names. We are comparing the quotes with Wikiquote, one by one. Where we found the book, letter or speech, you will see it under the quote. Where the name is probably wrong, we say so. Many quotes are not checked yet, so look for the source line before you use one in school work. See <a href="{{ route('quotes.wrong') }}">who really said it</a>.</p>
             <p>Looking for wishes instead? See <a href="{{ route('birthday-messages.index') }}">birthday wishes</a> and <a href="{{ route('messages.index') }}">messages for every occasion</a>.</p>
             <p class="text-sm text-slate-500">Source collection: <a href="https://github.com/musheer360/QuoteSlate" rel="noopener nofollow" target="_blank">QuoteSlate</a> by Musheer Alam (MIT licence).</p>
         </section>

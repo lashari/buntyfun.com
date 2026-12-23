@@ -100,6 +100,7 @@ class SeoController extends Controller
         }
         if (\App\Models\Quote::where('status', 'published')->count() >= 10) {
             $urls->push(['loc' => route('quotes.index'), 'changefreq' => 'daily']);
+            $urls->push(['loc' => route('quotes.wrong'), 'changefreq' => 'monthly']);
             foreach (\App\Http\Controllers\QuoteController::topicCounts() as $topic => $count) {
                 if ($count >= \App\Content\QuoteTopics::MIN_FOR_INDEX) {
                     $urls->push(['loc' => route('quotes.topic', $topic), 'changefreq' => 'weekly']);

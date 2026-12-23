@@ -60,6 +60,7 @@ Route::get('/listen', [\App\Http\Controllers\ListenController::class, 'index'])-
 
 Route::prefix('quotes')->group(function () {
     Route::get('/', [\App\Http\Controllers\QuoteController::class, 'index'])->name('quotes.index');
+    Route::get('/who-really-said-it', [\App\Http\Controllers\QuoteController::class, 'wrong'])->name('quotes.wrong');
     Route::get('/topic/{topic}', [\App\Http\Controllers\QuoteController::class, 'topic'])->where('topic', '[a-z-]+')->name('quotes.topic');
     Route::get('/author/{author}', [\App\Http\Controllers\QuoteController::class, 'author'])->where('author', '[a-z0-9-]+')->name('quotes.author');
     Route::get('/q/{quote}', [\App\Http\Controllers\QuoteController::class, 'show'])->whereNumber('quote')->name('quotes.show');
