@@ -19,7 +19,7 @@ class NameEntryController extends Controller
         }
 
         if ($gender = $request->query('gender')) {
-            $query->where('gender', $gender);
+            $query->forGender((string) $gender);
         }
 
         if ($letter = $request->query('letter')) {
@@ -37,7 +37,7 @@ class NameEntryController extends Controller
         $def = NameEntry::LISTS[$list] ?? abort(404);
         $query = NameEntry::where('status', 'published');
         if (isset($def['gender'])) {
-            $query->where('gender', $def['gender']);
+            $query->forGender($def['gender']);
         } elseif ($def['category'] === 'sahaba') {
             $query->whereIn('category', ['sahaba', 'sahabiyah']);
         } else {
