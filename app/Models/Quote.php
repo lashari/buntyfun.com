@@ -32,6 +32,17 @@ class Quote extends Model
 
     public function shareText(): string
     {
-        return '"'.$this->body.'" — '.$this->author;
+        return '"'.$this->body.'" — '.($this->sourceKind() === 'wrong' ? 'often credited to '.$this->author : $this->author);
+    }
+
+    /** Our source check for this line: [kind, note], see App\Content\QuoteSources. */
+    public function sourceCheck(): ?array
+    {
+        return \App\Content\QuoteSources::for($this->body);
+    }
+
+    public function sourceKind(): ?string
+    {
+        return $this->sourceCheck()[0] ?? null;
     }
 }

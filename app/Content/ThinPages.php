@@ -15,8 +15,8 @@ class ThinPages
         'dard-qita-1', 'dard-qita-2',
     ];
 
-    /** Quote author pages (by author_slug) with the least text of their own; listed on /quotes as before. */
-    public const QUOTE_AUTHOR_SLUGS = ['euripides', 'publilius-syrus', 'peter-drucker'];
+    /** Quote author pages (by author_slug) to keep out of Google; listed on /quotes as before. */
+    public const QUOTE_AUTHOR_SLUGS = []; // 12-23-2026: the three listed here got an introduction, sources and author links
 
     /**
      * Single wallpaper pages kept for visitors (and in their category) but noindex + out of the sitemap
