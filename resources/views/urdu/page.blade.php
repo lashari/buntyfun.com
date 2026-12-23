@@ -35,7 +35,7 @@
                             <x-speak :text="$item->body" lang="ur" class="mt-2" />
                             <div class="mt-3 flex flex-wrap items-center gap-2 text-sm">
                                 <button type="button" class="rounded-full border border-slate-300 px-3 py-1 hover:bg-slate-50" @click="copy({{ $item->id }}, @js($item->body))">
-                                    <span x-show="copiedId !== {{ $item->id }}">Copy</span><span x-show="copiedId === {{ $item->id }}" x-cloak>Copied!</span>
+                                    <span x-text="copiedId === {{ $item->id }} ? 'Copied!' : 'Copy'">Copy</span>
                                 </button>
                                 <a href="https://wa.me/?text={{ rawurlencode($item->body) }}" target="_blank" rel="noopener" @click="track({{ $item->id }}, 'whatsapp')" class="rounded-full border border-slate-300 px-3 py-1 hover:bg-slate-50">WhatsApp</a>
                             </div>

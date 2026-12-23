@@ -32,7 +32,7 @@
                             <div class="mt-3 flex flex-wrap gap-2 text-sm" dir="ltr">
                                 <button type="button" class="rounded-full border border-slate-300 px-3 py-1 hover:bg-slate-50"
                                         @click="navigator.clipboard.writeText(@js($wish->body)); copied = true; setTimeout(() => copied = false, 2000)">
-                                    <span x-show="!copied">Copy</span><span x-show="copied" x-cloak>Copied!</span>
+                                    <span x-text="copied ? 'Copied!' : 'Copy'">Copy</span>
                                 </button>
                                 <a href="https://wa.me/?text={{ rawurlencode($wish->body) }}" target="_blank" rel="noopener" class="rounded-full border border-slate-300 px-3 py-1 hover:bg-slate-50">WhatsApp</a>
                                 <a href="{{ route('birthday-messages.show', $wish) }}" class="rounded-full px-3 py-1 text-slate-500 hover:underline">Share link</a>

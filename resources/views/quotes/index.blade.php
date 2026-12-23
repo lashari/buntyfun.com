@@ -13,7 +13,7 @@
                 <p class="mt-3 text-slate-600">— {{ $today->author }}</p>
                 <div class="mt-5 flex flex-wrap gap-2" x-data="{ copied: false, text: {{ Js::from($today->shareText()) }} }">
                     <button type="button" @click="BF.share(text, {{ Js::from(route('quotes.show', $today)) }})" class="rounded-full bg-brand-600 px-5 py-2 font-semibold text-white hover:bg-brand-700">Share</button>
-                    <button type="button" @click="BF.copy(text).then(ok => { copied = ok; setTimeout(() => copied = false, 1500) })" class="rounded-full border border-slate-300 bg-white px-5 py-2 font-semibold hover:bg-slate-50"><span x-show="!copied">Copy</span><span x-show="copied" x-cloak>Copied!</span></button>
+                    <button type="button" @click="BF.copy(text).then(ok => { copied = ok; setTimeout(() => copied = false, 1500) })" class="rounded-full border border-slate-300 bg-white px-5 py-2 font-semibold hover:bg-slate-50"><span x-text="copied ? 'Copied!' : 'Copy'">Copy</span></button>
                 </div>
             </section>
         @endif

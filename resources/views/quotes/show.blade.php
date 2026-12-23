@@ -10,7 +10,7 @@
         <div class="mt-6 flex flex-wrap justify-center gap-3">
             <button type="button" @click="BF.share(text)" class="rounded-full bg-brand-600 px-6 py-2 font-semibold text-white hover:bg-brand-700">Share</button>
             <a :href="'https://wa.me/?text=' + encodeURIComponent(text + ' ' + location.href)" target="_blank" rel="noopener" class="rounded-full bg-emerald-700 px-6 py-2 font-semibold text-white">WhatsApp</a>
-            <button type="button" @click="BF.copy(text).then(ok => { copied = ok; setTimeout(() => copied = false, 1500) })" class="rounded-full border border-slate-300 px-6 py-2 font-semibold"><span x-show="!copied">Copy</span><span x-show="copied" x-cloak>Copied!</span></button>
+            <button type="button" @click="BF.copy(text).then(ok => { copied = ok; setTimeout(() => copied = false, 1500) })" class="rounded-full border border-slate-300 px-6 py-2 font-semibold"><span x-text="copied ? 'Copied!' : 'Copy'">Copy</span></button>
         </div>
         @if ($check = $quote->sourceCheck())
             <p class="mt-6 text-sm text-slate-600">@if ($check[0] === 'sourced')Source: {{ $check[1] }}@elseif ($check[0] === 'wrong')Probably not {{ $quote->author }}. {{ $check[1] }}@else No first source known. {{ $check[1] }}@endif</p>

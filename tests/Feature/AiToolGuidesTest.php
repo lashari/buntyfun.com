@@ -27,12 +27,12 @@ class AiToolGuidesTest extends TestCase
 
     public function test_tool_page_shows_the_guide(): void
     {
-        $tool = AiTool::create(['slug' => 'joke-generator', 'title' => 'Joke Generator', 'description' => 'Jokes.',
-            'prompt_template' => 'Joke about {input}', 'status' => 'published']);
+        $tool = AiTool::create(['slug' => 'roast-generator', 'title' => 'Roast Generator', 'description' => 'Roasts.',
+            'prompt_template' => 'Roast about {input}', 'status' => 'published']);
 
         $this->get(route('ai-tools.show', $tool))->assertOk()
             ->assertSee('Tips for a better result')
-            ->assertSee('Are the jokes safe to share with family?')
-            ->assertSee('href="'.url('/daily').'"', false);
+            ->assertSee('Can I roast myself?')
+            ->assertSee('href="'.url('/friendship-messages').'"', false);
     }
 }

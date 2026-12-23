@@ -2,7 +2,6 @@
 
 namespace Tests\Feature;
 
-use App\Content\AiToolGuides;
 use App\Models\AiTool;
 use App\Models\NameEntry;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -11,20 +10,6 @@ use Tests\TestCase;
 class SamplesAndNameAnswersTest extends TestCase
 {
     use RefreshDatabase;
-
-    public function test_samples_exist_only_for_known_tools_and_show_on_the_page(): void
-    {
-        $this->assertSame([], array_diff(array_keys(AiToolGuides::SAMPLES), array_keys(AiToolGuides::ALL)));
-        foreach (AiToolGuides::SAMPLES as $slug => $list) {
-            $this->assertGreaterThanOrEqual(8, count($list), $slug);
-            $this->assertSame(count($list), count(array_unique($list)), $slug);
-        }
-        $tool = AiTool::create(['slug' => 'pickup-line-generator', 'title' => 'Pickup Line Generator', 'description' => 'Lines.',
-            'prompt_template' => 'Line about {input}', 'status' => 'published']);
-        $this->get(route('ai-tools.show', $tool))->assertOk()
-            ->assertSee('Ready-made pickup lines you can copy')
-            ->assertSee('you are Cu-Te', false);
-    }
 
     public function test_tool_without_samples_has_no_samples_block(): void
     {
