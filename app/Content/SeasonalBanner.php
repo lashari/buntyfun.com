@@ -13,6 +13,8 @@ class SeasonalBanner
 {
     /** [from, to (inclusive), message page or /path, emoji, title, urdu, subtitle]; first match wins. */
     public const DATED = [
+        // Quaid Day, 25 December 2026: 150 years.
+        ['2026-12-23', '2026-12-25', '/pictures/quaid-e-azam-quotes', '🇵🇰', 'Quaid-e-Azam Quotes', 'یومِ قائد', 'His words with photo, speech and date, for 25 December →'],
         // Shab e Meraj: night of 5 January 2027 (Rajab 1448 began 11 December, announced by the Ruet-e-Hilal Committee).
         ['2027-01-02', '2027-01-06', '/fun/shab-e-meraj', '🌌', 'Shab e Meraj 2027', 'شبِ معراج مبارک', 'Date, countdown, messages and pictures →'],
         // Ramadan 1448 expected ~8 Feb 2027, Eid ul-Fitr ~9-10 Mar 2027, Eid ul-Adha ~16-17 May 2027.

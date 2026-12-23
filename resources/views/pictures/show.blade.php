@@ -24,7 +24,7 @@
                         @php($src = asset(PictureSets::file($set, $i[0])))
                         <figure id="{{ $i[0] }}" class="flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
                             <a href="{{ $src }}" @click.prevent="open(@js($i[0]), $el.href, $el.firstElementChild.alt)"><img src="{{ $src }}" srcset="{{ asset('images/pictures/'.$set.'/s/'.$i[0].'.jpg') }} 480w, {{ $src }} 1080w" sizes="(min-width:1024px) 330px, 46vw" alt="{{ PictureSets::alt($set, $i) }}" width="1080" height="1080" @if (! ($loop->first && $loop->parent->first)) loading="lazy" @endif class="aspect-square w-full"></a>
-                            <figcaption class="flex-1 px-3 pt-3 text-sm text-slate-700 {{ $i[2] === 'ur' ? 'font-urdu leading-loose' : '' }}" @if ($i[2] === 'ur') dir="rtl" lang="ur" @endif>{{ $i[2] === 'ar' ? $i[5] : $i[4] }}</figcaption>
+                            <figcaption class="flex-1 px-3 pt-3 text-sm text-slate-700 {{ $i[2] === 'ur' ? 'font-urdu leading-loose' : '' }}" @if ($i[2] === 'ur') dir="rtl" lang="ur" @endif>{{ $i[2] === 'ar' ? $i[5] : $i[4] }}@if ($i[2] === 'en' && isset($i[5]))<span class="mt-1 block text-xs text-slate-500">{{ $i[5] }}</span>@endif</figcaption>
                             <div class="flex flex-wrap gap-2 p-3 text-sm font-semibold">
                                 <a href="{{ ($s['hd'] ?? false) || $i[1] === 'trend' ? asset('images/pictures/'.$set.'/l/'.$i[0].'.jpg') : $src }}" download="buntyfun-{{ $i[0] }}.jpg" @click="BF.track('picture_download', { picture: @js($set.'/'.$i[0]) })" class="rounded-full bg-brand-600 px-3 py-1.5 text-white hover:bg-brand-700">Download</a>
                                 <button type="button" @click="open(@js($i[0]), @js($src), $el.closest('figure').querySelector('img').alt)" class="rounded-full border border-slate-300 px-3 py-1.5 hover:bg-slate-50">Add name</button>
@@ -34,6 +34,8 @@
                 </div>
             </section>
         @endforeach
+
+        @isset($s['page']) @include($s['page'], ['items' => $flat]) @endisset
 
         <section class="mt-12 max-w-3xl rounded-xl bg-brand-50 p-6 prose-page">
             <h2 class="!mt-0">Tips</h2>

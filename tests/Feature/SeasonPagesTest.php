@@ -97,4 +97,16 @@ class SeasonPagesTest extends TestCase
         $this->get('/new-year-wishes')->assertOk()->assertSee(route('pictures.show', 'new-year-images'), false);
         $this->get('/')->assertOk()->assertSee(route('pictures.show', 'new-year-images'), false)->assertSee(route('ramadan.index'), false);
     }
+
+    public function test_every_quaid_quote_has_a_speech_and_date(): void
+    {
+        $items = PictureSets::items('quaid-e-azam-quotes');
+        $html = $this->get('/pictures/quaid-e-azam-quotes')->assertOk()->assertSee('10 lines on Quaid-e-Azam')->getContent();
+        foreach ($items as $i) {
+            $this->assertMatchesRegularExpression('/\b19[34]\d\b/', $i[5], $i[0]);
+            $this->assertStringContainsString(e($i[5]), $html);
+        }
+        $this->assertCount(5, array_filter($items, fn ($i) => $i[6]));
+        $this->get('/quotes')->assertOk()->assertSee(route('pictures.show', 'quaid-e-azam-quotes'), false);
+    }
 }

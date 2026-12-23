@@ -32,6 +32,12 @@
             <div class="mt-6">{{ $results->links() }}</div>
         @endif
 
+        @if ($q === '')
+            <h2 class="mt-10 text-xl font-bold">Quaid-e-Azam quotes with pictures</h2>
+            <p class="mt-2 max-w-3xl text-slate-700">His words with his photo, and the speech and date under each one.</p>
+            <div class="max-w-xl">@include('pictures.strip', ['set' => 'quaid-e-azam-quotes', 'n' => 6])</div>
+        @endif
+
         <h2 class="mt-10 text-xl font-bold">Browse by topic</h2>
         @include('quotes.partials.topics', ['current' => null])
 
