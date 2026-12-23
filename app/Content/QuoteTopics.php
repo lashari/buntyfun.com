@@ -21,15 +21,15 @@ class QuoteTopics
         'change' => ['Change Quotes', 'On starting again, adapting and making change happen in your own life.'],
         'courage' => ['Courage Quotes', 'Brave words about facing fear, speaking up and doing the right thing.'],
         'leadership' => ['Leadership Quotes', 'Quotes on leading people, teams and yourself: responsibility, vision and setting an example.'],
-        'knowledge' => ['Knowledge and Learning Quotes', 'On reading, learning and curiosity. Good for students and teachers.'],
+        'knowledge' => ['Knowledge and Learning Quotes', 'On books, reading, teaching and curiosity, from Francis Bacon and Thomas Jefferson to Emerson. Good for students, teachers and school noticeboards.'],
         'justice' => ['Justice Quotes', 'Quotes about fairness, truth and standing up for others.'],
         'mindfulness' => ['Mindfulness Quotes', 'Calm words about the present moment, patience and a quiet mind.'],
         'growth' => ['Personal Growth Quotes', 'On becoming a better version of yourself, one small step at a time.'],
         'purpose' => ['Purpose Quotes', 'On finding your reason, your work and what matters most.'],
-        'integrity' => ['Integrity Quotes', 'Quotes about honesty, character and keeping your word.'],
-        'kindness' => ['Kindness and Empathy Quotes', 'On empathy, forgiveness, gratitude and treating people well.'],
+        'integrity' => ['Integrity Quotes', 'Quotes about honesty, conscience and character: telling the truth, and doing the right thing when nobody is looking.'],
+        'kindness' => ['Kindness and Empathy Quotes', 'On empathy, forgiveness, mercy and saying thank you, from Shakespeare, Dickens, George Eliot and others who wrote about treating people well.'],
         'patience' => ['Patience Quotes', 'On patience, perseverance and waiting for the right time.'],
-        'creativity' => ['Creativity Quotes', 'On ideas, imagination and making new things.'],
+        'creativity' => ['Creativity Quotes', 'On imagination, new ideas and the work of making things, in the words of poets, critics and novelists.'],
         'fear' => ['Quotes About Fear and Anger', 'Wise words on handling fear, anger and strong emotions.'],
     ];
 
@@ -54,6 +54,10 @@ class QuoteTopics
         'growth' => ['Choose one for the month and write it at the top of your planner. Look at it again on the last day and see what changed.', 'They are also good for a teacher\'s note at the end of a report card.'],
         'justice' => ['Good for debates and essays. Say who said it, where and when, because in a debate somebody will ask.', 'For a Pakistani example, see the lines on justice and equal citizens on our Quaid-e-Azam quotes page.'],
         'patience' => ['Send one to a friend who is waiting: for a result, a visa, a job or a baby.', 'Patience in these lines is active. Most of the writers mean working and waiting together.'],
+        'knowledge' => ['For a classroom wall or a library corner, choose one about books and one about curiosity, and change them every month.', 'In an essay, write the name of the book with the quote. Most lines at the top of this page show where they come from, so you can copy that too.'],
+        'integrity' => ['Good for a school assembly on honesty, a character certificate or the first page of an office handbook.', 'Do not send one of these to somebody you are angry with. A line about truth sounds like an accusation when it arrives in the middle of an argument.'],
+        'creativity' => ['Stuck on a drawing, a story or a project? Read two or three, close the page, and make something bad on purpose for ten minutes. Starting is the hard part.', 'They also suit art class displays, portfolios and the back page of a school magazine.'],
+        'kindness' => ['Add one to a thank-you note for a teacher, a nurse or a neighbour, and say exactly what they did for you.', 'If you want to say sorry, use your own words first. The quote can come after them.'],
     ];
 
     /** QuoteSlate tag → our topic. */

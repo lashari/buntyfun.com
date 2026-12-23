@@ -2,10 +2,12 @@
 
 namespace Tests\Feature;
 
+use App\Content\ClassicQuotes;
 use App\Content\QuoteAuthors;
 use App\Content\QuoteSources;
 use App\Content\QuoteTopics;
 use App\Models\Quote;
+use Database\Seeders\ClassicQuotesSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -45,6 +47,24 @@ class QuotePagesTest extends TestCase
         $this->get('/quotes/topic/motivation')->assertOk()->assertDontSee('noindex', false)
             ->assertSee('How to use motivational quotes')->assertSee(QuoteTopics::MORE['motivation'][0])->assertSee('Ovid quotes');
         $this->assertStringContainsString('<loc>'.route('quotes.wrong').'</loc>', $this->get(route('sitemap'))->getContent());
+    }
+
+    public function test_classic_quotes_open_the_small_topics_and_all_have_a_source(): void
+    {
+        foreach (ClassicQuotes::rows() as $row) {
+            $this->assertSame('sourced', QuoteSources::for($row['body'])[0] ?? null, $row['body']);
+        }
+        $edited = Quote::create(['status' => 'rejected'] + ClassicQuotes::rows()[0]);
+        $this->seed(ClassicQuotesSeeder::class);
+        $this->seed(ClassicQuotesSeeder::class);
+        $this->assertSame(count(ClassicQuotes::rows()), Quote::count());
+        $this->assertSame('rejected', $edited->fresh()->status);
+
+        $sitemap = $this->get(route('sitemap'))->getContent();
+        foreach (array_keys(ClassicQuotes::ALL) as $topic) {
+            $this->get("/quotes/topic/$topic")->assertOk()->assertDontSee('noindex', false)->assertSee(e(QuoteTopics::MORE[$topic][0]), false)->assertSee('Source: ');
+            $this->assertStringContainsString("/quotes/topic/$topic</loc>", $sitemap);
+        }
     }
 
     public function test_content_lists_are_well_formed(): void
