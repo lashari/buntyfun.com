@@ -18,10 +18,8 @@ class SeasonalBannerTest extends TestCase
         $this->assertStringEndsWith('/new-year-wishes', $at('2027-01-01'));
         $this->assertStringEndsWith('/fun/shab-e-meraj', $at('2027-01-02'));
         $this->assertStringEndsWith('/fun/shab-e-meraj', $at('2027-01-06'));
-        $this->assertStringEndsWith('/new-year-wishes', $at('2027-01-07'));
-        $this->assertStringEndsWith('/new-year-wishes', $at('2027-01-15'));
-        $this->assertStringEndsWith('/ramadan-mubarak-messages', $at('2027-01-16'));
-        $this->assertStringEndsWith('/ramadan-mubarak-messages', $at('2027-03-07'));
+        $this->assertStringEndsWith('/ramadan-calendar', $at('2027-01-07'));
+        $this->assertStringEndsWith('/ramadan-calendar', $at('2027-03-07'));
         $this->assertStringEndsWith('/eid-mubarak-messages', $at('2027-03-08'));
         $this->assertNull($at('2027-04-10'));
         $this->assertStringEndsWith('/eid-mubarak-messages', $at('2027-05-16'));
@@ -32,7 +30,9 @@ class SeasonalBannerTest extends TestCase
     public function test_home_shows_the_current_banner(): void
     {
         Carbon::setTestNow('2027-02-01');
-        $this->get('/')->assertOk()->assertSee('Ramadan Mubarak Messages 2027')->assertSee('/ramadan-mubarak-messages', false);
+        $this->get('/')->assertOk()->assertSee('Ramadan Calendar 2027')->assertSee('Ramadan 2027')->assertDontSee('Free HD downloads');
+        Carbon::setTestNow('2027-03-10 08:00:00');
+        $this->get('/')->assertOk()->assertDontSee('Sehri & iftar, 68 cities')->assertSee('Free HD downloads');
         Carbon::setTestNow('2026-12-10');
         $this->get('/')->assertOk()->assertSee('New Year Wishes');
         Carbon::setTestNow();

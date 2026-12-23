@@ -81,6 +81,7 @@ class SiteNav
                 'label' => 'Islamic', 'url' => route('name-entries.index'),
                 'intro' => 'The Quran with audio, Muslim names with sourced meanings and pronunciation, masnoon duas, naats and the 99 Names of Allah.',
                 'links' => array_values(array_filter([
+                    [route('ramadan.index'), 'Ramadan calendar 2027'],
                     $live['quran'] ? [route('quran.index'), 'Quran with audio'] : null,
                     [url('quran-tutor').'/', 'Quran recitation tutor'],
                     [route('name-entries.index'), 'Islamic names'],
@@ -90,7 +91,6 @@ class SiteNav
                     $live['naats'] ? [route('naats.index'), 'Naats'] : null,
                     [route('islamic.allah-names'), '99 Names of Allah'],
                     [route('islamic.calendar'), 'Islamic calendar'],
-                    [route('ramadan.index'), 'Ramadan calendar 2027'],
                     [route('zakat'), 'Zakat calculator'],
                     [route('listen'), 'Listen to text'],
                 ])),
