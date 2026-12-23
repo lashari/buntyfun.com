@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dots and Boxes — BuntyFun</title>
+<link rel="stylesheet" href="../_shared/bf-game.css?v=1">
+<style>
+:root{--bg:#fbf7ee;--ink:#2c2c3a;--accent:#2b59c3}
+svg{width:100%;height:100%;display:block}
+.e{cursor:pointer}.e:focus{outline:none}.e .v{stroke:#d9d2c2;stroke-width:.05;stroke-linecap:round}.e .t{stroke:transparent;stroke-width:.42}
+@media(hover:hover){.e:hover .v{stroke:#8f97a8;stroke-width:.1}}.e:focus-visible .v{stroke:#f59e0b;stroke-width:.14}
+.e.d{cursor:default;pointer-events:none}.e.d .v{stroke-width:.1}.e.p1 .v{stroke:#2b59c3}.e.p2 .v{stroke:#d1495b}.e.last .v{stroke-width:.16}
+.b1{fill:#2b59c3;opacity:.22}.b2{fill:#d1495b;opacity:.22}text{font-size:.4px;font-weight:800;text-anchor:middle;dominant-baseline:central}
+.s1{color:#2b59c3}.s2{color:#c23b4d}.on{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:3px}
+</style>
+</head>
+<body>
+<div class="bar"><select id="who" aria-label="Opponent"><option value="1">Computer: Easy</option><option value="2" selected>Computer: Medium</option><option value="3">Computer: Hard</option><option value="0">2 players</option></select>
+<select id="size" aria-label="Board size"><option value="3">3 × 3</option><option value="4" selected>4 × 4</option><option value="5">5 × 5</option><option value="6">6 × 6</option></select></div>
+<div class="bar"><span class="stat s1" id="p1"></span><span class="stat s2" id="p2"></span></div>
+<p class="msg" id="msg" aria-live="polite"></p>
+<div class="stage"><svg id="s" role="group" aria-label="Dots and Boxes board"></svg></div>
+<div class="bar"><button id="new" type="button">New game</button></div>
+<script src="../_shared/bf-game.js?v=1"></script>
+<script src="logic.js?v=1"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = BFG.$, NS = 'http://www.w3.org/2000/svg', s, cpu, busy, timer, last = -1, opens = 1;
+  function el(n, a, p) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; }
+  function name(p) { return cpu ? (p === 1 ? 'You' : 'Computer') : 'Player ' + p; }
+  function start() { clearTimeout(timer); BFG.hideCard(); cpu = +$('#who').value; s = Dots.make(+$('#size').value); s.turn = cpu ? opens : 1; busy = false; last = -1; draw(); next(); }
+  function draw() {
+    var v = $('#s'), n = s.n; v.innerHTML = ''; v.setAttribute('viewBox', '-.3 -.3 ' + (n + 0.6) + ' ' + (n + 0.6));
+    for (var i = 0; i < n * n; i++) { var x = i % n, y = (i / n) | 0; el('rect', { x: x, y: y, width: 1, height: 1, fill: 'none', id: 'b' + i }, v); el('text', { x: x + 0.5, y: y + 0.5, id: 'x' + i }, v); }
+    s.line.forEach(function (q, e) {
+      var h = e < s.H, k = h ? e : e - s.H, r = (k / (h ? n : n + 1)) | 0, c = k % (h ? n : n + 1), p = { x1: c, y1: r, x2: c + (h ? 1 : 0), y2: r + (h ? 0 : 1) };
+      var g = el('g', { 'class': 'e', id: 'e' + e, tabindex: 0, role: 'button', 'aria-label': (h ? 'Across' : 'Down') + ' line, row ' + (r + 1) + ', column ' + (c + 1) }, v);
+      el('line', Object.assign({ 'class': 't' }, p), g); el('line', Object.assign({ 'class': 'v' }, p), g);
+      g.addEventListener('click', function () { tap(e); }); g.addEventListener('keydown', function (z) { if (z.key === 'Enter' || z.key === ' ') { z.preventDefault(); tap(e); } });
+    });
+    for (i = 0; i < (n + 1) * (n + 1); i++) el('circle', { cx: i % (n + 1), cy: (i / (n + 1)) | 0, r: 0.085, fill: '#2c2c3a', 'pointer-events': 'none' }, v);
+  }
+  function hud() { [1, 2].forEach(function (p) { var e = $('#p' + p); e.textContent = name(p) + ' ' + s.score[p]; e.classList.toggle('on', s.left > 0 && s.turn === p); }); }
+  function mark(e) {
+    var p = s.turn, got = Dots.play(s, e), g = $('#e' + e); if (last >= 0) $('#e' + last).classList.remove('last'); last = e; g.classList.add('d', 'p' + p, 'last'); g.removeAttribute('tabindex'); g.setAttribute('aria-label', g.getAttribute('aria-label') + ', drawn by ' + name(p));
+    got.forEach(function (b) { $('#b' + b).setAttribute('class', 'b' + p); $('#b' + b).removeAttribute('fill'); var t = $('#x' + b); t.textContent = cpu ? (p === 1 ? 'Y' : 'C') : p; t.setAttribute('fill', p === 1 ? '#2b59c3' : '#c23b4d'); });
+    next();
+  }
+  function tap(e) { if (busy || !s.left || s.line[e]) return; mark(e); }
+  function next() {
+    hud(); if (!s.left) { end(); return; }
+    var c = cpu && s.turn === 2; busy = !!c; $('#msg').textContent = c ? 'Computer is thinking…' : (cpu ? 'Your turn' : 'Player ' + s.turn + ', your turn') + ': draw a line.';
+    if (c) timer = setTimeout(function () { mark(Dots.choose(s, cpu)); }, 420);
+  }
+  function end() {
+    var a = s.score[1], b = s.score[2], t = a === b ? 'It is a draw' : name(a > b ? 1 : 2) + (cpu && a > b ? ' win' : ' wins'); $('#msg').textContent = ''; opens = 3 - opens;
+    timer = setTimeout(function () { BFG.card({ title: t, text: name(1) + ' ' + a + ', ' + name(2) + ' ' + b + ' boxes.', buttons: [['Play again', start, true], ['Share', function () { BFG.share('Dots and Boxes on BuntyFun: ' + a + ' to ' + b + '. Your turn!'); return false; }]] }); }, 500);
+  }
+  $('#new').onclick = start; $('#who').onchange = $('#size').onchange = function () { opens = 1; start(); }; start();
+})();
+</script>
+</body>
+</html>

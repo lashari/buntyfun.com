@@ -25,4 +25,21 @@ class Schema
             'numberOfItems' => count($list), 'itemListElement' => $list,
         ]] : [];
     }
+
+    /** One browser game. No ratings or play counts: we do not hold real ones. */
+    public static function game(\App\Models\Game $game): array
+    {
+        $g = \App\Content\GameGuides::for($game->slug) ?? [];
+        $thumb = \App\Content\OssGames::thumb($game->slug);
+
+        return array_filter([
+            '@context' => 'https://schema.org', '@type' => ['VideoGame', 'WebApplication'],
+            'name' => $game->title, 'url' => route('games.show', $game), 'description' => $g['summary'] ?? null,
+            'image' => $thumb ? url($thumb) : null, 'genre' => $g['genre'] ?? null,
+            'applicationCategory' => 'GameApplication', 'operatingSystem' => 'Any', 'gamePlatform' => 'Web browser',
+            'isAccessibleForFree' => true, 'inLanguage' => 'en',
+            'offers' => ['@type' => 'Offer', 'price' => '0', 'priceCurrency' => 'USD'],
+            'publisher' => ['@id' => 'https://buntyfun.com/#organization'],
+        ]);
+    }
 }

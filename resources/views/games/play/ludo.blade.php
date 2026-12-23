@@ -1,11 +1,11 @@
 <x-layout :title="$game->title.' — Play Free vs Computer or Friends | BuntyFun'" :breadcrumbs="['Games' => route('games.index'), $game->title => null]" :description="\App\Content\GameGuides::for($game->slug)['summary'].' Free, no sign-up, works on phones.'">
 <style>
-    #ludo .lu-b { display: grid; grid-template-columns: repeat(15, 1fr); width: min(94vw, 540px); aspect-ratio: 1; margin: 0 auto; border: 3px solid #334155; border-radius: 8px; overflow: hidden; background: #fff; }
-    #ludo .lu-c { position: relative; display: flex; align-items: center; justify-content: center; }
+    #ludo .lu-b { display: grid; grid-template-columns: repeat(15, minmax(0, 1fr)); grid-template-rows: repeat(15, minmax(0, 1fr)); width: min(94vw, 540px); aspect-ratio: 1; margin: 0 auto; border: 3px solid #334155; border-radius: 8px; overflow: hidden; background: #fff; }
+    #ludo .lu-c { position: relative; min-height: 0; display: flex; align-items: center; justify-content: center; }
     #ludo .lu-star { color: #94a3b8; font-size: min(3.4vw, 18px); }
     #ludo .lu-toks { position: absolute; inset: 6%; display: grid; gap: 1px; }
     #ludo .lu-n1 { grid-template-columns: 1fr; } #ludo .lu-n2, #ludo .lu-n3, #ludo .lu-n4 { grid-template-columns: 1fr 1fr; }
-    #ludo .lu-tok { border-radius: 50%; border: 2px solid #fff; box-shadow: 0 1px 2px rgba(0,0,0,.5); width: 100%; height: 100%; min-height: 0; }
+    #ludo .lu-tok { border-radius: 50%; border: 2px solid #fff; box-shadow: 0 1px 2px rgba(0,0,0,.5); width: 100%; aspect-ratio: 1; align-self: center; min-height: 0; }
     #ludo .lu-glow { animation: lu-p 0.8s infinite alternate; border-color: #111827; }
     @keyframes lu-p { from { transform: scale(.85); } to { transform: scale(1.1); } }
     #ludo [aria-pressed="true"] { background: #1e3a5f; color: #fff; }

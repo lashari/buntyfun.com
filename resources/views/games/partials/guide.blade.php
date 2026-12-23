@@ -21,16 +21,26 @@
         <p class="text-sm text-slate-500">Runs in your browser on phones, tablets and computers. Nothing to install and no sign-up.</p>
     </section>
 @endif
-{{-- Every game page links to the other games (also games without a written guide, e.g. the bundled open-source ones). --}}
-@php $others = \App\Models\Game::where('status', 'published')->whereKeyNot($game->id)->orderBy('title')->get(); @endphp
-@if ($others->isNotEmpty())
+@if ($questions = \App\Content\GameGroups::questions($game->slug))
     <section class="mx-auto mt-12 max-w-2xl px-4 text-left prose-page">
-        <h2>More games to play</h2>
-        <ul>
-            @foreach ($others as $o)
-                <li><a href="{{ route('games.show', $o) }}">{{ $o->title }}</a>@if ($g = \App\Content\GameGuides::for($o->slug)) — {{ $g['summary'] }}@elseif ($oss = \App\Content\OssGames::for($o->slug)) — {{ $oss['summary'] }}@endif</li>
-            @endforeach
-        </ul>
-        <p><a href="{{ route('games.index') }}">All free games</a> · <a href="{{ route('daily') }}">Daily Challenge</a> · <a href="{{ route('quizzes.index') }}">Quizzes</a></p>
+        <h2>Questions about {{ $game->title }}</h2>
+        @foreach ($questions as $question => $answer)
+            <h3>{{ $question }}</h3>
+            <p>{{ $answer }}</p>
+        @endforeach
     </section>
 @endif
+{{-- A few related games only. The full list lives on /games: repeating it on every game page made all the pages read alike (12-23-2026). --}}
+@php $related = \App\Content\GameGroups::related($game); $inGroups = \App\Content\GameGroups::of($game->slug); @endphp
+@if ($related->isNotEmpty())
+    <section class="mx-auto mt-12 max-w-2xl px-4 text-left prose-page">
+        <h2>More games like this</h2>
+        <ul>
+            @foreach ($related as $o)
+                <li><a href="{{ route('games.show', $o) }}">{{ $o->title }}</a>@if ($g = \App\Content\GameGuides::for($o->slug)) — {{ $g['summary'] }}@endif</li>
+            @endforeach
+        </ul>
+        <p>@foreach ($inGroups as $key => $label)<a href="{{ route('games.group', $key) }}">{{ $label }}</a> · @endforeach<a href="{{ route('games.index') }}">All free games</a></p>
+    </section>
+@endif
+<script type="application/ld+json">{!! json_encode(\App\Support\Schema::game($game), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>

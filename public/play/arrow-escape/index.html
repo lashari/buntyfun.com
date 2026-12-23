@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Arrow Escape — BuntyFun</title>
+<link rel="stylesheet" href="../_shared/bf-game.css?v=1">
+<style>
+:root{--bg:#eef1f6;--ink:#25324a;--accent:#2f5fd0}
+svg{width:100%;height:100%;display:block;overflow:hidden}
+.a{cursor:pointer}.a:focus{outline:none}.a:focus-visible .l{stroke:#f59e0b}
+.l{fill:none;stroke-width:.26;stroke-linecap:round;stroke-linejoin:round}
+.t{fill:none;stroke:transparent;stroke-width:.98;stroke-linecap:square}
+.bad .l{stroke:#d92d20!important}.bad .p{fill:#d92d20!important}
+.hint .l{animation:h .5s 6 alternate}@keyframes h{to{stroke:#f59e0b;stroke-width:.4}}
+#hearts{letter-spacing:1px;color:#d92d20}
+</style>
+</head>
+<body>
+<div class="bar spread"><div><button data-mode="levels" type="button">Levels</button> <button data-mode="daily" type="button">Daily</button></div><span class="stat" id="lv"></span><span class="stat" id="hearts"></span></div>
+<p class="msg" id="msg" aria-live="polite">Tap an arrow with a clear way out.</p>
+<div class="stage"><svg id="s" role="group" aria-label="Arrow board"></svg></div>
+<div class="bar"><button id="hint" type="button">Hint</button><button id="again" type="button">Restart</button><span class="stat" id="left"></span></div>
+<script src="../_shared/bf-game.js?v=1"></script>
+<script src="logic.js?v=1"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = BFG.$, NS = 'http://www.w3.org/2000/svg', INK = ['#25324a', '#2f5fd0', '#0f766e', '#8a3ffc', '#b45309', '#be185d'];
+  var mode = 'levels', level = BFG.get('arrow_level', 1), b, hearts, t0, ended, slips, timer;
+  function el(n, a, p) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; }
+  function pt(c) { return [c % b.w + 0.5, ((c / b.w) | 0) + 0.5]; }
+  function hud() {
+    $('#lv').textContent = mode === 'daily' ? BFG.today().slice(0, 5) : 'Level ' + level;
+    $('#hearts').textContent = '♥'.repeat(hearts) + '♡'.repeat(3 - hearts); $('#hearts').setAttribute('aria-label', hearts + ' of 3 hearts');
+    $('#left').textContent = b.left + ' left';
+  }
+  function start() {
+    clearTimeout(timer); BFG.hideCard(); b = mode === 'daily' ? Arrows.daily(BFG.today()) : Arrows.level(level);
+    hearts = 3; slips = 0; ended = false; t0 = Date.now(); draw(); hud(); $('#msg').textContent = 'Tap an arrow with a clear way out.';
+  }
+  function draw() {
+    var s = $('#s'); s.innerHTML = ''; s.setAttribute('viewBox', '-0.1 -0.1 ' + (b.w + 0.2) + ' ' + (b.h + 0.2));
+    for (var i = 0; i < b.w * b.h; i++) { var q = pt(i); el('circle', { cx: q[0], cy: q[1], r: 0.05, fill: '#b8c2d3' }, s); }
+    b.arrows.forEach(function (a) {
+      var col = INK[a.id % INK.length], d = Arrows.D[a.d], names = ['up', 'right', 'down', 'left'], pts = a.cells.slice().reverse().map(pt), h = pt(a.cells[0]);
+      var g = el('g', { 'class': 'a', tabindex: 0, role: 'button', 'aria-label': 'Arrow pointing ' + names[a.d] + ', row ' + (((a.cells[0] / b.w) | 0) + 1) + ', column ' + (a.cells[0] % b.w + 1), 'data-id': a.id }, s);
+      var L = a.cells.length - 1, end = [h[0] + d[0] * 40, h[1] + d[1] * 40];
+      var path = 'M' + pts.map(function (p) { return p.join(' '); }).join('L') + 'L' + end.join(' ');
+      el('path', { 'class': 't', d: 'M' + pts.map(function (p) { return p.join(' '); }).join('L') }, g);
+      el('path', { 'class': 'l', d: path, stroke: col, 'stroke-dasharray': L + ' 200' }, g);
+      el('polygon', { 'class': 'p', fill: col, points: '-.12,-.3 .36,0 -.12,.3', transform: 'translate(' + h[0] + ' ' + h[1] + ') rotate(' + [270, 0, 90, 180][a.d] + ')' }, el('g', { 'class': 'pg' }, g));
+      g.addEventListener('click', function () { tap(a.id); });
+      g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tap(a.id); } });
+    });
+  }
+  function slide(g, a, dist, back, ms, then) {
+    if (BFG.calm || !g.animate) { then(); return; }
+    var d = Arrows.D[a.d], l = g.querySelector('.l'), p = g.querySelector('.pg');
+    var f = back ? [0, dist, 0] : [0, dist], o = { duration: ms, easing: back ? 'ease-in-out' : 'ease-in' };
+    l.animate(f.map(function (x) { return { strokeDashoffset: -x }; }), o);
+    p.animate(f.map(function (x) { return { transform: 'translate(' + d[0] * x + 'px,' + d[1] * x + 'px)' }; }), o).onfinish = then;
+  }
+  function tap(id) {
+    var a = b.arrows[id]; if (ended || a.gone) return;
+    var g = $('[data-id="' + id + '"]'), gap = Arrows.gap(b, id);
+    if (gap < 0) {
+      Arrows.remove(b, id); g.classList.remove('hint'); g.style.pointerEvents = 'none'; g.removeAttribute('tabindex');
+      var dist = a.cells.length + Math.max(b.w, b.h); slide(g, a, dist, false, 160 + dist * 22, function () { g.remove(); });
+      $('#msg').textContent = ''; hud(); if (!b.left) win();
+    } else {
+      hearts--; slips++; hud(); g.classList.add('bad'); $('#msg').textContent = 'That way is blocked.';
+      slide(g, a, gap + 0.35, true, 280, function () { setTimeout(function () { g.classList.remove('bad'); }, BFG.calm ? 500 : 0); });
+      if (!hearts) { ended = true; timer = setTimeout(function () { BFG.card({ title: 'No hearts left', text: b.left + ' arrows were still on the board. Look along the whole row or column before you tap.', buttons: [['Try again', start, true]] }); }, 450); }
+    }
+  }
+  function win() {
+    ended = true; var secs = Math.round((Date.now() - t0) / 1000), day = BFG.today();
+    timer = setTimeout(function () {
+      if (mode === 'daily') {
+        var best = BFG.get('arrow_day_' + day, null); if (best === null || secs < best) BFG.set('arrow_day_' + day, best = secs);
+        BFG.card({ title: 'Daily board cleared', text: 'Time ' + BFG.time(secs) + ' with ' + hearts + ' of 3 hearts. Your best today: ' + BFG.time(best) + '. A new board comes tomorrow.', buttons: [
+          ['Share', function () { BFG.share('Arrow Escape daily ' + day.slice(0, 5) + ': cleared in ' + BFG.time(secs) + ' ' + '❤️'.repeat(hearts) + '🤍'.repeat(3 - hearts) + ' Can you beat it?'); return false; }, true], ['Play levels', function () { mark('levels'); mode = 'levels'; start(); }]] });
+      } else {
+        level++; BFG.set('arrow_level', level);
+        BFG.card({ title: 'Level cleared', text: 'Time ' + BFG.time(secs) + ', ' + (slips ? slips + (slips > 1 ? ' wrong taps.' : ' wrong tap.') : 'no wrong taps.'), buttons: [['Next level', start, true]] });
+      }
+    }, 600);
+  }
+  $('#again').onclick = start;
+  $('#hint').onclick = function () { if (ended) return; document.querySelectorAll('.hint').forEach(function (x) { x.classList.remove('hint'); }); var f = Arrows.free(b), g = f.length && $('[data-id="' + f[0] + '"]'); if (g) { g.classList.remove('hint'); void g.getBoundingClientRect(); g.classList.add('hint'); setTimeout(function () { g.classList.remove('hint'); }, 3200); } };
+  var mark = BFG.choice('mode', mode, function (m) { mode = m; start(); });
+  start();
+})();
+</script>
+</body>
+</html>
