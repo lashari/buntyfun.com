@@ -26,6 +26,12 @@ class NameEntry extends Model
         'uncertain' => 'Meaning uncertain (shown with a warning)', 'editor_checked' => 'Checked by editor', 'scholar_checked' => 'Checked by a scholar',
     ];
 
+    /** Boys' and girls' lists both include names used for either (gender = unisex). */
+    public function scopeForGender($query, string $gender)
+    {
+        return $query->whereIn('gender', array_unique([$gender, 'unisex']));
+    }
+
     public function audio()
     {
         return $this->hasOne(AudioTrack::class, 'ref_id')->where('kind', 'name')->where('status', 'published')->latest('id');

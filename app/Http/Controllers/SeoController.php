@@ -195,7 +195,7 @@ class SeoController extends Controller
         }
         foreach (NameEntry::LISTS as $key => $def) {
             $q = NameEntry::where('status', 'published');
-            isset($def['gender']) ? $q->where('gender', $def['gender']) : ($def['category'] === 'sahaba' ? $q->whereIn('category', ['sahaba', 'sahabiyah']) : $q->where('category', $def['category']));
+            isset($def['gender']) ? $q->forGender($def['gender']) : ($def['category'] === 'sahaba' ? $q->whereIn('category', ['sahaba', 'sahabiyah']) : $q->where('category', $def['category']));
             if ($q->count() >= 5) {
                 $urls->push(['loc' => route('name-entries.list', $key), 'changefreq' => 'weekly']);
             }
