@@ -69,6 +69,14 @@ Route::prefix('quotes')->group(function () {
 Route::get('/fun', [\App\Http\Controllers\FunController::class, 'index'])->name('fun.index');
 Route::get('/fun/{page}', [\App\Http\Controllers\FunController::class, 'show'])->where('page', '[a-z-]+')->name('fun.show');
 
+// Tinka Nest kids stories (12-25-2026), English and Urdu
+Route::controller(\App\Http\Controllers\KidsStoryController::class)->group(function () {
+    Route::get('/kids-stories', 'index')->name('kids-stories.index');
+    Route::get('/kids-stories/{story}', 'show')->where('story', '[a-z-]+')->name('kids-stories.show');
+    Route::get('/ur/kids-stories', 'index')->name('kids-stories.ur.index');
+    Route::get('/ur/kids-stories/{story}', 'show')->where('story', '[a-z-]+')->name('kids-stories.ur.show');
+});
+
 Route::prefix('games')->group(function () {
     Route::get('/', [GameController::class, 'index'])->name('games.index');
     Route::get('/{group}', [GameController::class, 'group'])->whereIn('group', array_keys(\App\Content\GameGroups::ALL))->name('games.group');

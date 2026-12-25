@@ -62,6 +62,14 @@
                 @endforeach
             </div>
         </section>
+        @if ($kidsStories = array_slice(\App\Content\KidsStories::live('en'), -3, 3, true))
+            <section aria-labelledby="h-stories">
+                <x-section-head id="h-stories" title="Kids stories" :href="route('kids-stories.index')" more="All kids stories" sub="Watch the video or read the story aloud" />
+                <div class="grid gap-4 sm:grid-cols-3">
+                    @foreach ($kidsStories as $slug => $s)@include('kids-stories.tile', ['lang' => 'en'])@endforeach
+                </div>
+            </section>
+        @endif
         <section aria-labelledby="h-pics">
             <x-section-head id="h-pics" title="Pictures to share" :href="route('pictures.index')" more="All pictures" sub="Free to download. Add your own name." />
             @include('pictures.tiles')

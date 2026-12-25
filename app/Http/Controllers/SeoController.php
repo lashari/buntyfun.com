@@ -39,6 +39,10 @@ class SeoController extends Controller
             $urls->push(['loc' => route('fun.show', $slug), 'changefreq' => 'monthly']);
         }
 
+        foreach (\App\Content\KidsStories::sitemap() as $row) {
+            $urls->push($row);
+        }
+
         $urls->push(['loc' => route('pictures.index'), 'changefreq' => 'weekly']);
         foreach (array_keys(\App\Content\PictureSets::SETS) as $set) {
             $urls->push(['loc' => route('pictures.show', $set), 'changefreq' => 'weekly',

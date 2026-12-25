@@ -101,13 +101,16 @@ class AdControls
 
     /**
      * Pages made mainly for children never load ads (Google child-directed rules, families trust):
-     * games whose audience is kids (+ whole family) but not teens or adults, and the naats-for-children pages.
+     * games whose audience is kids (+ whole family) but not teens or adults, the naats-for-children pages and the kids stories.
      */
     public static function childDirectedHere(): bool
     {
         $route = request()->route();
         if (! $route) {
             return false;
+        }
+        if (str_starts_with((string) $route->getName(), 'kids-stories.')) {
+            return true;
         }
         $game = $route->parameter('game');
         if ($game instanceof Game && OssGames::isForKids($game)) {
