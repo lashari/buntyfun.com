@@ -70,6 +70,7 @@ class SiteNav
                     [route('pictures.index'), 'Pictures to share'],
                     [route('messages.page', 'ramadan-mubarak-messages'), 'Ramadan Mubarak messages'],
                     [route('messages.page', 'eid-mubarak-messages'), 'Eid Mubarak messages'],
+                    [route('fun.show', 'eid-card-maker'), 'Eid card maker'],
                     [route('messages.page', 'good-morning-messages'), 'Good morning messages'],
                     [route('messages.page', 'good-night-messages'), 'Good night messages'],
                     [route('messages.page', 'anniversary-wishes'), 'Anniversary wishes'],

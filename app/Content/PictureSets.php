@@ -357,7 +357,7 @@ class PictureSets
             'intro' => 'Pictures for Chand Raat and the three days of Eid. In Pakistan, Eid ul-Fitr 2027 is expected around 10 March, depending on the moon.',
             'groups' => ['wishes' => 'Eid Mubarak images', 'chand' => 'Chand Raat Mubarak images', 'urdu' => 'Eid images in Urdu (عید مبارک)'],
             'tips' => ['Send Chand Raat pictures only after the moon is announced.', 'For elders, a call on Eid morning comes first. The picture can follow.', 'Put your family name on one picture and send it from the whole house.'],
-            'links' => [['Eid messages to copy', '/eid-mubarak-messages'], ['Eid card maker', '/fun/greeting-card-maker'], ['Zakat calculator', '/zakat-calculator']],
+            'links' => [['Eid messages to copy', '/eid-mubarak-messages'], ['Eid card with your name and photo', '/fun/eid-card-maker'], ['Zakat calculator', '/zakat-calculator']],
             'items' => [
                 ['family-eid', 'wishes', 'en', 'Eid Mubarak', 'From our home to yours: joy, sweets and a door that is always open.'],
                 ['accept-from-us', 'wishes', 'en', 'Eid Mubarak', 'May Allah accept it from us and from you.'],

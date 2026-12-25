@@ -121,6 +121,12 @@ class FunPagesTest extends TestCase
         Carbon::setTestNow();
     }
 
+    public function test_eid_card_maker(): void
+    {
+        $this->get('/fun/eid-card-maker')->assertOk()->assertSee('eidCard(', false)->assertSee('عید مبارک');
+        $this->get('/pictures/eid-mubarak-images')->assertOk()->assertSee('/fun/eid-card-maker', false);
+    }
+
     public function test_ramadan_bingo_and_planner(): void
     {
         foreach (\App\Content\RamadanDeeds::SETS as $k => [, $deeds]) {

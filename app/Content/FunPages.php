@@ -109,6 +109,16 @@ class FunPages
             'faq' => [['How do you play Ramadan bingo?', 'Do the good deed in a square, then tick it. Five ticked squares in a row, column or diagonal is a bingo. A full card is the big win.'], ['Are the bingo cards free to print?', 'Yes, for home, school and mosque classes. There is no sign-up.'], ['What age is it for?', 'The kids card suits about 5 to 11 years. The family card works for everyone at one table, and the third card is for friends and colleagues.'], ['Is it gambling?', 'No. There is no money, no stake and no luck in winning. It is a checklist of good deeds that looks like a game.']],
             'links' => [['Ramadan planner', '/fun/ramadan-planner'], ['Ramadan quiz', '/quizzes/ramadan-quiz'], ['99 Names of Allah', '/99-names-of-allah'], ['Sehri and iftar times', '/ramadan-calendar']],
         ],
+        'eid-card-maker' => [
+            'group' => 'make', 'type' => 'tool', 'partial' => 'eid-card', 'urdu' => true, 'emoji' => '🌙', 'name' => 'Eid Card Maker', 'sub' => 'Your name and photo on the card',
+            'h1' => 'Eid Card Maker with Name and Photo',
+            'title' => 'Eid Card Maker with Name and Photo, Free Online 2027 | BuntyFun',
+            'description' => 'Make a free Eid Mubarak card with your name and photo. Six designs, English or Urdu wishes, square or WhatsApp status size. No sign-up.',
+            'intro' => 'Add a photo and it sits inside a golden moon. Write a name, choose a wish in English or Urdu, then save the card or share it. Your photo never leaves your phone.',
+            'tips' => ['A family photo works best when the faces are close together. Use Zoom to fill the circle.', 'Put the name of the person you are sending it to. It feels very different from a forwarded picture.', 'Choose "WhatsApp status" for a full-screen card and "Square" for chats and posts.', 'Send Chand Raat cards only after the moon is announced.'],
+            'faq' => [['Is the Eid card maker free?', 'Yes. There is no sign-up and no limit. A small buntyfun.com line is at the bottom of the card.'], ['Is my photo uploaded?', 'No. The card is put together on your own device and nothing is sent to us.'], ['Can I write in Urdu?', 'Yes. Choose an Urdu greeting, or type any name or message in Urdu.'], ['When is Eid in 2027?', 'In Pakistan, Eid ul-Fitr is expected around 10 March 2027 and Eid ul-Adha around 17 May 2027. Both depend on the moon.']],
+            'links' => [['Eid Mubarak images', '/pictures/eid-mubarak-images'], ['Eid messages to copy', '/eid-mubarak-messages'], ['Name DP maker', '/fun/name-dp-maker'], ['Birthday cake with name', '/fun/birthday-cake-with-name']],
+        ],
         'new-year-card-maker' => [
             'group' => 'make', 'type' => 'tool', 'partial' => 'card', 'emoji' => '🎆', 'name' => 'New Year Card Maker', 'sub' => 'Add a name, download the picture',
             'h1' => 'Happy New Year 2027 Card Maker',
