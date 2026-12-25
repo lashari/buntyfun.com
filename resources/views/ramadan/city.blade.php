@@ -24,6 +24,23 @@
         </div>
         <p class="mt-3 text-sm text-slate-600">Calculated times: Fajr at 18° (University of Islamic Sciences, Karachi) and sunset. Stop eating a few minutes early to be safe, and follow your local mosque if its timetable differs. Day 30 is needed only if Eid is not announced on the evening of day 29.</p>
         <div class="no-print">
+            <h2 class="mt-10 text-lg font-bold">How the fast changes in {{ $c['name'] }}</h2>
+            <p class="mt-2 leading-relaxed text-slate-700">The first fast is about {{ Ramadan::length($compare['first']) }} long, from the end of sehri to iftar. By day 30 it is {{ Ramadan::length($compare['last']) }}, because the days grow longer towards March. Sehri ends earlier and iftar comes later as the month goes on.</p>
+            <p class="mt-2 leading-relaxed text-slate-700">Compared with {{ $c['name'] }} on the first day, iftar is @foreach ($compare['far'] as $x){{ $loop->first ? '' : ($loop->last ? ' and ' : ', ') }}{{ $x['di'] === 0 ? 'at the same time' : Ramadan::gap($x['di']) }} in {{ $x['name'] }}@endforeach. Do not use another city's timetable.</p>
+
+            <h2 class="mt-8 text-lg font-bold">Sehri and iftar near {{ $c['name'] }}, first day</h2>
+            <div class="mt-3 overflow-x-auto rounded-xl border border-slate-200 bg-white">
+                <table class="w-full text-left text-sm">
+                    <caption class="sr-only">First day sehri and iftar in other places, compared with {{ $c['name'] }}</caption>
+                    <thead class="bg-navy-700 text-sm text-white"><tr><th class="px-2 py-2 sm:px-3" scope="col">Place</th><th class="px-2 py-2 sm:px-3" scope="col">Sehri ends</th><th class="px-2 py-2 sm:px-3" scope="col">Iftar</th></tr></thead>
+                    <tbody>
+                        @foreach ($compare['near'] as $x)
+                            <tr class="border-t border-slate-100"><th class="px-2 py-2 sm:px-3" scope="row">{{ $x['name'] }}</th><td class="px-2 py-2 sm:px-3">{{ $x['sehri'] }} <span class="text-slate-600">({{ Ramadan::gap($x['ds']) }})</span></td><td class="px-2 py-2 sm:px-3">{{ $x['iftar'] }} <span class="text-slate-600">({{ Ramadan::gap($x['di']) }})</span></td></tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+
             <h2 class="mt-10 text-lg font-bold">Other cities</h2>
             <x-link-chips class="mt-3" :links="collect(Ramadan::CITIES)->except($city)->map(fn ($x, $k) => [route('ramadan.city', $k), $x['name']])->values()->all()" />
             <h2 class="mt-8 text-lg font-bold">Good next</h2>

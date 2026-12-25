@@ -173,8 +173,53 @@ class Ramadan
         return $out;
     }
 
+    /**
+     * How a city differs from other places on the first fast, in minutes. Plus = later than this city.
+     *
+     * @return array{near: array<int, array{name: string, sehri: string, iftar: string, ds: int, di: int}>, far: array<int, array{name: string, ds: int, di: int}>, first: int, last: int}
+     */
+    public static function compare(string $city): array
+    {
+        $minutes = function (string $times, int $roza): array {
+            $i = (int) CarbonImmutable::parse(self::TIMES_FROM)->diffInDays(CarbonImmutable::parse(self::START)) + $roza - 1;
+
+            return array_map('intval', explode('-', explode(' ', $times)[$i]));
+        };
+        [$s, $f] = $minutes(self::CITIES[$city]['times'], 1);
+        $row = function (array $c) use ($minutes, $s, $f) {
+            [$cs, $cf] = $minutes($c['times'], 1);
+
+            return ['name' => $c['name'], 'sehri' => self::clock($cs), 'iftar' => self::clock($cf), 'ds' => $cs - $s, 'di' => $cf - $f];
+        };
+
+        $province = collect(self::provinces())->first(fn ($cities) => isset($cities[$city]));
+        // Islamabad is its own territory: its neighbours are the towns of north Punjab.
+        if (count($province) === 1) {
+            $province = collect(self::provinces()['Punjab'])->only(['rawalpindi', 'murree', 'attock', 'chakwal', 'jhelum'])->all();
+        }
+        [$ls, $lf] = $minutes(self::CITIES[$city]['times'], 30);
+
+        return [
+            'near' => collect($province)->except($city)->map($row)->values()->all(),
+            'far' => collect(self::CITIES)->except($city)->only(['karachi', 'lahore', 'islamabad', 'peshawar', 'quetta'])->map($row)->values()->all(),
+            'first' => $f - $s,
+            'last' => $lf - $ls,
+        ];
+    }
+
+    /** 0 => "same time", 4 => "4 min later", -1 => "1 min earlier". */
+    public static function gap(int $minutes): string
+    {
+        return $minutes === 0 ? 'same time' : abs($minutes).' min '.($minutes > 0 ? 'later' : 'earlier');
+    }
+
+    public static function length(int $minutes): string
+    {
+        return intdiv($minutes, 60).' hours '.($minutes % 60).' minutes';
+    }
+
     public static function clock(int $minutes): string
     {
-        return sprintf('%d:%02d %s', ($minutes / 60 % 12) ?: 12, $minutes % 60, $minutes < 720 ? 'am' : 'pm');
+        return sprintf('%d:%02d %s', (intdiv($minutes, 60) % 12) ?: 12, $minutes % 60, $minutes < 720 ? 'am' : 'pm');
     }
 }

@@ -34,9 +34,12 @@ class SeasonController extends Controller
         $first = $days[0];
         $last = end($days);
 
-        return view('ramadan.city', ['city' => $city, 'c' => $c, 'days' => $days, 'meta' => self::faq([
+        $compare = Ramadan::compare($city);
+
+        return view('ramadan.city', ['city' => $city, 'c' => $c, 'days' => $days, 'compare' => $compare, 'meta' => self::faq([
             ["What is the sehri time in {$c['name']} on the first day of Ramadan 2027?", "On {$first['date']->format('l j F Y')} sehri ends at {$first['sehri']} in {$c['name']}, when Fajr begins."],
             ["What is the first iftar time in {$c['name']}?", "Iftar on {$first['date']->format('j F')} is at {$first['iftar']}. By {$last['date']->format('j F')} it moves to {$last['iftar']}."],
+            ["How long is the fast in {$c['name']} in Ramadan 2027?", 'About '.Ramadan::length($compare['first']).' on the first day and '.Ramadan::length($compare['last']).' on day 30, from the end of sehri to iftar.'],
         ])]);
     }
 
