@@ -109,4 +109,21 @@ class SeasonPagesTest extends TestCase
         $this->assertCount(5, array_filter($items, fn ($i) => $i[6]));
         $this->get('/quotes')->assertOk()->assertSee(route('pictures.show', 'quaid-e-azam-quotes'), false);
     }
+
+    public function test_city_page_compares_nearby_towns_and_the_length_of_the_fast(): void
+    {
+        // Lahore 5:27 am / 5:44 pm on the first fast; Kasur 5:27 / 5:45; Karachi iftar 6:23 pm.
+        $this->get('/ramadan-calendar/lahore')->assertOk()
+            ->assertSee('12 hours 17 minutes')
+            ->assertSee('39 min later in Karachi')
+            ->assertSeeInOrder(['Kasur', '5:27 am', '(same time)', '5:45 pm', '(1 min later)']);
+
+        foreach (array_keys(Ramadan::CITIES) as $city) {
+            $c = Ramadan::compare($city);
+            $this->assertNotEmpty($c['near'], $city);
+            $this->assertNotContains(Ramadan::CITIES[$city]['name'], array_column([...$c['near'], ...$c['far']], 'name'));
+            $this->assertGreaterThan($c['first'], $c['last'], $city);
+            $this->get("/ramadan-calendar/$city")->assertOk()->assertSee('How the fast changes in');
+        }
+    }
 }

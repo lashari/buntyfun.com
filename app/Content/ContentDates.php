@@ -29,7 +29,7 @@ class ContentDates
         'pictures/quaid-e-azam-quotes' => '2026-12-23',
         'pictures/*' => '2026-12-22',
         'ramadan-calendar' => '2026-12-23',
-        'ramadan-calendar/*' => '2026-12-23',
+        'ramadan-calendar/*' => '2026-12-25',
         'sehri-iftar-dua' => '2026-12-22',
         'zakat-calculator' => '2026-12-22',
         'wallpapers' => '2026-11-25',
