@@ -107,7 +107,40 @@ class FunPages
             'intro' => 'Each square is a small good deed. Do it, tick it, and finish five in a row for a bingo. Play on your phone or print a different card for every child.',
             'tips' => ['Give the card a week, not a day. One or two squares a day is enough.', 'Teachers: choose 30 cards and every child gets a different one.', 'Let the winner choose the next iftar dessert.', 'Read the squares together first, so small children know what each one means.'],
             'faq' => [['How do you play Ramadan bingo?', 'Do the good deed in a square, then tick it. Five ticked squares in a row, column or diagonal is a bingo. A full card is the big win.'], ['Are the bingo cards free to print?', 'Yes, for home, school and mosque classes. There is no sign-up.'], ['What age is it for?', 'The kids card suits about 5 to 11 years. The family card works for everyone at one table, and the third card is for friends and colleagues.'], ['Is it gambling?', 'No. There is no money, no stake and no luck in winning. It is a checklist of good deeds that looks like a game.']],
-            'links' => [['Ramadan planner', '/fun/ramadan-planner'], ['Ramadan quiz', '/quizzes/ramadan-quiz'], ['99 Names of Allah', '/99-names-of-allah'], ['Sehri and iftar times', '/ramadan-calendar']],
+            'links' => [['Ramadan planner', '/fun/ramadan-planner'], ['Ramadan coloring pages', '/fun/ramadan-coloring-pages'], ['Ramadan quiz', '/quizzes/ramadan-quiz'], ['99 Names of Allah', '/99-names-of-allah'], ['Sehri and iftar times', '/ramadan-calendar']],
+        ],
+        'coloring-pages' => [
+            'group' => 'make', 'type' => 'tool', 'partial' => 'coloring', 'kids' => true, 'config' => ['sets' => ['fun', 'pakistan', 'ramadan', 'patterns']],
+            'emoji' => '🖍️', 'name' => 'Coloring Pages', 'sub' => 'Color on the phone or print',
+            'h1' => 'Coloring Pages for Kids: Color Online or Print',
+            'title' => 'Free Coloring Pages for Kids: Color Online or Print | BuntyFun',
+            'description' => 'Free coloring pages for kids: truck art, rickshaw, peacock, cat, butterfly, rocket and more. Color on your phone or print on A4. No sign-up.',
+            'intro' => 'Pick a picture, tap a color, then tap the part you want to fill. No app and no mess. If your child prefers real crayons, print the same picture on A4 paper.',
+            'tips' => ['For small parts, zoom in with two fingers and then tap.', 'Tapped the wrong place? Press Undo, or choose the eraser and tap the part again.', 'For ages 3 to 5, start with the cat, fish or rocket. They have big, simple parts.', 'Print the truck and let every child in the family design a different one.'],
+            'faq' => [['Are these coloring pages free?', 'Yes. Color online or print as many as you like for home or school. There is no sign-up.'], ['Can my child color without printing?', 'Yes. It works on a phone, tablet or computer. The colors stay in your browser, so your child can finish later.'], ['Which paper size should I use?', 'The pages are made for A4. For US Letter paper, choose "Fit to page" in the print window.'], ['Are there ads on this page?', 'No. We do not put ads on our pages for children.'], ['Can a teacher print a whole set?', 'Yes. Choose a set and press "Print the whole set". You get one picture on each page, with a line for the name.']],
+            'links' => [['Ramadan coloring pages', '/fun/ramadan-coloring-pages'], ['Urdu alphabet coloring', '/fun/urdu-alphabet-coloring'], ['Kids stories', '/kids-stories'], ['Riddles', '/fun/riddles']],
+        ],
+        'ramadan-coloring-pages' => [
+            'group' => 'make', 'type' => 'tool', 'partial' => 'coloring', 'kids' => true, 'config' => ['sets' => ['ramadan', 'patterns', 'pakistan']],
+            'emoji' => '🏮', 'name' => 'Ramadan Coloring Pages', 'sub' => 'Lantern, mosque, moon and Eid',
+            'h1' => 'Ramadan and Eid Coloring Pages',
+            'title' => 'Ramadan Coloring Pages: Free Printable, Eid Too | BuntyFun',
+            'description' => 'Free Ramadan and Eid coloring pages for kids: lantern, mosque, moon, iftar table, prayer rug, mehndi hand and Eid sheep. Color online or print.',
+            'intro' => 'A quiet activity for the hour before iftar. Choose the lantern, mosque, iftar table or another picture, then color it on the phone or print it for the whole class.',
+            'tips' => ['Print the whole set at the start of Ramadan and give one picture on some of the days.', 'Hang the finished lanterns on a string for Eid.', 'The prayer rug and mehndi hand have many small parts, so they suit older children.', 'Save a finished picture and send it to grandparents on Eid.'],
+            'faq' => [['Are the Ramadan coloring pages free to print?', 'Yes, for home, school and mosque classes. There is no sign-up.'], ['How many pictures are in the set?', 'There are eight for Ramadan and Eid: lantern, mosque, moon and stars, iftar table, prayer rug, mehndi hand, Eid gifts and Eid sheep. You will also find patterns and pictures from Pakistan here.'], ['Can children color them on a phone?', 'Yes. Tap a color, then tap a part of the picture. The colors are kept in your browser.'], ['When does Ramadan 2027 start?', 'In Pakistan it is expected on 8 or 9 February 2027, depending on the moon.']],
+            'links' => [['Ramadan bingo', '/fun/ramadan-bingo'], ['Ramadan planner', '/fun/ramadan-planner'], ['Eid card maker', '/fun/eid-card-maker'], ['All coloring pages', '/fun/coloring-pages']],
+        ],
+        'urdu-alphabet-coloring' => [
+            'group' => 'make', 'type' => 'tool', 'partial' => 'coloring', 'kids' => true, 'urdu' => true, 'config' => ['sets' => ['letters']],
+            'emoji' => '✏️', 'name' => 'Urdu Alphabet Coloring', 'sub' => 'Alif to ye, with a word each',
+            'h1' => 'Urdu Alphabet Coloring Pages',
+            'title' => 'Urdu Alphabet Coloring Pages: Alif Bay Pay, Free | BuntyFun',
+            'description' => 'Free Urdu alphabet coloring pages from alif to ye. Every letter has a word to read and color. Color online on your phone or print all 38 pages.',
+            'intro' => 'Alif, bay, pay in big letters to color. Every page has one letter and one word to read together. Color it on the phone or print the pages for home and school.',
+            'tips' => ['Say the letter and the word aloud before you start to color.', 'Give the dots a different color. It helps children see the difference between ب، پ، ت and ث.', 'One letter a day is enough. The full set takes about five weeks.', 'After coloring, ask your child to trace the letter with a finger.'],
+            'faq' => [['How many letters are there?', 'There are 38 pages, from آ to ے. Books count the Urdu letters in slightly different ways, because some count آ or ھ as separate letters and some do not.'], ['Can I print the whole Urdu alphabet?', 'Yes. Press "Print the whole set" for all 38 pages, one letter on each A4 page.'], ['Which writing style is used?', 'Nastaliq, the style of Urdu books and newspapers.'], ['Why does the word for ڑ not start with it?', 'No Urdu word starts with ڑ, so the page uses پہاڑ (mountain), which ends with it. The same goes for ھ and ے.']],
+            'links' => [['Urdu word game', '/fun/urdu-word-game'], ['Urdu paheliyan', '/fun/urdu-paheliyan'], ['Urdu kids stories', '/ur/kids-stories'], ['All coloring pages', '/fun/coloring-pages'], ['Ramadan coloring pages', '/fun/ramadan-coloring-pages']],
         ],
         'tier-list-maker' => [
             'group' => 'make', 'type' => 'tool', 'partial' => 'tier-list', 'emoji' => '🏆', 'name' => 'Tier List Maker', 'sub' => 'Rank anything from S to D',
@@ -411,7 +444,7 @@ class FunPages
     /** @return array<int, array{0: string, 1: string}> links for menus: the most searched first. */
     public static function menu(): array
     {
-        $top = ['rare-answer-game', 'tier-list-maker', 'urdu-word-game', 'complete-the-verse', 'sentence-scramble', 'word-groups', 'name-dp-maker', 'new-year-card-maker', 'urdu-paheliyan', 'truth-or-dare', 'would-you-rather', 'riddles', 'jokes', 'love-calculator', 'fancy-text-generator'];
+        $top = ['rare-answer-game', 'coloring-pages', 'tier-list-maker', 'urdu-word-game', 'complete-the-verse', 'sentence-scramble', 'word-groups', 'name-dp-maker', 'new-year-card-maker', 'urdu-paheliyan', 'truth-or-dare', 'would-you-rather', 'riddles', 'jokes', 'love-calculator', 'fancy-text-generator'];
 
         return array_map(fn ($s) => [self::url($s), self::PAGES[$s]['name']], $top);
     }
