@@ -107,4 +107,38 @@ class FunPagesTest extends TestCase
             $this->assertCount(16, array_unique(array_merge(...array_column($g, 1))), $g[0][0]);
         }
     }
+
+    public function test_rare_answer_game_shows_only_finished_games(): void
+    {
+        $sets = json_decode(file_get_contents(public_path('js/games/rare-answers.json')), true)['sets'];
+        $line = fn (int $i) => 'Rarest: '.end($sets[$i]['a'])[0];
+        Carbon::setTestNow('2026-12-26 23:00:00');
+        $this->get('/fun/rare-answer-game')->assertOk()->assertSee('How the points work')->assertDontSee('Answers from game no.');
+        Carbon::setTestNow('2026-12-28 00:30:00');
+        $this->get('/fun/rare-answer-game')->assertOk()->assertSee('Answers from game no. 2')->assertSee($line(5))->assertSee($sets[9]['q']);
+        Carbon::setTestNow('2028-01-01 12:00:00');
+        $this->get('/fun/rare-answer-game')->assertOk()->assertSee('Answers from game no.');
+        Carbon::setTestNow();
+    }
+
+    public function test_ramadan_bingo_and_planner(): void
+    {
+        foreach (\App\Content\RamadanDeeds::SETS as $k => [, $deeds]) {
+            $this->assertGreaterThanOrEqual(30, count($deeds), $k);
+            $this->assertCount(count($deeds), array_unique($deeds), $k);
+            foreach ($deeds as $d) {
+                $this->assertLessThan(40, strlen($d), $d);
+            }
+        }
+        $this->get('/fun/ramadan-bingo')->assertOk()->assertSee('Read one page of Quran');
+        $this->get('/fun/ramadan-planner')->assertOk()->assertSee('Karachi')->assertSee('printMonth()', false);
+        $this->get('/ramadan-calendar')->assertOk()->assertSee(route('fun.show', 'ramadan-planner'), false);
+        // The planner reads 30 days from either start date.
+        foreach (\App\Content\Ramadan::provinces() as $cities) {
+            foreach ($cities as $c) {
+                $this->assertGreaterThanOrEqual(31, count(explode(' ', $c['times'])), $c['name']);
+            }
+        }
+        $this->assertContains(\App\Content\Ramadan::START, ['2027-02-08', '2027-02-09'], 'the planner offers these two dates');
+    }
 }

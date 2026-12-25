@@ -44,7 +44,7 @@
             <h2 class="mt-10 text-lg font-bold">Other cities</h2>
             <x-link-chips class="mt-3" :links="collect(Ramadan::CITIES)->except($city)->map(fn ($x, $k) => [route('ramadan.city', $k), $x['name']])->values()->all()" />
             <h2 class="mt-8 text-lg font-bold">Good next</h2>
-            <x-link-chips class="mt-3" :links="[[route('ramadan.dua'), 'Sehri and iftar dua'], [route('pictures.show', 'ramadan-mubarak-images'), 'Ramadan Mubarak images'], [route('fun.show', 'ramadan-countdown'), 'Ramadan countdown'], [route('zakat'), 'Zakat calculator']]" />
+            <x-link-chips class="mt-3" :links="[[route('fun.show', 'ramadan-planner'), 'Ramadan planner with these times'], [route('ramadan.dua'), 'Sehri and iftar dua'], [route('pictures.show', 'ramadan-mubarak-images'), 'Ramadan Mubarak images'], [route('fun.show', 'ramadan-countdown'), 'Ramadan countdown'], [route('zakat'), 'Zakat calculator']]" />
         </div>
     </div>
 </x-layout>
