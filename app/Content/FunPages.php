@@ -109,6 +109,16 @@ class FunPages
             'faq' => [['How do you play Ramadan bingo?', 'Do the good deed in a square, then tick it. Five ticked squares in a row, column or diagonal is a bingo. A full card is the big win.'], ['Are the bingo cards free to print?', 'Yes, for home, school and mosque classes. There is no sign-up.'], ['What age is it for?', 'The kids card suits about 5 to 11 years. The family card works for everyone at one table, and the third card is for friends and colleagues.'], ['Is it gambling?', 'No. There is no money, no stake and no luck in winning. It is a checklist of good deeds that looks like a game.']],
             'links' => [['Ramadan planner', '/fun/ramadan-planner'], ['Ramadan quiz', '/quizzes/ramadan-quiz'], ['99 Names of Allah', '/99-names-of-allah'], ['Sehri and iftar times', '/ramadan-calendar']],
         ],
+        'tier-list-maker' => [
+            'group' => 'make', 'type' => 'tool', 'partial' => 'tier-list', 'emoji' => '🏆', 'name' => 'Tier List Maker', 'sub' => 'Rank anything from S to D',
+            'h1' => 'Tier List Maker',
+            'title' => 'Tier List Maker: Free Online, Text or Pictures | BuntyFun',
+            'description' => 'Make a tier list free, with no sign-up. Start with Pakistani food, fast food, dramas or cricketers, or use a blank template with your own text.',
+            'intro' => 'Pick a ready list or start blank. Tap an item, choose its row, and the next one comes up by itself. Then save the picture or send your friends the link and see who disagrees.',
+            'tips' => ['Keep S for two or three items. If everything is S, nothing is.', 'On a computer you can drag the items. Drop one on another to put it in front.', 'Playing with friends? Everyone ranks the same list, then compare the pictures.', 'Tap "Rename rows" for your own labels, such as "Every day" and "Never again".'],
+            'faq' => [['What does S mean in a tier list?', 'S is the top row, above A. It comes from video game rankings and is often read as "super" or "special".'], ['Can I make a tier list with only text?', 'Yes. Choose "Blank", type your items with commas between them, and press Add.'], ['Can I use my own pictures?', 'Yes. They stay on your device and are not uploaded. They appear in the picture you save.'], ['Will my tier list be saved?', 'Yes, in this browser. Each list is kept until you press "Start again" or clear your browser data.'], ['Who decides the ranking?', 'You do. The ready lists come in no special order, and nothing you rank is sent to us.']],
+            'links' => [['Would you rather', '/fun/would-you-rather'], ['Rare answer game', '/fun/rare-answer-game'], ['Cricket quiz', '/quizzes/cricket-quiz'], ['Truth or dare', '/fun/truth-or-dare']],
+        ],
         'eid-card-maker' => [
             'group' => 'make', 'type' => 'tool', 'partial' => 'eid-card', 'urdu' => true, 'emoji' => '🌙', 'name' => 'Eid Card Maker', 'sub' => 'Your name and photo on the card',
             'h1' => 'Eid Card Maker with Name and Photo',
@@ -401,7 +411,7 @@ class FunPages
     /** @return array<int, array{0: string, 1: string}> links for menus: the most searched first. */
     public static function menu(): array
     {
-        $top = ['rare-answer-game', 'urdu-word-game', 'complete-the-verse', 'sentence-scramble', 'word-groups', 'name-dp-maker', 'new-year-card-maker', 'urdu-paheliyan', 'truth-or-dare', 'would-you-rather', 'riddles', 'jokes', 'love-calculator', 'fancy-text-generator'];
+        $top = ['rare-answer-game', 'tier-list-maker', 'urdu-word-game', 'complete-the-verse', 'sentence-scramble', 'word-groups', 'name-dp-maker', 'new-year-card-maker', 'urdu-paheliyan', 'truth-or-dare', 'would-you-rather', 'riddles', 'jokes', 'love-calculator', 'fancy-text-generator'];
 
         return array_map(fn ($s) => [self::url($s), self::PAGES[$s]['name']], $top);
     }
