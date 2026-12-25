@@ -19,6 +19,16 @@ class FunPages
 
     public const PAGES = [
         // Daily word games (12-22-2026): puzzles in DailyGames, one shared helper in fun/tools/_daily.
+        'rare-answer-game' => [
+            'group' => 'daily', 'type' => 'tool', 'partial' => 'rare', 'emoji' => '💎', 'name' => 'Rare Answer Game', 'sub' => 'The rarer your answer, the more points',
+            'h1' => 'Rare Answer Game: Daily Trivia Where Rare Wins',
+            'title' => 'Rare Answer Game: Free Daily Trivia + Unlimited | BuntyFun',
+            'description' => 'Five questions a day. Give one correct answer to each: the rarer it is, the more points you get. Unlimited practice rounds, free, no sign-up.',
+            'intro' => 'Everyone can name a country in Africa. Can you name one that nobody else thinks of? Five questions, one answer each, and the rarest correct answer scores highest.',
+            'tips' => ['Your first idea is usually everyone\'s first idea. Wait two seconds for the second one.', 'A safe answer beats no answer. If the clock is low, lock in what you have.', 'Small spelling mistakes are fine, and so are common other names, such as Burma for Myanmar.', 'If an answer is refused you can try again until the time is up.'],
+            'faq' => [['Is this a game like Krillion?', 'It is the same kind of game: trivia where uncommon answers score more. BuntyFun made its own version, with its own questions and points, and is not connected with Krillion.'], ['Can I play more than once a day?', 'Yes. The daily game is the same for everyone and counts for your streak. Practice rounds are unlimited and free.'], ['How do you know which answer is rare?', 'We look at how often each answer\'s English Wikipedia page is opened on a typical day. Fewer visits means more points.'], ['Which topics are in the game?', 'Countries and capitals, Pakistan, cricket, the Islamic world, food, animals, science, history, music and sport.'], ['Can I turn off the clock?', 'Yes. Tick "Play without the 30-second clock" before you start.']],
+            'links' => [['Word groups', '/fun/word-groups'], ['Flag challenge', '/games/flag-challenge'], ['Capital challenge', '/games/capital-challenge'], ['Daily trivia', '/games/daily-trivia']],
+        ],
         'urdu-word-game' => [
             'group' => 'daily', 'type' => 'tool', 'partial' => 'urdu-word', 'urdu' => true, 'emoji' => '🟩', 'name' => 'Urdu Word Game', 'sub' => 'اردو لفظ: guess today\'s word',
             'h1' => 'Daily Urdu Word Game',
@@ -78,6 +88,36 @@ class FunPages
             'tips' => ['Look for the odd words first. They belong to the hardest group.', 'If five words fit one group, one of them belongs somewhere else.', '"One away" means three of your four words are right.'],
             'faq' => [['How many mistakes can I make?', 'The game ends at the fourth mistake and then shows all the groups.'], ['Can I play more than one puzzle a day?', 'Yes. Practice rounds are unlimited, and only the daily puzzle counts for your streak.']],
             'links' => [['Sentence scramble', '/fun/sentence-scramble'], ['Word search', '/games/word-search'], ['Daily word', '/games/daily-word']],
+        ],
+        'ramadan-planner' => [
+            'group' => 'make', 'type' => 'tool', 'partial' => 'ramadan-planner', 'emoji' => '🗓️', 'name' => 'Ramadan Planner', 'sub' => 'Print it or tick it on your phone',
+            'h1' => 'Ramadan Planner 2027',
+            'title' => 'Ramadan Planner 2027: Free Printable PDF + Tracker | BuntyFun',
+            'description' => 'Free Ramadan 2027 planner with sehri and iftar times for your city. Track fasts, prayers, Quran and charity on your phone, or print it as a PDF.',
+            'intro' => 'One month, planned in a minute. Pick your city, then print the whole month on one page or tick each day on your phone.',
+            'tips' => ['Put the month page on the fridge, where the whole family sees it.', 'To finish the Quran in 30 days, read about 4 pages after each of the five prayers.', 'Pick one habit that you want to keep after Eid, and write it in the goal line.', 'Missed a fast because of illness, travel or your period? Leave the box empty, so you know how many to make up later.'],
+            'faq' => [['How do I save the planner as a PDF?', 'Press a print button, then choose "Save as PDF" as the printer. On a phone, open the preview and use Share or Save.'], ['Is the Ramadan planner free?', 'Yes. There is no sign-up, no email and no watermark over the page.'], ['When does Ramadan 2027 start?', 'In Pakistan it is expected on 8 or 9 February 2027, depending on the moon. You can choose either date in the planner.'], ['Can I use it outside Pakistan?', 'Yes. Choose "No times" and the planner prints without sehri and iftar times.']],
+            'links' => [['Ramadan bingo', '/fun/ramadan-bingo'], ['Sehri and iftar times by city', '/ramadan-calendar'], ['Sehri and iftar dua', '/sehri-iftar-dua'], ['Ramadan countdown', '/fun/ramadan-countdown']],
+        ],
+        'ramadan-bingo' => [
+            'group' => 'make', 'type' => 'tool', 'partial' => 'ramadan-bingo', 'emoji' => '🌙', 'name' => 'Ramadan Bingo', 'sub' => 'Good deed cards to play or print',
+            'h1' => 'Ramadan Bingo: Good Deeds Game',
+            'title' => 'Ramadan Bingo: Free Printable Cards for Kids & Family | BuntyFun',
+            'description' => 'Free Ramadan bingo cards with good deeds for kids, families and friends. Play on your phone or print up to 30 different cards as a PDF.',
+            'intro' => 'Each square is a small good deed. Do it, tick it, and finish five in a row for a bingo. Play on your phone or print a different card for every child.',
+            'tips' => ['Give the card a week, not a day. One or two squares a day is enough.', 'Teachers: choose 30 cards and every child gets a different one.', 'Let the winner choose the next iftar dessert.', 'Read the squares together first, so small children know what each one means.'],
+            'faq' => [['How do you play Ramadan bingo?', 'Do the good deed in a square, then tick it. Five ticked squares in a row, column or diagonal is a bingo. A full card is the big win.'], ['Are the bingo cards free to print?', 'Yes, for home, school and mosque classes. There is no sign-up.'], ['What age is it for?', 'The kids card suits about 5 to 11 years. The family card works for everyone at one table, and the third card is for friends and colleagues.'], ['Is it gambling?', 'No. There is no money, no stake and no luck in winning. It is a checklist of good deeds that looks like a game.']],
+            'links' => [['Ramadan planner', '/fun/ramadan-planner'], ['Ramadan quiz', '/quizzes/ramadan-quiz'], ['99 Names of Allah', '/99-names-of-allah'], ['Sehri and iftar times', '/ramadan-calendar']],
+        ],
+        'eid-card-maker' => [
+            'group' => 'make', 'type' => 'tool', 'partial' => 'eid-card', 'urdu' => true, 'emoji' => '🌙', 'name' => 'Eid Card Maker', 'sub' => 'Your name and photo on the card',
+            'h1' => 'Eid Card Maker with Name and Photo',
+            'title' => 'Eid Card Maker with Name and Photo, Free Online 2027 | BuntyFun',
+            'description' => 'Make a free Eid Mubarak card with your name and photo. Six designs, English or Urdu wishes, square or WhatsApp status size. No sign-up.',
+            'intro' => 'Add a photo and it sits inside a golden moon. Write a name, choose a wish in English or Urdu, then save the card or share it. Your photo never leaves your phone.',
+            'tips' => ['A family photo works best when the faces are close together. Use Zoom to fill the circle.', 'Put the name of the person you are sending it to. It feels very different from a forwarded picture.', 'Choose "WhatsApp status" for a full-screen card and "Square" for chats and posts.', 'Send Chand Raat cards only after the moon is announced.'],
+            'faq' => [['Is the Eid card maker free?', 'Yes. There is no sign-up and no limit. A small buntyfun.com line is at the bottom of the card.'], ['Is my photo uploaded?', 'No. The card is put together on your own device and nothing is sent to us.'], ['Can I write in Urdu?', 'Yes. Choose an Urdu greeting, or type any name or message in Urdu.'], ['When is Eid in 2027?', 'In Pakistan, Eid ul-Fitr is expected around 10 March 2027 and Eid ul-Adha around 17 May 2027. Both depend on the moon.']],
+            'links' => [['Eid Mubarak images', '/pictures/eid-mubarak-images'], ['Eid messages to copy', '/eid-mubarak-messages'], ['Name DP maker', '/fun/name-dp-maker'], ['Birthday cake with name', '/fun/birthday-cake-with-name']],
         ],
         'new-year-card-maker' => [
             'group' => 'make', 'type' => 'tool', 'partial' => 'card', 'emoji' => '🎆', 'name' => 'New Year Card Maker', 'sub' => 'Add a name, download the picture',
@@ -224,7 +264,7 @@ class FunPages
             'intro' => 'In Pakistan the first fast is expected on Monday 8 or Tuesday 9 February 2027. The final date depends on the moon and is announced the evening before.',
             'tips' => ['Make up any fasts left from last Ramadan while there is still time.', 'Move your bedtime and breakfast a little earlier in the last two weeks.', 'Write down three duas you want to make every day of the month.'],
             'faq' => [['When does Ramadan 2027 start in Pakistan?', 'It is expected on 8 or 9 February 2027. The Ruet-e-Hilal Committee announces the date after looking for the moon.'], ['When is Eid ul-Fitr 2027?', 'It is expected around Wednesday 10 March 2027, also depending on the moon.'], ['Why does the date change every year?', 'The Islamic year follows the moon and is about 11 days shorter than the solar year, so Ramadan comes earlier each year.']],
-            'links' => [['Sehri and iftar times by city', '/ramadan-calendar'], ['Ramadan Mubarak images', '/pictures/ramadan-mubarak-images'], ['Sehri and iftar dua', '/sehri-iftar-dua']],
+            'links' => [['Sehri and iftar times by city', '/ramadan-calendar'], ['Ramadan planner', '/fun/ramadan-planner'], ['Ramadan bingo', '/fun/ramadan-bingo'], ['Ramadan Mubarak images', '/pictures/ramadan-mubarak-images'], ['Sehri and iftar dua', '/sehri-iftar-dua']],
         ],
         'new-year-countdown' => [
             'group' => 'tools', 'type' => 'tool', 'partial' => 'countdown', 'emoji' => '⏳', 'name' => 'New Year Countdown', 'sub' => 'Live clock and fireworks',
@@ -353,7 +393,7 @@ class FunPages
         $newYear = $now->month >= 11 || ($now->month === 1 && $now->day <= 7);
         $order = array_merge($newYear ? ['new-year-card-maker', 'new-year-countdown'] : ['greeting-card-maker', 'wallpaper-maker'],
             // Shab e Meraj 2027 takes one place until the night has passed.
-            ['name-dp-maker', 'urdu-paheliyan', 'urdu-word-game', $now->format('Y-m-d') <= '2027-01-06' ? 'shab-e-meraj' : 'sentence-scramble', 'word-groups', 'truth-or-dare']);
+            ['name-dp-maker', 'urdu-paheliyan', 'urdu-word-game', $now->format('Y-m-d') <= '2027-01-06' ? 'shab-e-meraj' : 'sentence-scramble', 'rare-answer-game', 'truth-or-dare']);
 
         return array_replace(array_flip($order), array_intersect_key(self::PAGES, array_flip($order)));
     }
@@ -361,7 +401,7 @@ class FunPages
     /** @return array<int, array{0: string, 1: string}> links for menus: the most searched first. */
     public static function menu(): array
     {
-        $top = ['urdu-word-game', 'complete-the-verse', 'sentence-scramble', 'word-groups', 'name-dp-maker', 'new-year-card-maker', 'urdu-paheliyan', 'truth-or-dare', 'would-you-rather', 'riddles', 'jokes', 'love-calculator', 'fancy-text-generator'];
+        $top = ['rare-answer-game', 'urdu-word-game', 'complete-the-verse', 'sentence-scramble', 'word-groups', 'name-dp-maker', 'new-year-card-maker', 'urdu-paheliyan', 'truth-or-dare', 'would-you-rather', 'riddles', 'jokes', 'love-calculator', 'fancy-text-generator'];
 
         return array_map(fn ($s) => [self::url($s), self::PAGES[$s]['name']], $top);
     }

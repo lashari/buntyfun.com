@@ -69,7 +69,7 @@ class GameGroups
                 'daily-trivia' => 'Five questions with explanations and a streak.',
                 'daily-brain-challenge' => 'One riddle, with the answer explained.',
             ],
-            'more' => ['urdu-word-game', 'complete-the-verse', 'sentence-scramble', 'urdu-sentence-game', 'finish-the-proverb', 'word-groups'],
+            'more' => ['rare-answer-game', 'urdu-word-game', 'complete-the-verse', 'sentence-scramble', 'urdu-sentence-game', 'finish-the-proverb', 'word-groups'],
         ],
     ];
 

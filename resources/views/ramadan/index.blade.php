@@ -37,6 +37,6 @@
             <p>Followers of Fiqh Jafria usually break the fast some minutes after sunset. Please use your own timetable.</p>
         </section>
         <h2 class="mt-10 text-lg font-bold">Good next</h2>
-        <x-link-chips class="mt-3" :links="[[route('fun.show', 'ramadan-countdown'), 'Ramadan countdown'], [route('ramadan.dua'), 'Sehri and iftar dua'], [route('pictures.show', 'ramadan-mubarak-images'), 'Ramadan Mubarak images'], [route('messages.page', 'ramadan-mubarak-messages'), 'Ramadan messages'], [route('zakat'), 'Zakat calculator'], [route('islamic.calendar'), 'Islamic calendar']]" />
+        <x-link-chips class="mt-3" :links="[[route('fun.show', 'ramadan-planner'), 'Ramadan planner'], [route('fun.show', 'ramadan-bingo'), 'Ramadan bingo'], [route('fun.show', 'ramadan-countdown'), 'Ramadan countdown'], [route('ramadan.dua'), 'Sehri and iftar dua'], [route('pictures.show', 'ramadan-mubarak-images'), 'Ramadan Mubarak images'], [route('messages.page', 'ramadan-mubarak-messages'), 'Ramadan messages'], [route('zakat'), 'Zakat calculator'], [route('islamic.calendar'), 'Islamic calendar']]" />
     </div>
 </x-layout>

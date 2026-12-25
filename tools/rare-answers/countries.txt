@@ -1,0 +1,195 @@
+Algeria:F:Algiers:
+Angola:F:Luanda:
+Benin:F:Porto-Novo|Cotonou:
+Botswana:F:Gaborone:L
+Burkina Faso:F:Ouagadougou:L
+Burundi:F:Gitega:L
+Cabo Verde|Cape Verde>Cape Verde:F:Praia:I
+Cameroon:F:Yaounde>Yaoundé:
+Central African Republic|CAR:F:Bangui:L
+Chad:F:N'Djamena|Ndjamena>N'Djamena:L
+Comoros:F:Moroni>Moroni, Comoros:I
+Democratic Republic of the Congo|DR Congo|DRC|Congo Kinshasa:F:Kinshasa:
+Republic of the Congo|Congo|Congo Brazzaville:F:Brazzaville:
+Djibouti:F:Djibouti|Djibouti City>Djibouti City:
+Egypt:F:Cairo:
+Equatorial Guinea:F:Malabo|Ciudad de la Paz:
+Eritrea:F:Asmara:
+Eswatini|Swaziland:F:Mbabane|Lobamba:L
+Ethiopia:F:Addis Ababa:L
+Gabon:F:Libreville:
+Gambia|The Gambia>The Gambia:F:Banjul:
+Ghana:F:Accra:
+Guinea:F:Conakry:
+Guinea-Bissau:F:Bissau:
+Ivory Coast|Cote d'Ivoire:F:Yamoussoukro|Abidjan:
+Kenya:F:Nairobi:
+Lesotho:F:Maseru:L
+Liberia:F:Monrovia:
+Libya:F:Tripoli>Tripoli, Libya:
+Madagascar:F:Antananarivo:I
+Malawi:F:Lilongwe:L
+Mali:F:Bamako:L
+Mauritania:F:Nouakchott:
+Mauritius:F:Port Louis:I
+Morocco:F:Rabat:
+Mozambique:F:Maputo:
+Namibia:F:Windhoek:
+Niger:F:Niamey:L
+Nigeria:F:Abuja:
+Rwanda:F:Kigali:L
+Sao Tome and Principe|Sao Tome>São Tomé and Príncipe:F:Sao Tome>São Tomé:I
+Senegal:F:Dakar:
+Seychelles:F:Victoria>Victoria, Seychelles:I
+Sierra Leone:F:Freetown:
+Somalia:F:Mogadishu:
+South Africa:F:Pretoria|Cape Town|Bloemfontein:
+South Sudan:F:Juba:L
+Sudan:F:Khartoum:
+Tanzania:F:Dodoma:
+Togo:F:Lome>Lomé:
+Tunisia:F:Tunis:
+Uganda:F:Kampala:L
+Zambia:F:Lusaka:L
+Zimbabwe:F:Harare:L
+Afghanistan:A:Kabul:L
+Armenia:A:Yerevan:L
+Azerbaijan:A:Baku:L
+Bahrain:A:Manama:I
+Bangladesh:A:Dhaka:
+Bhutan:A:Thimphu:L
+Brunei:A:Bandar Seri Begawan:
+Cambodia:A:Phnom Penh:
+China:A:Beijing:
+Cyprus:A:Nicosia:I
+Georgia>Georgia (country):A:Tbilisi:
+India:A:New Delhi|Delhi:
+Indonesia:A:Jakarta:I
+Iran:A:Tehran:
+Iraq:A:Baghdad:
+Israel:A:-:
+Japan:A:Tokyo:I
+Jordan:A:Amman:
+Kazakhstan:A:Astana|Nur-Sultan:L
+Kuwait:A:Kuwait City:
+Kyrgyzstan:A:Bishkek:L
+Laos:A:Vientiane:L
+Lebanon:A:Beirut:
+Malaysia:A:Kuala Lumpur|KL:
+Maldives:A:Male>Malé:I
+Mongolia:A:Ulaanbaatar|Ulan Bator:L
+Myanmar|Burma:A:Naypyidaw|Nay Pyi Taw:
+Nepal:A:Kathmandu:L
+North Korea:A:Pyongyang:
+Oman:A:Muscat:
+Pakistan:A:Islamabad:
+Palestine|State of Palestine:A:-:
+Philippines:A:Manila:I
+Qatar:A:Doha:
+Saudi Arabia|KSA:A:Riyadh:
+Singapore:A:Singapore:I
+South Korea|Korea:A:Seoul:
+Sri Lanka:A:Colombo|Sri Jayawardenepura Kotte|Kotte>Sri Jayawardenepura Kotte:I
+Syria:A:Damascus:
+Tajikistan:A:Dushanbe:L
+Thailand:A:Bangkok:
+Timor-Leste|East Timor:A:Dili:I
+Turkey|Turkiye:A:Ankara:
+Turkmenistan:A:Ashgabat:L
+United Arab Emirates|UAE|Emirates:A:Abu Dhabi:
+Uzbekistan:A:Tashkent:L
+Vietnam:A:Hanoi:
+Yemen:A:Sanaa|Aden:
+Albania:E:Tirana:
+Andorra:E:Andorra la Vella:L
+Austria:E:Vienna:L
+Belarus:E:Minsk:L
+Belgium:E:Brussels:
+Bosnia and Herzegovina|Bosnia:E:Sarajevo:
+Bulgaria:E:Sofia:
+Croatia:E:Zagreb:
+Czech Republic|Czechia:E:Prague:L
+Denmark:E:Copenhagen:
+Estonia:E:Tallinn:
+Finland:E:Helsinki:
+France:E:Paris:
+Germany:E:Berlin:
+Greece:E:Athens:
+Hungary:E:Budapest:L
+Iceland:E:Reykjavik>Reykjavík:I
+Ireland|Republic of Ireland>Republic of Ireland:E:Dublin:I
+Italy:E:Rome:
+Latvia:E:Riga:
+Liechtenstein:E:Vaduz:L
+Lithuania:E:Vilnius:
+Luxembourg:E:Luxembourg|Luxembourg City>Luxembourg City:L
+Malta:E:Valletta:I
+Moldova:E:Chisinau>Chișinău:L
+Monaco:E:Monaco:
+Montenegro:E:Podgorica:
+Netherlands|Holland:E:Amsterdam:
+North Macedonia|Macedonia:E:Skopje:L
+Norway:E:Oslo:
+Poland:E:Warsaw:
+Portugal:E:Lisbon:
+Romania:E:Bucharest:
+Russia:E:Moscow:
+San Marino:E:San Marino>City of San Marino:L
+Serbia:E:Belgrade:L
+Slovakia:E:Bratislava:L
+Slovenia:E:Ljubljana:
+Spain:E:Madrid:
+Sweden:E:Stockholm:
+Switzerland:E:Bern|Berne:L
+Ukraine:E:Kyiv|Kiev:
+United Kingdom|UK|Britain|Great Britain:E:London:I
+Vatican City|Vatican|Holy See:E:Vatican City:L
+Antigua and Barbuda|Antigua:N:St. John's|Saint John's>St. John's, Antigua and Barbuda:I
+Bahamas|The Bahamas>The Bahamas:N:Nassau>Nassau, Bahamas:I
+Barbados:N:Bridgetown:I
+Belize:N:Belmopan:
+Canada:N:Ottawa:
+Costa Rica:N:San Jose>San José, Costa Rica:
+Cuba:N:Havana:I
+Dominica:N:Roseau:I
+Dominican Republic:N:Santo Domingo:I
+El Salvador:N:San Salvador:
+Grenada:N:St. George's|Saint George's>St. George's, Grenada:I
+Guatemala:N:Guatemala City:
+Haiti:N:Port-au-Prince:I
+Honduras:N:Tegucigalpa:
+Jamaica:N:Kingston>Kingston, Jamaica:I
+Mexico:N:Mexico City:
+Nicaragua:N:Managua:
+Panama:N:Panama City>Panama City:
+Saint Kitts and Nevis|St Kitts:N:Basseterre:I
+Saint Lucia|St Lucia:N:Castries:I
+Saint Vincent and the Grenadines|St Vincent and the Grenadines|St Vincent|Saint Vincent:N:Kingstown:I
+Trinidad and Tobago|Trinidad:N:Port of Spain:I
+United States|USA|US|America|United States of America:N:Washington, D.C.|Washington DC|Washington:
+Argentina:S:Buenos Aires:
+Bolivia:S:Sucre|La Paz:L
+Brazil:S:Brasilia>Brasília:
+Chile:S:Santiago:
+Colombia:S:Bogota>Bogotá:
+Ecuador:S:Quito:
+Guyana:S:Georgetown>Georgetown, Guyana:
+Paraguay:S:Asuncion>Asunción:L
+Peru:S:Lima:
+Suriname:S:Paramaribo:
+Uruguay:S:Montevideo:
+Venezuela:S:Caracas:
+Australia:O:Canberra:
+Fiji:O:Suva:I
+Kiribati:O:Tarawa|South Tarawa>South Tarawa:I
+Marshall Islands:O:Majuro:I
+Micronesia|Federated States of Micronesia>Federated States of Micronesia:O:Palikir:I
+Nauru:O:Yaren>Yaren District:I
+New Zealand:O:Wellington:I
+Palau:O:Ngerulmud:I
+Papua New Guinea|PNG:O:Port Moresby:I
+Samoa:O:Apia:I
+Solomon Islands:O:Honiara:I
+Tonga:O:Nuku'alofa|Nukualofa>Nukuʻalofa:I
+Tuvalu:O:Funafuti:I
+Vanuatu:O:Port Vila:I
