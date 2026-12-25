@@ -101,7 +101,8 @@ class AdControls
 
     /**
      * Pages made mainly for children never load ads (Google child-directed rules, families trust):
-     * games whose audience is kids (+ whole family) but not teens or adults, the naats-for-children pages and the kids stories.
+     * games whose audience is kids (+ whole family) but not teens or adults, the naats-for-children pages, the kids stories,
+     * and fun pages marked 'kids'.
      */
     public static function childDirectedHere(): bool
     {
@@ -118,6 +119,10 @@ class AdControls
         }
         $naat = $route->parameter('naat');
         if ($naat instanceof Naat && $naat->category === 'kids') {
+            return true;
+        }
+
+        if ($route->getName() === 'fun.show' && (\App\Content\FunPages::PAGES[$route->parameter('page')]['kids'] ?? false)) {
             return true;
         }
 

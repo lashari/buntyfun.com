@@ -131,6 +131,16 @@ class FunPagesTest extends TestCase
         $this->get('/fun/tier-list-maker')->assertOk()->assertSee('tierList(', false)->assertSee('Pakistani dramas');
     }
 
+    public function test_coloring_pages(): void
+    {
+        $all = \App\Content\ColoringPages::for(['ramadan', 'pakistan', 'fun', 'patterns', 'letters']);
+        $files = array_map(fn ($f) => basename($f, '.svg'), glob(public_path('images/coloring/*.svg')));
+        $this->assertEqualsCanonicalizing($files, collect($all)->flatMap(fn ($s) => array_keys($s[1]))->all());
+        $this->get('/fun/coloring-pages')->assertOk()->assertSee('coloring(', false)->assertSee('images/coloring/truck-art.svg', false);
+        $this->get('/fun/ramadan-coloring-pages')->assertOk()->assertSee('images/coloring/lantern.svg', false);
+        $this->get('/fun/urdu-alphabet-coloring')->assertOk()->assertSee('images/coloring/urdu-letter-38.svg', false)->assertSee('تتلی');
+    }
+
     public function test_eid_card_maker(): void
     {
         $this->get('/fun/eid-card-maker')->assertOk()->assertSee('eidCard(', false)->assertSee('عید مبارک');

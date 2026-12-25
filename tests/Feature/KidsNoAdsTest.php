@@ -54,4 +54,12 @@ class KidsNoAdsTest extends TestCase
         $this->get(route('naats.category', 'kids'))->assertOk()->assertDontSee('adsbygoogle', false);
         $this->get(route('naats.show', $n))->assertOk()->assertDontSee('adsbygoogle', false);
     }
+
+    public function test_coloring_pages_have_no_ads_other_fun_pages_do(): void
+    {
+        foreach (['coloring-pages', 'ramadan-coloring-pages', 'urdu-alphabet-coloring'] as $s) {
+            $this->get("/fun/$s")->assertOk()->assertDontSee('adsbygoogle', false);
+        }
+        $this->get('/fun/riddles')->assertOk()->assertSee('adsbygoogle.js', false);
+    }
 }
