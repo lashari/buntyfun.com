@@ -121,6 +121,16 @@ class FunPagesTest extends TestCase
         Carbon::setTestNow();
     }
 
+    public function test_tier_list_maker(): void
+    {
+        foreach (\App\Content\TierLists::forPage() as $slug => $l) {
+            $names = array_column($l['i'], 0);
+            $this->assertSame($names, array_unique($names), "$slug has a repeated item");
+            $slug === 'blank' ? $this->assertSame([], $l['i']) : $this->assertGreaterThan(12, count($names), $slug);
+        }
+        $this->get('/fun/tier-list-maker')->assertOk()->assertSee('tierList(', false)->assertSee('Pakistani dramas');
+    }
+
     public function test_eid_card_maker(): void
     {
         $this->get('/fun/eid-card-maker')->assertOk()->assertSee('eidCard(', false)->assertSee('عید مبارک');
