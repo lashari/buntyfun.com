@@ -48,7 +48,7 @@ class SiteNav
             'fun' => [
                 'label' => 'Fun', 'url' => route('fun.index'),
                 'intro' => 'Party games, card and wallpaper makers, riddles, jokes and quick fun tools.',
-                'links' => array_merge([[route('fun.index'), 'All fun pages']], FunPages::menu()),
+                'links' => array_merge([[route('fun.index'), 'All fun pages']], KidsStories::live('en') ? [[KidsStories::hub('en'), 'Kids stories']] : [], FunPages::menu()),
             ],
             'quizzes' => [
                 'label' => 'Quizzes', 'url' => route('quizzes.index'),
@@ -103,6 +103,7 @@ class SiteNav
                 'label' => 'Urdu', 'url' => route('poetry.index'),
                 'intro' => 'Classic Urdu poetry and original Urdu quotes, jokes and messages.',
                 'links' => [
+                    ...(KidsStories::live('ur') ? [[KidsStories::hub('ur'), 'Urdu kids stories (بچوں کی کہانیاں)']] : []),
                     [route('poetry.index'), 'Urdu poetry'],
                     [route('poetry.segment', 'ghalib'), 'Ghalib poetry'],
                     [route('poetry.segment', 'iqbal'), 'Iqbal poetry'],

@@ -22,6 +22,7 @@ class SearchController extends Controller
     private static function pages(): array
     {
         $out = [[route('ramadan.index'), 'Ramadan Calendar 2027', 'ramzan sehri iftar time timetable'], [route('ramadan.dua'), 'Sehri and Iftar Dua', 'roza ramadan ramzan'], [route('zakat'), 'Zakat Calculator', 'nisab gold silver']];
+        $out = array_merge($out, \App\Content\KidsStories::searchPages());
         foreach (\App\Content\PictureSets::SETS as $slug => $s) {
             $out[] = [route('pictures.show', $slug), $s['name'], $s['title'].' '.$s['description']];
         }

@@ -1,6 +1,6 @@
 {{-- title/description must be props: without them Blade drops the values every page passes, and all pages showed "BuntyFun" + the default description (fixed 12 Nov 2026). --}}
 @props(['dir' => 'ltr', 'lang' => 'en', 'ads' => true, 'title' => null, 'description' => null,
-         'meta' => null, 'breadcrumbs' => [], 'ogType' => 'website', 'ogImage' => null, 'noindex' => false, 'schema' => [], 'urduFont' => false, 'player' => false, 'quranFont' => false, 'canonical' => true])
+         'meta' => null, 'breadcrumbs' => [], 'ogType' => 'website', 'ogImage' => null, 'noindex' => false, 'schema' => [], 'urduFont' => false, 'player' => false, 'quranFont' => false, 'canonical' => true, 'alternates' => []])
 @php
     // Per-item SEO overrides (content_meta) win over the page defaults.
     $pageTitle = $meta?->seo_title ? $meta->seo_title.' — BuntyFun' : ($title ?? config('app.name'));
@@ -66,6 +66,9 @@
     @if ($canonical)
         <link rel="canonical" href="{{ $canonicalUrl }}">
     @endif
+    @foreach ($alternates as $altLang => $altUrl)
+        <link rel="alternate" hreflang="{{ $altLang }}" href="{{ $altUrl }}">
+    @endforeach
     @if ($isNoindex)
         <meta name="robots" content="noindex, follow">
     @endif
