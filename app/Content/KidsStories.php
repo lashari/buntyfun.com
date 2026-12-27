@@ -33,6 +33,20 @@ class KidsStories
             ->map(fn ($s) => ['ep' => $s['ep'], 'playlist' => $s['playlist']] + $s[$lang])->all();
     }
 
+    /** The story text: [start second, part name, [[who, line], ...]]. In its own file so other pages do not load it. */
+    public static function parts(string $slug, string $lang): array
+    {
+        return require resource_path("kids-stories/$slug-$lang.php");
+    }
+
+    /** Up to 6 other public stories: same series first, then the newest. */
+    public static function more(string $slug, string $lang): \Illuminate\Support\Collection
+    {
+        $series = KidsStoriesData::STORIES[$slug]['playlist'];
+
+        return collect(self::live($lang))->except($slug)->sortBy(fn ($s) => [$s['playlist'] === $series ? 0 : 1, -$s['ep']])->take(6);
+    }
+
     public static function hub(string $lang): string
     {
         return route($lang === 'ur' ? 'kids-stories.ur.index' : 'kids-stories.index');
@@ -71,8 +85,9 @@ class KidsStories
         $s = KidsStoriesData::STORIES[$slug][$lang];
         $watch = 'https://www.youtube.com/watch?v='.$s['youtube'];
         $clips = [];
-        foreach ($s['parts'] as $i => [$at, $name]) {
-            $clips[] = ['@type' => 'Clip', 'name' => $name, 'startOffset' => $at, 'endOffset' => $s['parts'][$i + 1][0] ?? $s['seconds'],
+        $parts = self::parts($slug, $lang);
+        foreach ($parts as $i => [$at, $name]) {
+            $clips[] = ['@type' => 'Clip', 'name' => $name, 'startOffset' => $at, 'endOffset' => $parts[$i + 1][0] ?? $s['seconds'],
                 'url' => $watch.'&t='.$at.'s'];
         }
 

@@ -27,7 +27,7 @@ class KidsStoryController extends Controller
         $lang = $this->lang();
         abort_unless(isset(KidsStoriesData::STORIES[$story]) && KidsStories::isLive($story, $lang), 404);
 
-        return view('kids-stories.show', ['lang' => $lang, 'slug' => $story, 's' => KidsStoriesData::STORIES[$story][$lang],
-            'more' => collect(KidsStories::live($lang))->except($story)]);
+        return view('kids-stories.show', ['lang' => $lang, 'slug' => $story, 's' => KidsStoriesData::STORIES[$story][$lang] + ['parts' => KidsStories::parts($story, $lang)],
+            'more' => KidsStories::more($story, $lang)]);
     }
 }

@@ -60,6 +60,11 @@
             @foreach ($s['questions'] as $question)<li>{{ $question }}</li>@endforeach
         </ul>
 
+        @if (! empty($s['note']))
+            <h2 class="mt-10 text-xl font-bold text-navy-700">{{ $ur ? 'والدین کے لیے' : 'For parents' }}</h2>
+            <p class="mt-3 text-slate-700 {{ $lead }}">{{ $s['note'] }}</p>
+        @endif
+
         @if ($more->isNotEmpty())
             <h2 class="mb-4 mt-10 text-xl font-bold text-navy-700">{{ $t['more'] }}</h2>
             <div class="grid gap-4 sm:grid-cols-2">
