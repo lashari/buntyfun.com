@@ -7,14 +7,14 @@
         'h1' => 'بچوں کی کہانیاں', 'intro' => 'تنکا نیسٹ کی اینیمیٹڈ کہانیاں، 5 سے 8 سال کے بچوں کے لیے۔ ہر صفحے پر ویڈیو ہے، پوری کہانی لکھی ہوئی ہے، اور آخر میں چند سوال ہیں جو آپ اپنے بچے سے پوچھ سکتے ہیں۔',
         'other' => 'Read the stories in English', 'channel' => 'یوٹیوب پر تنکا نیسٹ', 'parents' => 'والدین کے لیے',
         'p' => 'ہر کہانی تقریباً دس منٹ کی ہے۔ کہانی کے بیچ میں کردار بچوں سے ایک سوال پوچھتے ہیں، وہاں ویڈیو روک کر بچے کا جواب سنیے۔ سونے سے پہلے آپ یہ کہانی خود بھی پڑھ کر سنا سکتے ہیں۔ اِن صفحوں پر ہم کوئی اشتہار نہیں لگاتے۔',
-        'groups' => ['birds' => 'نوری اور کاکا کی کہانیاں', 'animals' => 'جانوروں کی کہانیاں'],
+        'groups' => ['birds' => 'نوری اور کاکا کی کہانیاں', 'animals' => 'جانوروں کی کہانیاں', 'tales' => 'جادو اور پرانی کہانیاں', 'houses' => 'دو گھر: امیر اور غریب کی کہانیاں', 'lamps' => 'چراغ کے محافظ', 'true' => 'سچے واقعات سے لی گئی کہانیاں'],
     ] : [
         'title' => 'Kids Stories: Videos With the Full Story to Read | BuntyFun',
         'desc' => 'Animated moral stories for kids aged 5 to 8. Watch each video, read the full story at bedtime and find questions to ask your child.',
         'h1' => 'Kids Stories', 'intro' => 'Animated stories from Tinka Nest for children aged 5 to 8. Every page has the video, the full story to read aloud, and a few questions to ask your child afterwards.',
         'other' => 'یہ کہانیاں اردو میں پڑھیے', 'channel' => 'Tinka Nest on YouTube', 'parents' => 'For parents',
         'p' => 'Each story is about ten minutes long. In the middle, a character asks the children a question: pause the video there and listen to what your child says. At bedtime you can read the same story aloud without a screen. We put no ads on these pages.',
-        'groups' => ['birds' => 'Noori and Kaka stories', 'animals' => 'Animal stories'],
+        'groups' => ['birds' => 'Noori and Kaka stories', 'animals' => 'Animal stories', 'tales' => 'Magic and old tales', 'houses' => 'Two Houses: rich and poor', 'lamps' => 'The Lamp Guardians', 'true' => 'Stories inspired by true events'],
     ];
     $otherLang = $ur ? 'en' : 'ur';
 @endphp
@@ -31,6 +31,15 @@
                 <a href="{{ $K::hub($otherLang) }}" lang="{{ $otherLang }}" class="rounded-full border border-slate-300 bg-white px-4 py-2 font-semibold text-navy-700 hover:border-brand-400 {{ $ur ? '' : 'font-urdu' }}">{{ $t['other'] }}</a>
             @endif
         </p>
+        @if (count($stories) > 5)
+            @php $new = collect($stories)->sortByDesc(fn ($s, $slug) => $K::start($slug, $lang)->getTimestamp())->take(3); @endphp
+            <section class="mt-10">
+                <h2 class="mb-4 text-xl font-bold text-navy-700">{{ $ur ? 'نئی کہانیاں' : 'New stories' }}</h2>
+                <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                    @foreach ($new as $slug => $s)@include('kids-stories.tile')@endforeach
+                </div>
+            </section>
+        @endif
         @foreach ($t['groups'] as $key => $label)
             @if ($list = collect($stories)->where('playlist', $key)->all())
                 <section class="mt-10">

@@ -28,7 +28,7 @@ class KidsStoriesTest extends TestCase
     public function test_pages_have_video_story_schema_and_no_ads(): void
     {
         Config::set('services.adsense.client_id', 'ca-pub-1234567890123456');
-        $this->travelTo(Carbon::parse('2027-01-01', KidsStories::TZ));
+        $this->travelTo(Carbon::parse('2027-01-16', KidsStories::TZ));
         $sitemap = $this->get('/sitemap.xml')->assertOk()->getContent();
         $this->assertNotFalse(simplexml_load_string($sitemap));
         $titles = [];
@@ -36,6 +36,7 @@ class KidsStoriesTest extends TestCase
             $hub = $this->get(KidsStories::hub($lang))->assertOk()->assertDontSee('adsbygoogle', false)->getContent();
             foreach (KidsStories::live($lang) as $slug => $s) {
                 $url = KidsStories::url($slug, $lang);
+                $parts = KidsStories::parts($slug, $lang);
                 $this->assertLessThanOrEqual(60, mb_strlen($s['title']), $slug);
                 $this->assertLessThanOrEqual(155, mb_strlen($s['desc']), $slug);
                 $this->assertFileExists(public_path("images/kids-stories/$slug-$lang.jpg"));
@@ -46,8 +47,8 @@ class KidsStoriesTest extends TestCase
                 $this->assertStringContainsString('youtube-nocookie.com/embed/'.$s['youtube'], $html);
                 $this->assertStringContainsString('"@type":"VideoObject"', $html);
                 $this->assertStringContainsString('hreflang="ur"', $html);
-                $this->assertStringContainsString(e(last(last($s['parts'])[2])[1]), $html);
-                $at = array_column($s['parts'], 0);
+                $this->assertStringContainsString(e(last(last($parts)[2])[1]), $html);
+                $at = array_column($parts, 0);
                 $this->assertSame(0, $at[0]);
                 $this->assertSame($at, collect($at)->sort()->values()->all());
                 $this->assertLessThan($s['seconds'], last($at));
@@ -56,11 +57,24 @@ class KidsStoriesTest extends TestCase
         $this->assertCount(count($titles), array_unique($titles));
     }
 
+    public function test_two_new_stories_a_day_from_january_4(): void
+    {
+        $ids = [];
+        foreach (['en' => [16, 20], 'ur' => [13, 17]] as $lang => $hours) {
+            $days = collect(KidsStoriesData::STORIES)->map(fn ($s, $slug) => KidsStories::start($slug, $lang))->groupBy(fn ($d) => $d->toDateString());
+            for ($d = Carbon::parse('2027-01-04'); $d->lte('2027-01-15'); $d->addDay()) {
+                $this->assertSame($hours, $days[$d->toDateString()]->map->hour->sort()->values()->all());
+            }
+            $ids = array_merge($ids, array_column(array_column(KidsStoriesData::STORIES, $lang), 'youtube'));
+        }
+        $this->assertCount(74, array_unique($ids));
+    }
+
     public function test_menu_home_and_search_link_the_stories(): void
     {
         $this->travelTo(Carbon::parse('2027-01-01', KidsStories::TZ));
         $this->get('/')->assertOk()->assertSee(route('kids-stories.index'), false)->assertSee(route('kids-stories.ur.index'), false);
         $this->get('/search?q=sparrow')->assertOk()->assertSee(KidsStories::url('sparrow-and-the-storm', 'en'), false);
-        $this->assertCount(5, KidsStoriesData::STORIES);
+        $this->assertCount(37, KidsStoriesData::STORIES);
     }
 }
