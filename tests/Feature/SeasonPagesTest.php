@@ -100,6 +100,23 @@ class SeasonPagesTest extends TestCase
         $this->get('/ramadan-calendar/karachi')->assertOk()->assertSee('Sehri and iftar time today in')->assertSee('5:55 pm');
     }
 
+    public function test_fiqa_jafria_times(): void
+    {
+        // Dawn, 10 March 2026 (iftar) and 11 March 2026 (sehri): never open the fast before the printed time.
+        $dawn = ['islamabad' => ['4:50', '6:22'], 'karachi' => ['5:23', '6:52'], 'lahore' => ['4:48', '6:17'], 'peshawar' => ['4:56', '6:28']];
+        foreach ($dawn as $slug => [$sehri, $iftar]) {
+            $min = fn ($t) => (int) explode(':', $t)[0] * 60 + (int) explode(':', $t)[1];
+            $i = Ramadan::jafria($slug, Ramadan::timesOn($slug, \Carbon\CarbonImmutable::parse('2026-03-10')))[1];
+            $s = Ramadan::jafria($slug, Ramadan::timesOn($slug, \Carbon\CarbonImmutable::parse('2026-03-11')))[0];
+            $this->assertTrue(abs($i - 720 - $min($iftar)) <= 1 && $s - $min($sehri) <= 2, "$slug $s $i");
+        }
+        $this->travelTo('2026-12-29 06:00:00');
+        // Karachi 5:54 am and 5:53 pm: 10 minutes before, 13 after.
+        $this->get('/ramadan-calendar')->assertOk()->assertSee('Fiqa Jafria sehri ends at 5:44 am and iftar is at 6:06 pm in Karachi');
+        $this->get('/ramadan-calendar/karachi')->assertOk()->assertSee('Fiqa Jafria sehri and iftar time in Karachi')->assertSee('6:36 pm');
+        $this->get('/ramadan-calendar/quetta')->assertOk()->assertSee('iftar 19 minutes after');
+    }
+
     public function test_dua_and_zakat_pages_have_urdu_and_the_tola_table(): void
     {
         $this->get('/sehri-iftar-dua')->assertOk()->assertSee('roza rakhne ki dua')->assertSee('پیاس بجھ گئی')->assertSee('Sahih Muslim 1154');

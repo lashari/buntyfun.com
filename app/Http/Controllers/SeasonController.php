@@ -39,6 +39,7 @@ class SeasonController extends Controller
 
         return view('ramadan.city', ['city' => $city, 'c' => $c, 'days' => $days, 'compare' => $compare, 'meta' => self::faq([
             self::todayFaq($city, $c['name']),
+            self::jafriaFaq($city, $c['name']),
             ["What is the sehri time in {$c['name']} on the first day of Ramadan 2027?", "On {$first['date']->format('l j F Y')} sehri ends at {$first['sehri']} in {$c['name']}, when Fajr begins."],
             ["What is the first iftar time in {$c['name']}?", "Iftar on {$first['date']->format('j F')} is at {$first['iftar']}. By {$last['date']->format('j F')} it moves to {$last['iftar']}."],
             ["How long is the fast in {$c['name']} in Ramadan 2027?", 'About '.Ramadan::length($compare['first']).' on the first day and '.Ramadan::length($compare['last']).' on day 30, from the end of sehri to iftar.'],
@@ -76,11 +77,21 @@ class SeasonController extends Controller
         return ["What is the sehri and iftar time today in $name?", "On {$today->format('l j F Y')} sehri ends at ".Ramadan::clock($s).' and iftar is at '.Ramadan::clock($i)." in $name."];
     }
 
+    /** @return array{0: string, 1: string} */
+    private static function jafriaFaq(string $city, string $name): array
+    {
+        $today = CarbonImmutable::now('Asia/Karachi');
+        [$s, $i] = Ramadan::jafria($city, Ramadan::timesOn($city, $today));
+
+        return ["What is the Fiqa Jafria sehri and iftar time today in $name?", "On {$today->format('l j F Y')} Fiqa Jafria sehri ends at ".Ramadan::clock($s).' and iftar is at '.Ramadan::clock($i)." in $name."];
+    }
+
     private static function ramadanFaq(): array
     {
         return [
             self::todayFaq('karachi', 'Karachi'),
             self::todayFaq('lahore', 'Lahore'),
+            self::jafriaFaq('karachi', 'Karachi'),
             ['When will Ramadan 2027 start in Pakistan?', 'It is expected on Monday 8 or Tuesday 9 February 2027. The Ruet-e-Hilal Committee announces the date after the moon is sighted.'],
             ['When is Eid ul-Fitr 2027 in Pakistan?', 'It is expected around Wednesday 10 March 2027, depending on the moon.'],
             ['How are the sehri and iftar times worked out?', 'Sehri ends when Fajr begins, calculated with the sun 18 degrees below the horizon, the method of the University of Islamic Sciences, Karachi. Iftar is at sunset. Your mosque may add a minute or more to be careful.'],
