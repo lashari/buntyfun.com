@@ -1,6 +1,6 @@
 {{-- Countdown to sehri/iftar and a timetable picture made in the browser. $cities: slug => city; more than one shows the picker ($groups = province => slug => city). --}}
-@php use App\Content\Ramadan; $groups ??= null; $only = array_key_first($cities); @endphp
-<div x-data="ramToday({{ Js::from(Ramadan::forBrowser($cities)) }}, {{ Js::from($groups ? 'karachi' : $only) }}, {{ Js::from((bool) $groups) }})" class="no-print mt-6">
+@php use App\Content\Ramadan; $groups ??= null; $only = array_key_first($cities); $cfg = Ramadan::forBrowser($cities); $shown = $groups ? 'karachi' : $only; [$ts, $ti] = $cfg['now'][0]['times'][$shown]; @endphp
+<div x-data="ramToday({{ Js::from($cfg) }}, {{ Js::from($shown) }}, {{ Js::from((bool) $groups) }})" class="no-print mt-6">
     <div class="rounded-3xl bg-navy-900 p-6 text-center text-white">
         @if ($groups)
             <label class="mx-auto block max-w-xl text-sm font-medium">Your city
@@ -10,7 +10,13 @@
                     @endforeach
                 </select></label>
         @endif
-        <p class="mt-4 text-lg font-semibold" x-text="label">Sehri and iftar countdown</p>
+        <h2 class="mt-4 text-lg font-semibold" style="color:#fff">Sehri and iftar time today in <span x-text="c.name">{{ $cities[$shown]['name'] }}</span></h2>
+        <p class="mt-1 text-sm text-white/80" x-text="now.date">{{ $cfg['now'][0]['date'] }}</p>
+        <div class="mx-auto mt-3 grid max-w-xl grid-cols-2 gap-3">
+            <div><p class="text-3xl font-bold tabular-nums" x-text="clock(now.times[city][0])">{{ Ramadan::clock($ts) }}</p><p class="mt-1 text-sm text-white/80">Sehri ends (Fajr begins)</p></div>
+            <div><p class="text-3xl font-bold tabular-nums" x-text="clock(now.times[city][1])">{{ Ramadan::clock($ti) }}</p><p class="mt-1 text-sm text-white/80">Iftar (Maghrib)</p></div>
+        </div>
+        <p class="mt-6 text-lg font-semibold" x-text="label">Sehri and iftar countdown</p>
         <div x-show="phase !== 'over'" class="mx-auto mt-4 grid max-w-xl grid-cols-4 gap-3">
             <template x-for="u in [['d','days'],['h','hours'],['m','minutes'],['s','seconds']]" :key="u[0]"><div><p class="text-4xl font-bold tabular-nums" x-text="String(left[u[0]]).padStart(2, '0')"></p><p class="mt-1 text-xs text-white/70 sm:text-sm" x-text="u[1]"></p></div></template>
         </div>
@@ -34,7 +40,7 @@
 </div>
 <script>
     window.ramToday = (cfg, first, picker) => ({
-        city: first, days: [], left: { d: 0, h: 0, m: 0, s: 0 }, phase: 'before', label: '', line: '', note: '', canShare: false,
+        city: first, days: [], left: { d: 0, h: 0, m: 0, s: 0 }, phase: 'before', label: '', line: '', note: '', canShare: false, now: cfg.now[0],
         get c() { return cfg.cities[this.city]; },
         init() {
             if (picker) {
@@ -60,6 +66,8 @@
             this.tick();
         },
         tick() {
+            const key = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Karachi' }).format(Date.now());
+            this.now = cfg.now.find((x) => x.key === key) || cfg.now[0];
             const now = Date.now(), eid = Date.parse(cfg.eid + 'T00:00:00+05:00'), fast = this.days.filter((d) => d.t < eid);
             const d = fast.find((x) => now < x.t + x.i * 60000);
             if (!d) { this.phase = 'over'; this.label = now < eid ? 'Ramadan 2027 is ending' : 'Eid Mubarak!'; this.line = ''; return; }

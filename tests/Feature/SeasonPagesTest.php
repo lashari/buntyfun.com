@@ -67,7 +67,7 @@ class SeasonPagesTest extends TestCase
                 $this->assertTrue($sehri > 290 && $sehri < 380 && $iftar > 1050 && $iftar < 1150, "$slug $pair");
             }
         }
-        $html = $this->get('/ramadan-calendar')->assertOk()->assertSee('First day sehri and iftar times in 68 cities')->getContent();
+        $html = $this->get('/ramadan-calendar')->assertOk()->assertSee('Sehri and iftar time today in 68 cities')->getContent();
         foreach ($all as $c) {
             $this->assertStringContainsString($c['name'], $html);
         }
@@ -77,7 +77,33 @@ class SeasonPagesTest extends TestCase
         $this->travelTo('2027-02-14 22:00:00');
         $this->get('/ramadan-calendar')->assertOk()->assertSee('Monday 15 February 2027, 7 Ramadan 1448')->assertSee(Ramadan::days('karachi')[6]['iftar']);
         $this->travelTo('2027-03-20 08:00:00');
-        $this->get('/ramadan-calendar')->assertOk()->assertSee('Tuesday 9 February 2027, 1 Ramadan 1448');
+        $this->get('/ramadan-calendar')->assertOk()->assertSee('Saturday 20 March 2027. Use these times for a nafl or qaza fast today.');
+    }
+
+    public function test_times_of_any_day_match_the_lists_and_known_days(): void
+    {
+        $all = array_merge(...array_values(Ramadan::provinces()));
+        $this->assertSame([], array_diff_key($all, Ramadan::COORDS));
+        $from = \Carbon\CarbonImmutable::parse(Ramadan::TIMES_FROM);
+        foreach ($all as $slug => $c) {
+            // The days beside the list are calculated: they must continue it without a jump.
+            [$s, $i] = array_map('intval', explode('-', explode(' ', $c['times'])[0]));
+            [$bs, $bi] = Ramadan::timesOn($slug, $from->subDay());
+            $this->assertTrue(abs($bs - $s) <= 2 && abs($bi - $i) <= 2, $slug);
+            $this->assertSame([$s, $i], Ramadan::timesOn($slug, $from));
+        }
+        // AlAdhan, method 1: Karachi 1 January 2027 Fajr 5:55, Maghrib 17:54 (iftar is rounded up here).
+        $this->assertSame([355, 1075], Ramadan::timesOn('karachi', \Carbon\CarbonImmutable::parse('2027-01-01')));
+        // 8 pm UTC on 31 December is already 1 January in Pakistan.
+        $this->travelTo('2026-12-31 20:00:00');
+        $this->get('/ramadan-calendar')->assertOk()->assertSee('Friday 1 January 2027')->assertSee('sehri ends at 5:55 am and iftar is at 5:55 pm in Karachi');
+        $this->get('/ramadan-calendar/karachi')->assertOk()->assertSee('Sehri and iftar time today in')->assertSee('5:55 pm');
+    }
+
+    public function test_dua_and_zakat_pages_have_urdu_and_the_tola_table(): void
+    {
+        $this->get('/sehri-iftar-dua')->assertOk()->assertSee('roza rakhne ki dua')->assertSee('پیاس بجھ گئی')->assertSee('Sahih Muslim 1154');
+        $this->get('/zakat-calculator')->assertOk()->assertSee('Rs 10,000')->assertSee('0.29 g')->assertSee('22 karat')->assertSee('آپ کا سونا');
     }
 
     public function test_main_pages_have_their_own_link_preview(): void
