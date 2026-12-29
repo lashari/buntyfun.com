@@ -122,6 +122,27 @@ class Ramadan
         ],
     ];
 
+    /** City centres (GeoNames), for the times of any day outside the 'times' lists. */
+    public const COORDS = [
+        'karachi' => [24.8608, 67.0104], 'lahore' => [31.5580, 74.3507], 'islamabad' => [33.7215, 73.0433], 'rawalpindi' => [33.5973, 73.0479],
+        'faisalabad' => [31.4155, 73.0897], 'multan' => [30.1968, 71.4782], 'peshawar' => [34.0080, 71.5785], 'quetta' => [30.1841, 67.0014],
+        'gujranwala' => [32.1557, 74.1870], 'sialkot' => [32.4927, 74.5313], 'bahawalpur' => [29.3978, 71.6752], 'sargodha' => [32.0859, 72.6742],
+        'sheikhupura' => [31.7131, 73.9783], 'gujrat' => [32.6280, 74.0670], 'kasur' => [31.1187, 74.4502], 'sahiwal' => [30.6659, 73.1019],
+        'okara' => [30.8103, 73.4515], 'jhang' => [31.2698, 72.3169], 'rahim-yar-khan' => [28.4199, 70.3034], 'dera-ghazi-khan' => [30.0459, 70.6403],
+        'jhelum' => [32.9345, 73.7310], 'chakwal' => [32.9329, 72.8539], 'mianwali' => [32.5776, 71.5285], 'attock' => [33.7667, 72.3598],
+        'murree' => [33.9084, 73.3903], 'khanewal' => [30.3157, 71.9229], 'vehari' => [30.0445, 72.3556], 'bahawalnagar' => [29.9983, 73.2527],
+        'muzaffargarh' => [30.0726, 71.1938], 'layyah' => [30.9613, 70.9390], 'bhakkar' => [31.6269, 71.0647], 'toba-tek-singh' => [30.9713, 72.4827],
+        'hafizabad' => [32.0710, 73.6880], 'mandi-bahauddin' => [32.5870, 73.4912], 'narowal' => [32.1020, 74.8730], 'hyderabad' => [25.3969, 68.3772],
+        'sukkur' => [27.7032, 68.8589], 'larkana' => [27.5590, 68.2120], 'nawabshah' => [26.2394, 68.4037], 'mirpur-khas' => [25.5276, 69.0126],
+        'jacobabad' => [28.2819, 68.4376], 'khairpur' => [27.5295, 68.7592], 'dadu' => [26.7303, 67.7769], 'thatta' => [24.7475, 67.9235],
+        'badin' => [24.6560, 68.8370], 'mardan' => [34.1979, 72.0496], 'abbottabad' => [34.1463, 73.2117], 'mingora' => [34.7795, 72.3627],
+        'kohat' => [33.5820, 71.4493], 'bannu' => [32.9853, 70.6040], 'dera-ismail-khan' => [31.8313, 70.9017], 'mansehra' => [34.3302, 73.1968],
+        'nowshera' => [34.0158, 71.9812], 'swabi' => [34.1202, 72.4698], 'chitral' => [35.8518, 71.7864], 'gwadar' => [25.1216, 62.3254],
+        'turbat' => [26.0012, 63.0485], 'khuzdar' => [27.8119, 66.6110], 'sibi' => [29.5430, 67.8773], 'zhob' => [31.3408, 69.4493],
+        'chaman' => [30.9177, 66.4526], 'muzaffarabad' => [34.3700, 73.4708], 'mirpur' => [33.1478, 73.7519], 'kotli' => [33.5184, 73.9022],
+        'rawalakot' => [33.8578, 73.7604], 'gilgit' => [35.9187, 74.3124], 'skardu' => [35.2979, 75.6337], 'karimabad' => [36.3269, 74.6614],
+    ];
+
     /** @return array<string, array<string, array{name: string, ur: string, times: string}>> province => slug => city */
     public static function provinces(): array
     {
@@ -143,10 +164,64 @@ class Ramadan
         return CarbonImmutable::parse($today >= self::START && $today < self::EID ? $today : self::START);
     }
 
-    /** What the countdown and the timetable picture need in the browser. */
+    /**
+     * Sehri and iftar of one city on any date, in minutes after midnight, rounded like the lists (sehri down, iftar up).
+     * Sun position from the short formula of the Astronomical Almanac. Checked on 12-29-2026 against AlAdhan
+     * (4 cities, 4 months) and against every day of every 'times' list: at most 1 minute apart.
+     *
+     * @return array{0: int, 1: int}
+     */
+    public static function timesOn(string $slug, CarbonImmutable $date): array
+    {
+        // Same date as a printed timetable: show the printed time, not one a minute away.
+        $day = CarbonImmutable::parse($date->toDateString(), 'UTC');
+        $i = (int) CarbonImmutable::parse(self::TIMES_FROM, 'UTC')->diffInDays($day, false);
+        $all = array_merge(...array_values(self::provinces()));
+        $list = explode(' ', $all[$slug]['times']);
+        if ($i >= 0 && isset($list[$i])) {
+            return array_map('intval', explode('-', $list[$i]));
+        }
+
+        [$lat, $lng] = self::COORDS[$slug];
+        $days = (int) CarbonImmutable::parse('2000-01-01', 'UTC')->diffInDays($day, false);
+        $at = function (int $side, float $angle) use ($lat, $lng, $days): float {
+            $t = 12 + $side * 6;
+            foreach ([1, 2, 3] as $round) {
+                $n = $days - 0.5 + ($t - 5) / 24;
+                $g = deg2rad(357.529 + 0.98560028 * $n);
+                $q = 280.459 + 0.98564736 * $n;
+                $l = deg2rad($q + 1.915 * sin($g) + 0.020 * sin(2 * $g));
+                $e = deg2rad(23.439 - 0.00000036 * $n);
+                $dec = asin(sin($e) * sin($l));
+                $eq = fmod(fmod($q - rad2deg(atan2(cos($e) * sin($l), cos($l))), 360) + 540, 360) - 180;
+                $h = rad2deg(acos((-sin(deg2rad($angle)) - sin(deg2rad($lat)) * sin($dec)) / (cos(deg2rad($lat)) * cos($dec))));
+                $t = 12 - $eq / 15 + 5 - $lng / 15 + $side * $h / 15;
+            }
+
+            return $t * 60;
+        };
+
+        return [(int) floor($at(-1, 18)), (int) ceil($at(1, 0.833))];
+    }
+
+    public static function inRamadan(): bool
+    {
+        $today = CarbonImmutable::now('Asia/Karachi')->toDateString();
+
+        return $today >= self::START && $today < self::EID;
+    }
+
+    /** What the countdown and the timetable picture need in the browser. 'now' = today and tomorrow, so a page left open past midnight stays right. */
     public static function forBrowser(array $cities): array
     {
-        return ['from' => self::TIMES_FROM, 'start' => self::START, 'eid' => self::EID, 'sure' => self::CONFIRMED,
+        $today = CarbonImmutable::now('Asia/Karachi');
+        $now = [];
+        foreach ([$today, $today->addDay()] as $d) {
+            $now[] = ['key' => $d->toDateString(), 'date' => $d->format('l j F Y'),
+                'times' => array_map(fn ($slug) => self::timesOn($slug, $d), array_combine(array_keys($cities), array_keys($cities)))];
+        }
+
+        return ['from' => self::TIMES_FROM, 'start' => self::START, 'eid' => self::EID, 'sure' => self::CONFIRMED, 'now' => $now,
             'cities' => array_map(fn ($c) => ['name' => $c['name'], 'ur' => $c['ur'], 'times' => $c['times']], $cities)];
     }
 

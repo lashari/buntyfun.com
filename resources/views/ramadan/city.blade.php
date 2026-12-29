@@ -1,6 +1,6 @@
 @php use App\Content\Ramadan; @endphp
-<x-layout :title="'Ramadan Calendar 2027 '.$c['name'].': Sehri & Iftar Time | BuntyFun'"
-          :description="'Sehri and iftar time in '.$c['name'].' for all 30 days of Ramadan 2027. First day: sehri ends '.$days[0]['sehri'].', iftar '.$days[0]['iftar'].'. Print or share it free.'"
+<x-layout :title="'Ramadan Calendar 2027 '.$c['name'].': Sehri & Iftar Time Today | BuntyFun'"
+          :description="'Sehri and iftar time today in '.$c['name'].', and all 30 days of Ramadan 2027. First fast: sehri ends '.$days[0]['sehri'].', iftar '.$days[0]['iftar'].'. Free to print.'"
           :meta="$meta" :urdu-font="true" :og-image="asset('images/pictures/ramadan-mubarak-images/family-ramadan.jpg')" :breadcrumbs="['Ramadan Calendar' => route('ramadan.index'), $c['name'] => null]">
     <style>@media print { header, footer, nav, .no-print, .adsbygoogle, details, section[aria-labelledby], main ~ * { display: none !important; } body { font-size: 13px; } h1 { font-size: 22px !important; } #cal td, #cal th { padding: 1px 10px !important; color: #000 !important; } h2 { display: none !important; } @page { margin: 10mm; } } #cal td { white-space: nowrap; }</style>
     <div class="mx-auto max-w-3xl px-4 py-8" x-data="{ today: new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Karachi' }).format(new Date()) }">
