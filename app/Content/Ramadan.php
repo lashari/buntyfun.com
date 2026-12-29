@@ -204,6 +204,24 @@ class Ramadan
         return [(int) floor($at(-1, 18)), (int) ceil($at(1, 0.833))];
     }
 
+    /** Fiqa Jafria: sehri this many minutes before our time, the usual rule of Pakistani timetables. */
+    public const JAFRIA_SEHRI = 10;
+
+    /**
+     * Fiqa Jafria: iftar this many minutes after sunset. 10 is the usual rule. Karachi and Quetta print a later iftar:
+     * 13 and 19 minutes after our time in Dawn's daily tables (10 days of March 2026), so the later one is used there.
+     */
+    public static function jafriaIftar(string $slug): int
+    {
+        return ['karachi' => 13, 'quetta' => 19][$slug] ?? 10;
+    }
+
+    /** @param array{0: int, 1: int} $times @return array{0: int, 1: int} */
+    public static function jafria(string $slug, array $times): array
+    {
+        return [$times[0] - self::JAFRIA_SEHRI, $times[1] + self::jafriaIftar($slug)];
+    }
+
     public static function inRamadan(): bool
     {
         $today = CarbonImmutable::now('Asia/Karachi')->toDateString();
@@ -221,8 +239,8 @@ class Ramadan
                 'times' => array_map(fn ($slug) => self::timesOn($slug, $d), array_combine(array_keys($cities), array_keys($cities)))];
         }
 
-        return ['from' => self::TIMES_FROM, 'start' => self::START, 'eid' => self::EID, 'sure' => self::CONFIRMED, 'now' => $now,
-            'cities' => array_map(fn ($c) => ['name' => $c['name'], 'ur' => $c['ur'], 'times' => $c['times']], $cities)];
+        return ['from' => self::TIMES_FROM, 'start' => self::START, 'eid' => self::EID, 'sure' => self::CONFIRMED, 'now' => $now, 'js' => self::JAFRIA_SEHRI,
+            'cities' => collect($cities)->map(fn ($c, $slug) => ['name' => $c['name'], 'ur' => $c['ur'], 'times' => $c['times'], 'ji' => self::jafriaIftar($slug)])->all()];
     }
 
     /** @return array<int, array{date: CarbonImmutable, roza: int, sehri: string, iftar: string}> */
@@ -241,7 +259,7 @@ class Ramadan
             $date = $from->addDays($i);
             $roza = (int) $start->diffInDays($date, false) + 1;
             if ($roza >= 1 && $roza <= 30) {
-                $out[] = ['date' => $date, 'roza' => $roza, 'sehri' => self::clock($sehri), 'iftar' => self::clock($iftar)];
+                $out[] = ['date' => $date, 'roza' => $roza, 'sehri' => self::clock($sehri), 'iftar' => self::clock($iftar), 'min' => [$sehri, $iftar]];
             }
         }
 
