@@ -21,4 +21,8 @@ return [
     // Single wish/Urdu/message pages are one short text each. They stay reachable and
     // shareable, but are noindex so search engines index the richer hub pages instead.
     'index_single_snippets' => (bool) env('SEO_INDEX_SINGLE_SNIPPETS', false),
+
+    // Single name, quote-author, dua, surah, naat, poem and wallpaper pages in the sitemap.
+    // Off: the sitemap lists hubs, categories, quizzes, games and tools only (pages stay indexable).
+    'sitemap_leaf_pages' => (bool) env('SEO_SITEMAP_LEAF_PAGES', false),
 ];

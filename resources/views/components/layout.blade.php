@@ -18,6 +18,11 @@
             ? preg_replace('/( [—|] BuntyFun)$/u', ' (Page '.$pageNo.')$1', $pageTitle)
             : $pageTitle.' (Page '.$pageNo.')';
     }
+    // Google shows about 60 characters of a title. A longer one keeps the words that win the click
+    // and drops the brand suffix (12-30-2026: 684 of 1,163 sitemap titles were over 62 characters).
+    if (mb_strlen($pageTitle) > 60) {
+        $pageTitle = preg_replace('/ [—|] BuntyFun$/u', '', $pageTitle);
+    }
     // No ads on pages we ask search engines not to index (thin, private, utility pages),
     // nor where Admin → Ads turns them off (section, device, excluded path).
     $showAds = $ads && ! $isNoindex && \App\Services\Ads\AdControls::allowedHere();
