@@ -66,6 +66,21 @@ class ThinPagesAndPoetryIntrosTest extends TestCase
         $this->get('/urdu-poetry/qita')->assertOk()->assertSee('A qita is a short poem');
     }
 
+    public function test_live_sitemap_leaves_out_single_poems_but_keeps_hubs_and_quote_authors(): void
+    {
+        config(['site.sitemap_leaf_pages' => false]);
+        $this->poems();
+        collect(range(1, 12))->each(fn ($i) => Quote::create(['body' => "Seneca saying number $i is here.", 'author' => 'Seneca',
+            'author_slug' => 'seneca', 'topic' => 'wisdom', 'hash' => sha1("Seneca $i"), 'status' => 'published']));
+
+        $map = $this->get(route('sitemap'))->assertOk()->getContent();
+        $this->assertStringNotContainsString('/urdu-poetry/ghalib/ghalib-ghazal-1<', $map);
+        $this->assertStringContainsString('/urdu-poetry/ghalib<', $map);
+        $this->assertStringContainsString('<loc>'.route('quotes.author', 'seneca').'<', $map);
+        // Left out of the sitemap only: the poem page itself stays open to search engines.
+        $this->get('/urdu-poetry/ghalib/ghalib-ghazal-1')->assertOk()->assertDontSee('noindex', false);
+    }
+
     public function test_author_pages_with_five_quotes_are_indexable_and_linked(): void
     {
         $this->assertSame([], ThinPages::QUOTE_AUTHOR_SLUGS);
