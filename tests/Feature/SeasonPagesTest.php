@@ -123,6 +123,32 @@ class SeasonPagesTest extends TestCase
         $this->get('/zakat-calculator')->assertOk()->assertSee('Rs 10,000')->assertSee('0.29 g')->assertSee('22 karat')->assertSee('آپ کا سونا');
     }
 
+    public function test_zakat_page_explains_the_bank_deduction_and_cz50_date(): void
+    {
+        // Ramadan::START 2027-02-09, so CZ-50 30 days before is 10 January 2027.
+        $this->get('/zakat-calculator')->assertOk()
+            ->assertSee('Zakat Calculator Pakistan 2027')
+            ->assertSee('Zakat Declaration Form CZ-50')
+            ->assertSee('10 January 2027')
+            ->assertSee('Rs 503,529')
+            ->assertSee('Try an example')
+            ->assertDontSee('Prices filled in');
+    }
+
+    public function test_zakat_page_fills_checked_prices_from_config(): void
+    {
+        config(['zakat.gold_rate' => 400000.0, 'zakat.silver_rate' => 5000.0, 'zakat.rates_checked' => '2026-12-30']);
+        $this->get('/zakat-calculator')->assertOk()
+            ->assertSee('Prices filled in')
+            ->assertSee('Rs 400,000')
+            ->assertSee('checked 30 December 2026')
+            ->assertSee('Rs 262,500');
+
+        // A price without its date is not shown.
+        config(['zakat.rates_checked' => null]);
+        $this->get('/zakat-calculator')->assertOk()->assertDontSee('Prices filled in');
+    }
+
     public function test_main_pages_have_their_own_link_preview(): void
     {
         foreach (\App\Content\Previews::PAGES as $page => $name) {

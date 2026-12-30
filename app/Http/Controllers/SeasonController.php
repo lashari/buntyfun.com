@@ -59,11 +59,16 @@ class SeasonController extends Controller
 
     public function zakat()
     {
-        return view('ramadan.zakat', ['meta' => self::faq([
+        $start = CarbonImmutable::parse(Ramadan::START);
+        $cz50 = $start->subDays(30);
+
+        return view('ramadan.zakat', ['start' => $start, 'cz50' => $cz50, 'meta' => self::faq([
             ['How much is zakat?', 'Zakat on money, gold, silver and trade goods is 2.5%, which is one fortieth, once your wealth has reached the nisab and a lunar year has passed.'],
             ['What is the nisab in tola?', 'It is 7.5 tola of gold (87.48 g) or 52.5 tola of silver (612.36 g). Many scholars in Pakistan use the silver value for savings and mixed wealth.'],
             ['How much is the zakat on 1 tola of gold?', 'It is 2.5% of its value: 0.29 grams of gold, or its price in rupees divided by 40. If gold is the only thing you own that zakat is due on, zakat starts at 7.5 tola. If you also have cash, silver or goods to sell, many scholars in Pakistan add them together and use the silver nisab.'],
             ['Is zakat due on jewellery that I wear?', 'Hanafi scholars count gold and silver jewellery that is worn. Other schools often do not. Ask a scholar you trust.'],
+            ['When does the bank deduct zakat in 2027?', 'On the first day of Ramadan, which is expected on '.$start->format('l j F Y').'. Banks take 2.5% from savings and profit and loss sharing accounts whose balance on that day is at or above the nisab the government announces. For Ramadan '.config('zakat.bank_nisab_year').' it was Rs '.number_format(config('zakat.bank_nisab')).'.'],
+            ['How do I stop the bank from deducting zakat?', 'Give your bank a signed Zakat Declaration Form CZ-50, the original or a copy attested by a notary. Banks ask for it at least 30 days before the deduction date, so for Ramadan 2027 aim for '.$cz50->format('j F Y').' or earlier, and check the date with your branch. You still pay your zakat yourself.'],
             ['Is what I type here saved?', 'No. The sum is done on your own device.'],
         ])]);
     }

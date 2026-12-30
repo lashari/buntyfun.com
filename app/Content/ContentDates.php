@@ -31,7 +31,7 @@ class ContentDates
         'ramadan-calendar' => '2026-12-29',
         'ramadan-calendar/*' => '2026-12-29',
         'sehri-iftar-dua' => '2026-12-29',
-        'zakat-calculator' => '2026-12-29',
+        'zakat-calculator' => '2026-12-30',
         'wallpapers' => '2026-11-25',
         'wallpapers/*' => '2026-12-10',
         'islamic-names' => '2026-11-25',
