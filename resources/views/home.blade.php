@@ -1,4 +1,4 @@
-<x-layout title="BuntyFun — Free Games, Quizzes, Birthday Wishes & AI Fun" description="Free browser games, fun quizzes, birthday wishes, Islamic baby names, Urdu messages and AI fun tools. No sign-up, play in your browser.">
+<x-layout title="BuntyFun: Urdu Wishes, Islamic Names, Kids Stories & Games" description="Birthday and Eid wishes in Urdu and English, Islamic baby names with Urdu spelling, Tinka Nest kids stories and free browser games. No sign-up.">
     @php
         $tiles = [
             [route('games.index'), '🎮', 'Games', 'Play in your browser', 'bg-navy-50 text-navy-700'],

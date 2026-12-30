@@ -1,7 +1,7 @@
 @php
     $year = \App\Content\NewYearWishes::YEAR;
 @endphp
-<x-layout :title="'New Year Wishes '.$year.' — Messages for Family, Friends & Work | BuntyFun'"
+<x-layout :title="$count.' New Year Wishes '.$year.' for Family, Friends & Work'"
           :description="$count.' New Year '.$year.' wishes for family, friends, love and work — funny, short, with a du\'a and in Urdu. Copy or send on WhatsApp.'"
           :noindex="! $indexable" :urdu-font="true" :og-image="asset(\App\Content\PictureSets::file('new-year-images', 'midnight-hope'))"
           :breadcrumbs="['Messages' => route('messages.index'), 'New Year Wishes '.$year => null]">

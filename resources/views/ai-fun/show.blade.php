@@ -3,7 +3,8 @@
     $guide = $page ? null : \App\Content\AiToolGuides::for($tool->slug);
 @endphp
 <x-layout :title="\App\Content\AiToolSeo::title($tool->slug, $tool->title.' — Free Online AI Tool | BuntyFun')" :description="\App\Content\AiToolSeo::description($tool->slug, $tool->description.' Type a few words, get a result in seconds, copy it. Free, no sign-up.')"
-          :meta="$tool->meta" :breadcrumbs="['AI Fun Studio' => route('ai-tools.index'), $tool->title => null]">
+          :meta="$tool->meta" :breadcrumbs="['AI Fun Studio' => route('ai-tools.index'), $tool->title => null]"
+          :schema="[['@context' => 'https://schema.org', '@type' => 'WebApplication', 'name' => $tool->title, 'url' => route('ai-tools.show', $tool), 'applicationCategory' => 'EntertainmentApplication', 'operatingSystem' => 'Any (web browser)', 'inLanguage' => ['en', 'ur'], 'isAccessibleForFree' => true, 'offers' => ['@type' => 'Offer', 'price' => '0', 'priceCurrency' => 'USD'], 'publisher' => ['@id' => 'https://buntyfun.com/#organization']]]">
     <div class="mx-auto max-w-xl px-4 py-10"
          x-data="{
              input: '',

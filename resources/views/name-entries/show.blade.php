@@ -4,7 +4,7 @@
     $sourceHtml = preg_replace('~https?://[^\s;,<]+~', '<a href="$0" rel="noopener nofollow" target="_blank" class="text-navy-600 underline">$0</a>', e((string) $name->source_ref));
     $genderLabel = ['male' => 'Boy', 'female' => 'Girl', 'unisex' => 'Boy or girl'][$name->gender] ?? Str::headline($name->gender);
 @endphp
-<x-layout :title="$name->name_en.' Name Meaning ('.$genderLabel.') — Arabic & Urdu Spelling | BuntyFun'"
+<x-layout :title="$name->name_en.' Name Meaning in Urdu & Islam'.($name->name_ur ? ': '.$name->name_ur : ' ('.$genderLabel.')')"
           :description="$name->name_en.($name->name_ar ? ' ('.$name->name_ar.')' : '').': '.Str::limit($name->meaning, 120).' Source cited.'"
           :meta="$name->meta" :player="true" :noindex="! $name->isIndexable()" :quranFont="(bool) $verse" :breadcrumbs="['Islamic Names' => route('name-entries.index'), $name->name_en => null]">
     <div class="mx-auto max-w-xl px-4 py-12">

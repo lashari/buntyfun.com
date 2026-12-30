@@ -6,7 +6,7 @@
         'child' => 'بچوں کے لیے', 'colleague' => 'ساتھی کے لیے',
     ];
 @endphp
-<x-layout title="Birthday Wishes in Urdu — سالگرہ مبارک Messages for Family & Friends | BuntyFun"
+<x-layout :title="$count.' Birthday Wishes in Urdu: سالگرہ مبارک Messages'"
           :description="$count.' original Urdu birthday wishes (سالگرہ مبارک) for Ammi, Abbu, friends, siblings, husband, wife and kids — funny, emotional and short, ready to copy or send on WhatsApp.'"
           :noindex="! $indexable" :urdu-font="true"
           :breadcrumbs="['Birthday Wishes' => route('birthday-messages.index'), 'In Urdu' => null]">
