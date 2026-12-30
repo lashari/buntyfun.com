@@ -90,11 +90,12 @@ class SeoController extends Controller
         // (config site.index_single_snippets), so they are not listed here either.
         $snippets = config('site.index_single_snippets');
 
-        // Long tails of single pages (names, quote authors, duas, surahs, naats, poems, wallpapers)
+        // Long tails of single pages (names, duas, surahs, naats, poems, wallpapers)
         // stay on the site and stay indexable, but are left out of the sitemap so Google spends its
         // few daily crawls on hubs, categories, quizzes, games and tools (12-30-2026: 998 URLs
         // "discovered, not crawled", 73 indexed). Google still finds them through the hub pages.
-        // SEO_SITEMAP_LEAF_PAGES=true puts them back.
+        // Quote author pages stay listed: they carry their own intro and checked sources.
+        // SEO_SITEMAP_LEAF_PAGES=true puts the rest back.
         $leaves = config('site.sitemap_leaf_pages');
 
         if ($snippets) {
@@ -119,7 +120,7 @@ class SeoController extends Controller
             }
             $authors = \App\Models\Quote::where('status', 'published')->where('author', '!=', 'Anonymous')
                 ->selectRaw('author_slug, count(*) c')->groupBy('author_slug')->having('c', '>=', \App\Http\Controllers\QuoteController::MIN_AUTHOR_INDEX)->pluck('author_slug');
-            foreach ($leaves ? array_diff($authors->all(), \App\Content\ThinPages::QUOTE_AUTHOR_SLUGS) : [] as $slug) {
+            foreach (array_diff($authors->all(), \App\Content\ThinPages::QUOTE_AUTHOR_SLUGS) as $slug) {
                 $urls->push(['loc' => route('quotes.author', $slug), 'changefreq' => 'monthly']);
             }
         }
