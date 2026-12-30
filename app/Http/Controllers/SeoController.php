@@ -90,6 +90,13 @@ class SeoController extends Controller
         // (config site.index_single_snippets), so they are not listed here either.
         $snippets = config('site.index_single_snippets');
 
+        // Long tails of single pages (names, quote authors, duas, surahs, naats, poems, wallpapers)
+        // stay on the site and stay indexable, but are left out of the sitemap so Google spends its
+        // few daily crawls on hubs, categories, quizzes, games and tools (12-30-2026: 998 URLs
+        // "discovered, not crawled", 73 indexed). Google still finds them through the hub pages.
+        // SEO_SITEMAP_LEAF_PAGES=true puts them back.
+        $leaves = config('site.sitemap_leaf_pages');
+
         if ($snippets) {
             foreach (Message::indexable()->get() as $message) {
                 $urls->push(['loc' => route('messages.show', $message), 'changefreq' => 'monthly', 'lastmod' => $message->updated_at]);
@@ -112,7 +119,7 @@ class SeoController extends Controller
             }
             $authors = \App\Models\Quote::where('status', 'published')->where('author', '!=', 'Anonymous')
                 ->selectRaw('author_slug, count(*) c')->groupBy('author_slug')->having('c', '>=', \App\Http\Controllers\QuoteController::MIN_AUTHOR_INDEX)->pluck('author_slug');
-            foreach (array_diff($authors->all(), \App\Content\ThinPages::QUOTE_AUTHOR_SLUGS) as $slug) {
+            foreach ($leaves ? array_diff($authors->all(), \App\Content\ThinPages::QUOTE_AUTHOR_SLUGS) : [] as $slug) {
                 $urls->push(['loc' => route('quotes.author', $slug), 'changefreq' => 'monthly']);
             }
         }
@@ -137,7 +144,7 @@ class SeoController extends Controller
             }
         }
 
-        foreach (NameEntry::indexable()->with('meta')->get()->filter->isIndexable() as $name) {
+        foreach ($leaves ? NameEntry::indexable()->with('meta')->get()->filter->isIndexable() : [] as $name) {
             $urls->push(['loc' => route('name-entries.show', $name), 'changefreq' => 'yearly', 'lastmod' => $name->updated_at]);
         }
 
@@ -148,7 +155,7 @@ class SeoController extends Controller
         }
 
         // Single wallpaper pages only with a real caption; the rest stay noindex (category pages carry them).
-        foreach (Wallpaper::indexable()->get()->filter->hasUsefulDescription()->reject->isThinNoindex() as $wallpaper) {
+        foreach ($leaves ? Wallpaper::indexable()->get()->filter->hasUsefulDescription()->reject->isThinNoindex() : [] as $wallpaper) {
             $urls->push(['loc' => route('wallpapers.show', $wallpaper), 'changefreq' => 'yearly', 'lastmod' => $wallpaper->updated_at]);
         }
 
@@ -171,7 +178,7 @@ class SeoController extends Controller
         $schema = \Illuminate\Support\Facades\Schema::class;
         if ($schema::hasTable('quran_surahs') && \App\Models\QuranSurah::count() === 114 && \App\Models\QuranAyah::count() === 6236) {
             $urls->push(['loc' => route('quran.index'), 'changefreq' => 'monthly']);
-            foreach (\App\Models\QuranSurah::orderBy('number')->get() as $s) {
+            foreach (config('site.sitemap_leaf_pages') ? \App\Models\QuranSurah::orderBy('number')->get() : [] as $s) {
                 $urls->push(['loc' => $s->url(), 'changefreq' => 'yearly']);
             }
         }
@@ -182,7 +189,7 @@ class SeoController extends Controller
                 foreach ($naats->countBy('category') as $cat => $c) {
                     $urls->push(['loc' => route('naats.category', $cat), 'changefreq' => 'weekly']);
                 }
-                foreach ($naats as $n) {
+                foreach (config('site.sitemap_leaf_pages') ? $naats : [] as $n) {
                     $urls->push(['loc' => route('naats.show', $n), 'changefreq' => 'monthly', 'lastmod' => $n->updated_at]);
                 }
             }
@@ -210,7 +217,7 @@ class SeoController extends Controller
         $duas = \App\Models\Dua::indexable()->get();
         if ($duas->isNotEmpty()) {
             $urls->push(['loc' => route('duas.index'), 'changefreq' => 'monthly']);
-            foreach ($duas as $dua) {
+            foreach (config('site.sitemap_leaf_pages') ? $duas : [] as $dua) {
                 $urls->push(['loc' => route('duas.show', $dua), 'changefreq' => 'yearly', 'lastmod' => $dua->updated_at]);
             }
             foreach ($duas->countBy('category') as $cat => $c) {
@@ -236,7 +243,7 @@ class SeoController extends Controller
             }
         }
         // Hub and poet counts above still use every indexable poem; only the thin single pages are left out.
-        foreach ($poems->reject->isThinNoindex() as $poem) {
+        foreach (config('site.sitemap_leaf_pages') ? $poems->reject->isThinNoindex() : [] as $poem) {
             $urls->push(['loc' => route('poetry.show', [$poem->poet->slug, $poem->slug]), 'changefreq' => 'yearly', 'lastmod' => $poem->updated_at]);
         }
     }
